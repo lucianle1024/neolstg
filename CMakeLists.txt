@@ -13,4 +13,5 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(raylib)
 
 add_executable(${PROJECT_NAME} main.cpp)
+file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
 target_link_libraries(${PROJECT_NAME} PRIVATE raylib)
