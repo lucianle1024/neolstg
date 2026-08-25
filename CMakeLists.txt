@@ -12,14 +12,11 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
-FetchContent_Declare(
-    entt
-    GIT_REPOSITORY https://github.com/skypjack/entt.git
-    GIT_TAG v3.13.2
-)
-FetchContent_MakeAvailable(entt)
-
-add_executable(${PROJECT_NAME} main.cpp src/components.hpp)
+add_executable(${PROJECT_NAME} main.cpp
+        src/player.hpp
+        src/bullets.hpp
+        src/bullets.hpp
+        src/enemy.hpp)
 file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
-target_link_libraries(${PROJECT_NAME} PRIVATE raylib EnTT::EnTT)
+target_link_libraries(${PROJECT_NAME} PRIVATE raylib)
 
