@@ -30,13 +30,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/bullets.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/enemy.hpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/player.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/collision.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/item.hpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/vfx.hpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bullets.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/bullets.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/player.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/player.hpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -104,7 +105,8 @@
     "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "/home/lucianle1024/CLionProjects/neolstg/main.cpp"
+    "onboarding.tips.debug.path": "/home/lucianle1024/CLionProjects/neolstg/main.cpp",
+    "settings.editor.selected.configurable": "terminal"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -624,5 +626,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

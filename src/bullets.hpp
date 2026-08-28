@@ -81,4 +81,5 @@ inline void drawBullets(const BulletPool& pool, Texture2D& sheet, const BulletSp
         }
     }
 }
+
 #endif //NEOLSTG_BULLETS_HPP
