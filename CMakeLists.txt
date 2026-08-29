@@ -5,6 +5,8 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 include(FetchContent)
+
+# raylib
 FetchContent_Declare(
     raylib
     GIT_REPOSITORY https://github.com/raysan5/raylib.git
@@ -19,6 +21,11 @@ add_executable(${PROJECT_NAME} main.cpp
         src/collision.hpp
         src/vfx.hpp
         src/item.hpp
+        src/hud.hpp)
+
 file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
-target_link_libraries(${PROJECT_NAME} PRIVATE raylib)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+        raylib
+)
+
 

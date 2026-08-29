@@ -7,6 +7,7 @@
 #include "src/collision.hpp"
 #include "src/vfx.hpp"
 #include "src/item.hpp"
+#include "src/hud.hpp"
 
 int main() {
     constexpr int gameWidth = 800;
@@ -18,6 +19,7 @@ int main() {
     InitWindow(gameWidth, gameHeight, title.c_str());
     // SetWindowState(FLAG_WINDOW_RESIZABLE);
 
+    Font customFont = LoadFont("assets/fonts/pc-9800.ttf");
 
     SetTargetFPS(60);
 
@@ -101,6 +103,7 @@ int main() {
 
             drawItem(items, objectsSheet, false);
 
+            drawHUD(player, customFont);
 
         EndTextureMode();
 
@@ -125,6 +128,7 @@ int main() {
     UnloadTexture(objectsSheet);
     UnloadTexture(enemySheet);
     UnloadTexture(flash);
+    UnloadFont(customFont);
 
     UnloadRenderTexture(canvas);
 
