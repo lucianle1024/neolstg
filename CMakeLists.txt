@@ -14,6 +14,18 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
+# LuaJIT
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(LUAJIT REQUIRED luajit)
+
+# sol2
+FetchContent_Declare(
+    sol2
+    GIT_REPOSITORY https://github.com/ThePhD/sol2.git
+    GIT_TAG develop
+)
+FetchContent_MakeAvailable(sol2)
+
 add_executable(${PROJECT_NAME} main.cpp
         src/player.hpp
         src/bullets.hpp
@@ -23,9 +35,12 @@ add_executable(${PROJECT_NAME} main.cpp
         src/item.hpp
         src/hud.hpp)
 
-file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
+#file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
+target_include_directories(${PROJECT_NAME} PRIVATE ${LUAJIT_INCLUDE_DIRS})
 target_link_libraries(${PROJECT_NAME} PRIVATE
         raylib
+        sol2
+        ${LUAJIT_LIBRARIES}
 )
 
 

@@ -1,3 +1,5 @@
+#define SOL_ALL_SAFETIES_ON 1
+#include <sol/sol.hpp>
 #include <raylib.h>
 #include <string>
 #include <algorithm>
@@ -64,7 +66,17 @@ int main() {
     std::vector<VFXInstance> vfxList;
     std::vector<Item> items;
 
-    spawnEnemy(enemies, EnemyType::Entity1, 320.0f, 60.0f, 0.0f, 0.0f);
+    sol::state lua;
+
+    lua.open_libraries(sol::lib::base, sol::lib::math, sol::lib::string, sol::lib::coroutine);
+    lua["spawn_enemy"] = [&enemies](int type, float x, float y, float vx, float vy) {
+        auto eType = static_cast<EnemyType>(type);
+        spawnEnemy(enemies, eType, x, y, vx, vy);
+    };
+    sol::load_result script = lua.load_file("scripts/stage0.lua");
+    sol::coroutine stageRunner = script;
+
+    //spawnEnemy(enemies, EnemyType::Entity1, 320.0f, 60.0f, 0.0f, 0.0f);
 
     // constexpr float playerBody = 16.0f;
 
@@ -81,6 +93,10 @@ int main() {
         updateItem(items, dt, canvasHeight);
 
         checkCollision(player, enemies, playerBullets, enemyBullets, vfxList, items);
+
+        if (stageRunner.valid() && stageRunner.runnable()) {
+            stageRunner();
+        }
 
         // Player shooting logic (temporary, lives in main for now)
         if (IsKeyDown(KEY_Z) && player.shootCooldown <= 0.0f) {
