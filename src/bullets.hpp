@@ -7,7 +7,7 @@
 #include <raylib.h>
 
 struct BulletPool {
-    static constexpr int MAX = 1000;
+    static constexpr int MAX = 1024;
     int count = 0;
 
     float x[MAX] = {};
