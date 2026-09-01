@@ -68,12 +68,42 @@ int main() {
 
     sol::state lua;
 
-    lua.open_libraries(sol::lib::base, sol::lib::math, sol::lib::string, sol::lib::coroutine);
-    lua["spawn_enemy"] = [&enemies](int type, float x, float y, float vx, float vy) {
+    lua.open_libraries(sol::lib::base, sol::lib::math, sol::lib::string, sol::lib::coroutine, sol::lib::table);
+
+    lua["spawn_enemy"] = [&enemies](int type, float x, float y, float vx, float vy) -> int {
         auto eType = static_cast<EnemyType>(type);
-        spawnEnemy(enemies, eType, x, y, vx, vy);
+        return spawnEnemy(enemies, eType, x, y, vx, vy);
     };
-    sol::load_result script = lua.load_file("scripts/stage0.lua");
+
+    lua["get_enemy_pos"] = [&enemies](int id) -> std::tuple<float, float> {
+        for (const auto& e : enemies) {
+            if (e.id == id && e.alive) {
+                return {e.x, e.y};
+            }
+        }
+        // If enemy is dead or off-screen, return a dummy position off-screen
+        return {-1000.0f, -1000.0f};
+    };
+
+    lua["set_enemy_pos"] = [&enemies](int id, float x, float y) {
+        for (auto& e : enemies) {
+            if (e.id == id && e.alive) {
+                e.x = x;
+                e.y = y;
+
+                // Kill C++ momentum so Lua has full control
+                e.vx = 0.0f;
+                e.vy = 0.0f;
+                return;
+            }
+        }
+    };
+
+    lua["spawn_bullet"] = [&enemyBullets](float x, float y, float vx, float vy, float radius, int frame, int type) {
+        enemyBullets.spawn(x, y, vx, vy, radius, frame, type);
+    };
+
+    sol::load_result script = lua.load_file("scripts/stages/stage0.lua");
     sol::coroutine stageRunner = script;
 
     //spawnEnemy(enemies, EnemyType::Entity1, 320.0f, 60.0f, 0.0f, 0.0f);
@@ -95,7 +125,13 @@ int main() {
         checkCollision(player, enemies, playerBullets, enemyBullets, vfxList, items);
 
         if (stageRunner.valid() && stageRunner.runnable()) {
-            stageRunner();
+            auto result = stageRunner();
+            if (!result.valid()) {
+                sol::error err = result;
+                std::cout << "\n\n========================================\n";
+                std::cout << "[CRITICAL LUA ERROR] " << err.what() << "\n";
+                std::cout << "========================================\n\n";
+            }
         }
 
         // Player shooting logic (temporary, lives in main for now)
@@ -112,8 +148,8 @@ int main() {
             drawBullets(playerBullets, objectsSheet, PlayerBulletSpriteTable, false);
             drawPlayer(player, playerSheet, false);
 
-            drawBullets(enemyBullets, objectsSheet, EnemyBulletSpriteTable, false);
             drawEnemy(enemies, enemySheet, flash, false);
+            drawBullets(enemyBullets, objectsSheet, EnemyBulletSpriteTable, false);
 
             drawVFX(vfxList, objectsSheet, playerSheet);
 

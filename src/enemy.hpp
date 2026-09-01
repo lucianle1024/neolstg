@@ -55,7 +55,10 @@ const EnemyTemplateInfo EnemyTemplateTable[] {
 };
 
 // Instances (Unique data per enemy)
+static int nextEnemyID = 1;
 struct Enemy {
+    int id = 0;
+
     EnemyType type = EnemyType::Placeholder;
 
     float x = 0.0f;
@@ -71,8 +74,9 @@ struct Enemy {
     float shootTimer = 0.0f;
 };
 
-inline void spawnEnemy(std::vector<Enemy>& enemies, EnemyType type, float x, float y, float vx, float vy) {
+inline int spawnEnemy(std::vector<Enemy>& enemies, EnemyType type, float x, float y, float vx, float vy) {
     Enemy e;
+    e.id = nextEnemyID++;
     e.type = type;
     e.x = x;
     e.y = y;
@@ -83,6 +87,8 @@ inline void spawnEnemy(std::vector<Enemy>& enemies, EnemyType type, float x, flo
     e.currentHealth = EnemyTemplateTable[static_cast<int>(type)].maxHealth;
 
     enemies.push_back(e);
+
+    return e.id;
 }
 
 inline void updateEnemy(std::vector<Enemy>& enemies, float dt, float canvasW, float canvasH,
@@ -110,22 +116,22 @@ inline void updateEnemy(std::vector<Enemy>& enemies, float dt, float canvasW, fl
         }
 
         // Shooting logic (Temporary, will refactor later)
-        e.shootTimer += dt;
-        if (e.shootTimer >= info.shootInterval) {
-            e.shootTimer = 0.0f;
-
-            // Calculate angle to player
-            float dx = player.x - e.x;
-            float dy = player.y - e.y;
-            float angle = std::atan2(dy, dx);
-
-            // Calculate velocity based on angle
-            float bvx = std::cos(angle) * info.bulletSpeed;
-            float bvy = std::sin(angle) * info.bulletSpeed;
-
-            // Spawn the bullet
-            enemyBullets.spawn(e.x, e.y, bvx, bvy, 4.0f, 0, 0);
-        }
+        // e.shootTimer += dt;
+        // if (e.shootTimer >= info.shootInterval) {
+        //     e.shootTimer = 0.0f;
+        //
+        //     // Calculate angle to player
+        //     float dx = player.x - e.x;
+        //     float dy = player.y - e.y;
+        //     float angle = std::atan2(dy, dx);
+        //
+        //     // Calculate velocity based on angle
+        //     float bvx = std::cos(angle) * info.bulletSpeed;
+        //     float bvy = std::sin(angle) * info.bulletSpeed;
+        //
+        //     // Spawn the bullet
+        //     enemyBullets.spawn(e.x, e.y, bvx, bvy, 4.0f, 0, 0);
+        // }
 
         // Despawn if enemy is way off screen or dead
         if (e.x < -100.0f || e.x > canvasW + 100.0f ||
