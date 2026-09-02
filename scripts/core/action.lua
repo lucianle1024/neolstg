@@ -24,7 +24,13 @@ function action.spawn(type, x, y, vx, vy, script_func)
     table.insert(enemy_scripts, co)
 end
 
-function action.waitEx(frames)
+-- Sub-task
+function action.async(id, script_func)
+    local co = coroutine.create(function() script_func(id) end)
+    table.insert(enemy_scripts, co)
+end
+
+function action.wait_ex(frames)
     for _ = 1, frames do
         -- Advance all living enemy scripts by 1 frame
         for i = #enemy_scripts, 1, -1 do

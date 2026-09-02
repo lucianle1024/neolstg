@@ -6,6 +6,26 @@
 
 local attack = {}
 
+function attack.aim(x, y, speed, radius, frame, type)
+    -- Get player position from C+=
+    local px, py = get_player_pos()
+
+    -- find the distance between player and enemy
+    local dx = px - x
+    local dy = py - y
+
+    -- use math.atan2 to calculate the angle in radians towards the player
+    local angle = math.atan2(dy, dx)
+
+    -- Convert that angle into directional velocity (vx, vy)
+    -- math.cos handles Left/Right movement, math.sin handles Up/Down movement
+    local vx = math.cos(angle) * speed
+    local vy = math.sin(angle) * speed
+
+    -- Spawn the bullet in C++
+    spawn_bullet(x, y, vx, vy, radius, frame, type)
+end
+
 function attack.ring(x, y, count, speed, radius, frame, type)
     local step = (2 * math.pi) / count
 

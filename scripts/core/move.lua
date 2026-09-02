@@ -6,27 +6,79 @@
 
 local move = {}
 
-function move.toPos(id, targetX, targetY, frames)
-    local startX, startY = get_enemy_pos(id)
-    if startX < -100 then return end -- Cancel if enemy is dead
+function move.to_pos(id, target_x, target_y, frame_time, smooth)
+    local start_x, start_y = get_enemy_pos(id)
+    if start_x < -100 then return end -- Cancel if enemy is dead
 
-    for i = 1, frames do
-        -- Check if enemy died while enemy is moving
-        local currentX = get_enemy_pos(id)
-        if currentX < -100 then return end
+    for i = 1, frame_time do
+        -- Check if enemy died during movement
+        local current_x = get_enemy_pos(id)
+        if current_x < -100 then return end
 
         -- "t" goes from 0.0 to 1.0 over the duration of the movement
-        local t = i / frames
-        local smoothT = t * t * (3 - 2 * t)
+        local t = i / frame_time
+
+        local percent = t
+
+        if smooth then
+            percent = t * t * (3 - 2 * t)
+        end
 
         -- Calculate the exact pixel for this frame (lerp)
-        local newX = startX + (targetX - startX) * smoothT
-        local newY = startY + (targetY - startY) * smoothT
+        local new_x = start_x + (target_x - start_x) * percent
+        local new_y = start_y + (target_y - start_y) * percent
 
         -- Tell C++ to move the sprite here
-        set_enemy_pos(id, newX, newY)
+        set_enemy_pos(id, new_x, new_y)
 
         -- wait for the next frame
+        coroutine.yield()
+    end
+end
+
+function move.steer(id, angle, speed, turn_speed, frame_time)
+    for _ = 1, frame_time do
+        local ex, ey = get_enemy_pos(id)
+        if ex < -100 then return end
+
+        -- Turn
+        angle = angle + turn_speed
+
+        local vx = math.cos(angle) * speed
+        local vy = math.sin(angle) * speed
+
+        local new_x = ex + vx
+        local new_y = ey + vy
+
+        set_enemy_pos(id, new_x, new_y)
+
+        coroutine.yield()
+    end
+end
+
+function move.curve(id, cx, cy, target_x, target_y, frames)
+    local start_x, start_y = get_enemy_pos(id)
+    if start_x < -100 then return end
+
+    for i = 1, frames do
+        local current_x = get_enemy_pos(id)
+        if current_x < -100 then return end
+
+        local t = i / frames
+
+        -- Calculate the inverse of t
+        local u = 1.0 - t
+
+        -- Pre-calculate the squared parts of the formula
+        local uu = u * u
+        local tt = t * t
+
+        -- The Quadratic Bezier Curve Formula
+        local new_x = (uu * start_x) + (2 * u * t * cx) + (tt * target_x)
+        local new_y = (uu * start_y) + (2 * u * t * cy) + (tt * target_y)
+
+        set_enemy_pos(id, new_x, new_y)
+
         coroutine.yield()
     end
 end

@@ -99,6 +99,10 @@ int main() {
         }
     };
 
+    lua["get_player_pos"] = [&player]() -> std::tuple<float, float> {
+        return {player.x, player.y};
+    };
+
     lua["spawn_bullet"] = [&enemyBullets](float x, float y, float vx, float vy, float radius, int frame, int type) {
         enemyBullets.spawn(x, y, vx, vy, radius, frame, type);
     };
