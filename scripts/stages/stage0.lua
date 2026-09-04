@@ -19,9 +19,9 @@ local function test_attack(id)
 
     action.wait(0)
 
-    --move.toPos(id, -50, -50, 120)
+    --move.to_pos(id, -50, -50, 120)
 end
 
-action.spawn(1, 100, -50, 0, 0, test_attack)
+action.spawn(1, 1, 100, -50, 0, 0, test_attack)
 
 action.wait_ex(60 * 10)

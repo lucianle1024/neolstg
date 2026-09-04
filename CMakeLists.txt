@@ -27,13 +27,29 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(sol2)
 
 add_executable(${PROJECT_NAME} main.cpp
-        src/player.hpp
-        src/bullets.hpp
-        src/enemy.hpp
-        src/collision.hpp
-        src/vfx.hpp
-        src/item.hpp
-        src/hud.hpp)
+        src/entities/Player.hpp
+        src/entities/Bullets.hpp
+        src/entities/Enemy.hpp
+        src/systems/Collision.hpp
+        src/entities/VFX.hpp
+        src/entities/Item.hpp
+        src/systems/HUD.hpp
+        src/states/GameState.hpp
+        src/states/GameState.cpp
+        src/states/Menu.hpp
+        src/states/Menu.cpp
+        src/states/Playing.hpp
+        src/states/Playing.cpp
+        src/systems/Assets.hpp
+        src/systems/Assets.cpp
+        src/entities/Bullets.cpp
+        src/entities/Enemy.cpp
+        src/entities/Player.cpp
+        src/entities/Item.cpp
+        src/entities/VFX.cpp
+        src/systems/Collision.cpp
+        src/systems/HUD.cpp
+)
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
 target_include_directories(${PROJECT_NAME} PRIVATE ${LUAJIT_INCLUDE_DIRS})

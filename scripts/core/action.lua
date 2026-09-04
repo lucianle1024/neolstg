@@ -16,8 +16,8 @@ end
 local enemy_scripts = {}
 
 -- Helper to spawn an enemy and give it a script
-function action.spawn(type, x, y, vx, vy, script_func)
-    local id = spawn_enemy(type, x, y, vx, vy)
+function action.spawn(type, hp, x, y, vx, vy, script_func)
+    local id = spawn_enemy(type, hp, x, y, vx, vy)
 
     -- Create a new coroutine for this specific enemy and save it
     local co = coroutine.create(function() script_func(id) end)
