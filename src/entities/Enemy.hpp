@@ -103,7 +103,7 @@ struct EnemyPool {
     }
 };
 
-void UpdateEnemy(EnemyPool& pool, float dt, float canvas_w, float canvas_h);
+void UpdateEnemy(EnemyPool& pool, float delta_t, float canvas_w, float canvas_h);
 
 void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash, bool show_hitbox);
 

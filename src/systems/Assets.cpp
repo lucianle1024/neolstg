@@ -14,31 +14,35 @@ void Assets::LoadAllAssets() {
 
     LoadTextureAsset("player_sheet", "assets/sprites/pl00.png");
     LoadTextureAsset("objects_sheet", "assets/sprites/objects.png");
-    Image enemy_image = LoadImage("assets/sprites/enemies.png");
-    textures["enemy_sheet"] = LoadTextureFromImage(enemy_image);
+    LoadTextureAsset("enemy_sheet", "assets/sprites/enemies.png");
+    CreateFlashTexture("flash", "assets/sprites/enemies.png");
+}
 
-    // Pixel manipulation for the flash 
-    ImageFormat(&enemy_image, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
-    Color* pixels = LoadImageColors(enemy_image);
-    for (int i = 0; i < enemy_image.width * enemy_image.height; i++) {                            
-        if (pixels[i].a > 0) {                                                              
-            pixels[i].r = 255;                                                              
-            pixels[i].g = 255;                                                              
-            pixels[i].b = 255;                                                              
-        }                                                                                   
-    }                                                                                       
-    for (int y = 0; y < enemy_image.height; y++) {                                             
-        for (int x = 0; x < enemy_image.width; x++) {                                          
-            ImageDrawPixel(&enemy_image, x, y, pixels[y * enemy_image.width + x]);
-        }                                                                                   
-    }                                                                                       
-                                                                                                
-    // Save the flashed version into the dictionary                                         
-    textures["flash"] = LoadTextureFromImage(enemy_image);
-                                                                                                
-    // Clean up temporary image data                                                        
+void Assets::CreateFlashTexture(const std::string& name, const std::string& file_name) {
+    Image image = LoadImage(file_name.c_str());
+
+    // Pixel manipulation for the flash
+    ImageFormat(&image, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+    Color* pixels = LoadImageColors(image);
+    for (int i = 0; i < image.width * image.height; i++) {
+        if (pixels[i].a > 0) {
+            pixels[i].r = 255;
+            pixels[i].g = 255;
+            pixels[i].b = 255;
+        }
+    }
+    for (int y = 0; y < image.height; y++) {
+        for (int x = 0; x < image.width; x++) {
+            ImageDrawPixel(&image, x, y, pixels[y * image.width + x]);
+        }
+    }
+
+    // Save the flashed version into the dictionary
+    textures[name] = LoadTextureFromImage(image);
+
+    // Clean up temporary image data
     UnloadImageColors(pixels);
-    UnloadImage(enemy_image);
+    UnloadImage(image);
 }
 
 // Textures

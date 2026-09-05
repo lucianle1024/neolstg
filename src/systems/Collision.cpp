@@ -14,10 +14,10 @@ bool CheckCircleCollision(float x1, float y1, float r1, float x2, float y2, floa
 }
 
 void CheckCollision(Player& player, EnemyPool& enemy_pool,
-                    BulletPool& player_bullets, BulletPool& enemy_bullets,
+                    BulletPool& player_bullet_pool, BulletPool& enemy_bullet_pool,
                     VFXPool& vfx_pool, ItemPool& item_pool) {
     // Player Bullets vs Enemies
-    for (int b = player_bullets.count - 1; b >= 0; b--) {
+    for (int b = player_bullet_pool.count - 1; b >= 0; b--) {
         bool bullet_hit = false;
 
         for (int i = 0; i < enemy_pool.count; i++) {
@@ -28,12 +28,12 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
             // Look up the hitbox radius for this enemy type
             float enemy_r = EnemyTemplateTable[static_cast<int>(e.type)].hitbox_r;
 
-            if (CheckCircleCollision(player_bullets.x[b], player_bullets.y[b], player_bullets.radius[b],
+            if (CheckCircleCollision(player_bullet_pool.x[b], player_bullet_pool.y[b], player_bullet_pool.radius[b],
                                      e.x, e.y, enemy_r)) {
                 // Enemy takes damage
                 e.current_hp -= 1;
                 e.flash_timer = 0.05f;
-                vfx_pool.SpawnVFX(VFXType::EnemyHit, player_bullets.x[b], player_bullets.y[b]);
+                vfx_pool.SpawnVFX(VFXType::EnemyHit, player_bullet_pool.x[b], player_bullet_pool.y[b]);
 
                 if (e.current_hp <= 0) {
                     e.alive = false;
@@ -50,25 +50,25 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
         }
 
         if (bullet_hit) {
-            player_bullets.RemoveBullets(b); // Swap-and-pop the bullet
+            player_bullet_pool.RemoveBullets(b); // Swap-and-pop the bullet
         }
     }
 
     // Enemy Bullets vs Player
     if (!player.invincible) {
-        for (int b = enemy_bullets.count - 1; b >= 0; b--) {
+        for (int b = enemy_bullet_pool.count - 1; b >= 0; b--) {
             float player_r = PlayerTemplateTable[static_cast<int>(player.type)].hitbox_r;
 
-            if (CheckCircleCollision(enemy_bullets.x[b], enemy_bullets.y[b], enemy_bullets.radius[b],
+            if (CheckCircleCollision(enemy_bullet_pool.x[b], enemy_bullet_pool.y[b], enemy_bullet_pool.radius[b],
                                      player.x, player.y, player_r)) {
                 player.lives -= 1;
-                enemy_bullets.RemoveBullets(b);
+                enemy_bullet_pool.RemoveBullets(b);
 
                 if (player.lives >= 0) {
                     vfx_pool.SpawnVFX(VFXType::PlayerDead, player.x, player.y);
 
                     // Clear enemy bullets when player dies
-                    enemy_bullets.count = 0;
+                    enemy_bullet_pool.count = 0;
 
                     player.death_timer = 0.5f;
                     player.invincible = true;
@@ -92,15 +92,15 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
                                      player.x, player.y, player_r)) {
                 player.lives -= 1;
 
-                for (int b = player_bullets.count - 1; b >= 0; b--) {
-                    enemy_bullets.RemoveBullets(b);
+                for (int b = player_bullet_pool.count - 1; b >= 0; b--) {
+                    enemy_bullet_pool.RemoveBullets(b);
                 }
 
                 if (player.lives >= 0) {
                     vfx_pool.SpawnVFX(VFXType::PlayerDead, player.x, player.y);
 
                     // Clear enemy bullets when player dies
-                    enemy_bullets.count = 0;
+                    enemy_bullet_pool.count = 0;
 
                     player.death_timer = 1.0f;
                     player.invincible = true;

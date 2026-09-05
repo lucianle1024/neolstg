@@ -3,7 +3,6 @@
 //
 
 #include "Enemy.hpp"
-#include "Player.cpp"
 
 void UpdateEnemy(EnemyPool& pool, float delta_t, float canvas_w, float canvas_h) {
     for (int i = pool.count - 1; i >= 0; i--) {

@@ -13,7 +13,7 @@
 bool CheckCircleCollision(float x1, float y1, float r1, float x2, float y2, float r2);
 
 void CheckCollision(Player& player, EnemyPool& enemy_pool,
-                    BulletPool& player_bullets, BulletPool& enemy_bullets,
+                    BulletPool& player_bullet_pool, BulletPool& enemy_bullet_pool,
                     VFXPool& vfx_pool, ItemPool& item_pool);
 
 #endif //NEOLSTG_COLLISION_HPP

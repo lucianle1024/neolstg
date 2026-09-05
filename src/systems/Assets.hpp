@@ -19,6 +19,8 @@ public:
 
     void LoadAllAssets();
 
+    void CreateFlashTexture(const std::string& name, const std::string& file_name);
+
     void LoadTextureAsset(const std::string& name, const std::string& file_name);
     Texture2D GetTexture(const std::string& name);
 

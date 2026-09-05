@@ -5,7 +5,6 @@
 #include <raylib.h>
 #include <algorithm>
 #include "Player.hpp"
-#include "Bullets.cpp"
 
 void RespawnPlayer(Player& p, float canvas_w, float canvas_h) {
     // Reset player position after death

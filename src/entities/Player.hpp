@@ -6,7 +6,6 @@
 #define NEOLSTG_PLAYER_HPP
 #include <raylib.h>
 #include <string>
-
 #include "Bullets.hpp"
 
 enum class PlayerType {

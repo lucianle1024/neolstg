@@ -49,6 +49,8 @@ add_executable(${PROJECT_NAME} main.cpp
         src/entities/VFX.cpp
         src/systems/Collision.cpp
         src/systems/HUD.cpp
+        src/systems/Script.hpp
+        src/systems/Script.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
