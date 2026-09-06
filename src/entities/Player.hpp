@@ -33,11 +33,11 @@ const PlayerTemplateInfo PlayerTemplateTable[] = {
 struct Player {
     PlayerType type = PlayerType::Placeholder;
 
-    float x = 320.0f;
-    float y = 400.0f;
-    int power = 20;
-    int lives = 3;
-    int bombs = 3;
+    float x = 0.0f;
+    float y = 0.0f;
+    int power = 0;
+    int lives = 0;
+    int bombs = 0;
     int score = 0;
     float sprite_frame = 0.0f;
     float shoot_cooldown = 0.0f;
@@ -48,7 +48,7 @@ struct Player {
 
 void RespawnPlayer(Player& p, float canvas_w, float canvas_h );
 
-void UpdatePlayer(Player& p, float delta_t, float canvas_w, float canvas_h);
+void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, float canvas_w, float canvas_h);
 
 void DrawPlayer(const Player& p, Texture2D& sheet, bool show_hitbox);
 

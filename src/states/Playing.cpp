@@ -15,19 +15,14 @@ void Playing::Enter() {
     player.x = canvas_w / 2.0f;
     player.y = canvas_h - 80.0f;
     player.lives = 3;
+    player.power = 10;
     player.bombs = 3;
     player.score = 0;
 }
 
 void Playing::Update(float delta_t, StateManager& sm) {
     // Stuff happens
-    UpdatePlayer(player, delta_t, canvas_w, canvas_h);
-
-    if (IsKeyDown(KEY_Z) && player.shoot_cooldown <= 0.0f) {
-        player.shoot_cooldown = 0.08f;
-        PlayerShoot(player, player_bullet_pool);
-    }
-
+    UpdatePlayer(player, player_bullet_pool, delta_t, canvas_w, canvas_h);
     UpdateEnemy(enemy_pool, delta_t, canvas_w, canvas_h);
     UpdateBullets(player_bullet_pool, delta_t, canvas_w, canvas_h);
     UpdateBullets(enemy_bullet_pool, delta_t, canvas_w, canvas_h);

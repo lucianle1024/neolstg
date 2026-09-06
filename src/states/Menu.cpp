@@ -43,18 +43,24 @@ void Menu::Update(float delta_t, StateManager& sm) {
 void Menu::Draw() {
     Font custom_font = assets.GetFont("custom_font_0");
 
-    DrawTextEx(custom_font, "Neo L-STG", {320, 100}, 40, 1, WHITE);
+    Vector2 title_size = MeasureTextEx(custom_font, "Neo L-STG", 30 ,1);
+    float title_x = (640.0f / 2.0f) - (title_size.x / 2.0f);
+    DrawTextEx(custom_font, "Neo L-STG", {title_x, 150}, 30, 1, WHITE);
 
     // Loop through all options and draw them
     for (int i = 0; i < options.size(); i++) {
+        std::string text = "> " + options[i] + " <";
+        Vector2 size = MeasureTextEx(custom_font, text.c_str(), 20 ,1);
+        Vector2 select_size = MeasureTextEx(custom_font, "> ", 20, 1);
+        float x_pos = (640.0f / 2.0f) - (size.x / 2.0f);
         int y_pos = 250 + (i * 40);
-        
+
         if (i == selected_index) {
-            std::string text = "> " + options[i];
-            DrawTextEx(custom_font, text.c_str(), {300, static_cast<float>(y_pos)}, 20, 1, YELLOW);
+            DrawTextEx(custom_font, text.c_str(), {x_pos, static_cast<float>(y_pos)}, 20, 1, YELLOW);
         }
         else {
-            DrawTextEx(custom_font, options[i].c_str(), {300, static_cast<float>(y_pos)}, 20, 1, GRAY);
+            // Self-reminder: remove + select_size.x for "better" effect
+            DrawTextEx(custom_font, options[i].c_str(), {x_pos + select_size.x, static_cast<float>(y_pos)}, 20, 1, GRAY);
         }
     }
 }

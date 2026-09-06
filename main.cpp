@@ -58,11 +58,11 @@ int main() {
         auto screen_w = static_cast<float>(GetScreenWidth());
         auto screen_h = static_cast<float>(GetScreenHeight());
         float scale = std::min(screen_w / canvas_w, screen_h / canvas_h);
-        float offsetX = (screen_w - canvas_w * scale) / 2.0f;
-        float offsetY = (screen_h - canvas_h * scale) / 2.0f;
+        float offset_x = (screen_w - canvas_w * scale) / 2.0f;
+        float offset_y = (screen_h - canvas_h * scale) / 2.0f;
 
         Rectangle canvas_src = { 0, 0, static_cast<float>(canvas_w), -static_cast<float>(canvas_h) }; // negative flips Y
-        Rectangle canvas_dst = { offsetX, offsetY, canvas_w * scale, canvas_h * scale };
+        Rectangle canvas_dst = { offset_x, offset_y, canvas_w * scale, canvas_h * scale };
 
         // Draw the canvas to the screen
         BeginDrawing();

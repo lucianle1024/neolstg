@@ -19,7 +19,7 @@ void RespawnPlayer(Player& p, float canvas_w, float canvas_h) {
     p.inv_timer = 2.0f;
 }
 
-void UpdatePlayer(Player& p, float delta_t, float canvas_w, float canvas_h) {
+void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, float canvas_w, float canvas_h) {
     const auto& info = PlayerTemplateTable[static_cast<int>(p.type)];
 
     if (p.death_timer > 0.0f) {
@@ -51,8 +51,10 @@ void UpdatePlayer(Player& p, float delta_t, float canvas_w, float canvas_h) {
         p.y += dynamicSpeed * delta_t;
     }
 
-    p.x = std::clamp(p.x, info.frame_w / 2.0f, canvas_w - info.frame_w / 2.0f);
-    p.y = std::clamp(p.y, info.frame_h / 2.0f, canvas_h - info.frame_h / 2.0f);
+    if (IsKeyDown(KEY_Z) && p.shoot_cooldown <= 0.0f) {
+        p.shoot_cooldown = 0.08f;
+        PlayerShoot(p, player_bullet_pool);
+    }
 
     if (p.shoot_cooldown > 0.0f) {
         p.shoot_cooldown -= delta_t;
@@ -64,6 +66,9 @@ void UpdatePlayer(Player& p, float delta_t, float canvas_w, float canvas_h) {
             p.invincible = false;
         }
     }
+
+    p.x = std::clamp(p.x, info.frame_w / 2.0f, canvas_w - info.frame_w / 2.0f);
+    p.y = std::clamp(p.y, info.frame_h / 2.0f, canvas_h - info.frame_h / 2.0f);
 }
 
 void DrawPlayer(const Player& p, Texture2D& sheet, bool show_hitbox = false) {
