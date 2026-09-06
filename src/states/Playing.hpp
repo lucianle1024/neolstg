@@ -36,6 +36,7 @@ public:
     void Update(float delta_t, StateManager& sm) override;
     void Draw() override;
     void Exit() override;
+    void Reset() override;
 };
 
 #endif //NEOLSTG_PLAYING_HPP

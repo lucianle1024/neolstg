@@ -5,15 +5,37 @@
 #include "GameState.hpp"
 
 void StateManager::SwitchState(GameState* new_state) {
-    if (current_state) current_state->Exit();
-    current_state = new_state;
-    if (current_state) current_state->Enter();
+    // Full transition: exit current, replace it
+    if (!states.empty()) {
+        states.top()->Exit();
+        states.pop();
+    }
+    states.push(new_state);
+    new_state->Enter();
+}
+
+void StateManager::PushState(GameState* new_state) {
+    // Overlay: freeze current, push new on top
+    states.push(new_state);
+    new_state->Enter();
+}
+
+void StateManager::PopState() {
+    // Remove overlay: no Enter() on what's below, it just resumes
+    if (!states.empty()) {
+        states.top()->Exit();
+        states.pop();
+    }
 }
 
 void StateManager::Update(float delta_t) {
-    if (current_state != nullptr) current_state->Update(delta_t, *this);
+    if (!states.empty()) {
+        states.top()->Update(delta_t, *this);
+    }
 }
 
 void StateManager::Draw() const {
-    if (current_state) current_state->Draw();
+    if (!states.empty()) {
+        states.top()->Draw();
+    }
 }

@@ -4,6 +4,7 @@
 
 #ifndef NEOLSTG_GAMESTATE_HPP
 #define NEOLSTG_GAMESTATE_HPP
+#include <stack>
 
 class StateManager;
 
@@ -14,18 +15,23 @@ public:
     virtual void Exit() {}
     virtual void Update(float delta_t, StateManager& sm) {}
     virtual void Draw() {}
+    virtual void Reset() {}
 };
 
 class StateManager {
 public:
     bool quit = false;
 
-    GameState* current_state = nullptr;
-
     GameState* menu = nullptr;
     GameState* playing = nullptr;
+    GameState* pause = nullptr;
+
+    std::stack<GameState*> states;
 
     void SwitchState(GameState* new_state);
+    void PushState(GameState* new_state);
+    void PopState();
+
     void Update(float delta_t);
     void Draw() const;
 };

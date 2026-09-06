@@ -7,6 +7,7 @@
 #include "src/states/GameState.hpp"
 #include "src/states/Playing.hpp"
 #include "src/states/Menu.hpp"
+#include "src/states/Pause.hpp"
 
 int main() {
     constexpr int game_w = 800;
@@ -17,6 +18,7 @@ int main() {
 
     InitWindow(game_w, game_h, title.c_str());
     // SetWindowState(FLAG_WINDOW_RESIZABLE);
+    SetExitKey(KEY_NULL);
 
     SetTargetFPS(60);
 
@@ -32,10 +34,12 @@ int main() {
 
     Playing playing(assets);
     Menu menu(assets);
+    Pause pause(assets);
 
     StateManager sm;
     sm.playing = &playing;
     sm.menu = &menu;
+    sm.pause = &pause;
 
     sm.SwitchState(sm.menu);
 

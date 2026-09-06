@@ -6,6 +6,8 @@
 #include "Script.hpp"
 
 void Script::Init(Player& player, EnemyPool& enemy_pool, BulletPool& enemy_bullet_pool) {
+    stage_runner = sol::coroutine{};
+    lua = sol::state{};
     lua.open_libraries(sol::lib::base, sol::lib::math, sol::lib::string, sol::lib::coroutine, sol::lib::table);
     
     lua["spawn_enemy"] = [&enemy_pool](int type, int hp, float x, float y, float vx, float vy) -> int {

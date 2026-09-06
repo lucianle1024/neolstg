@@ -6,10 +6,12 @@
 #include "../systems/Collision.hpp"
 #include "../systems/HUD.hpp"
 
-void Playing::Enter() {
-    // Initialize stuff
-    script.Init(player, enemy_pool, enemy_bullet_pool);
-    script.LoadStage("scripts/stages/stage0.lua");
+void Playing::Reset() {
+    enemy_pool.count = 0;
+    player_bullet_pool.count = 0;
+    enemy_bullet_pool.count = 0;
+    vfx_pool.count = 0;
+    item_pool.count = 0;
 
     player.type = PlayerType::Player1;
     player.x = canvas_w / 2.0f;
@@ -18,10 +20,23 @@ void Playing::Enter() {
     player.power = 10;
     player.bombs = 3;
     player.score = 0;
+
+    script.Init(player, enemy_pool, enemy_bullet_pool);
+    script.LoadStage("scripts/stages/stage0.lua");
+}
+
+void Playing::Enter() {
+    // Initialize stuff
+    Reset();
 }
 
 void Playing::Update(float delta_t, StateManager& sm) {
     // Stuff happens
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        sm.PushState(sm.pause);
+        return;
+    }
+
     UpdatePlayer(player, player_bullet_pool, delta_t, canvas_w, canvas_h);
     UpdateEnemy(enemy_pool, delta_t, canvas_w, canvas_h);
     UpdateBullets(player_bullet_pool, delta_t, canvas_w, canvas_h);
@@ -32,6 +47,7 @@ void Playing::Update(float delta_t, StateManager& sm) {
     CheckCollision(player, enemy_pool, player_bullet_pool, enemy_bullet_pool, vfx_pool, item_pool);
 
     script.Update();
+
 }
 
 void Playing::Draw() {
