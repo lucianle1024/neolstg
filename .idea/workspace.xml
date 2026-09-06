@@ -60,19 +60,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/systems/Script.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/systems/Script.hpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/Enemy.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/Enemy.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/Enemy.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/Enemy.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/Player.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/Player.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/Player.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/Player.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/Assets.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/Assets.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/Assets.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/Assets.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/Collision.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/Collision.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/Collision.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/Collision.hpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -165,11 +154,6 @@
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.neolstg">
-    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
-      <method v="2">
-        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="Continuous" type="CMakeRunConfiguration" factoryName="Application" folderName="CTestDashboardTargets" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="neolstg" TARGET_NAME="Continuous" CONFIG_NAME="Debug">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -306,6 +290,11 @@
       </method>
     </configuration>
     <configuration name="NightlyUpdate" type="CMakeRunConfiguration" factoryName="Application" folderName="CTestDashboardTargets" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="neolstg" TARGET_NAME="NightlyUpdate" CONFIG_NAME="Debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>

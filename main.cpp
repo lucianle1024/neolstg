@@ -9,21 +9,21 @@
 #include "src/states/Menu.hpp"
 
 int main() {
-    constexpr int gameWidth = 800;
-    constexpr int gameHeight = 600;
-    constexpr float canvasWidth = 640.0f;
-    constexpr float canvasHeight = 480.0f;
+    constexpr int game_w = 800;
+    constexpr int game_h= 600;
+    constexpr float canvas_w = 640.0f;
+    constexpr float canvas_h = 480.0f;
     const std::string title = "Test";
 
-    InitWindow(gameWidth, gameHeight, title.c_str());
+    InitWindow(game_w, game_h, title.c_str());
     // SetWindowState(FLAG_WINDOW_RESIZABLE);
 
     SetTargetFPS(60);
 
     // Create virtual canvas
     RenderTexture2D canvas = LoadRenderTexture(
-        static_cast<int>(canvasWidth),
-        static_cast<int>(canvasHeight)
+        static_cast<int>(canvas_w),
+        static_cast<int>(canvas_h)
     );
 
     // Load assets manager
@@ -55,19 +55,19 @@ int main() {
         EndTextureMode();
 
         // Scale canvas to fit the window
-        auto screenWidth = static_cast<float>(GetScreenWidth());
-        auto screenHeight = static_cast<float>(GetScreenHeight());
-        float scale = std::min(screenWidth / canvasWidth, screenHeight / canvasHeight);
-        float offsetX = (screenWidth - canvasWidth * scale) / 2.0f;
-        float offsetY = (screenHeight - canvasHeight * scale) / 2.0f;
+        auto screen_w = static_cast<float>(GetScreenWidth());
+        auto screen_h = static_cast<float>(GetScreenHeight());
+        float scale = std::min(screen_w / canvas_w, screen_h / canvas_h);
+        float offsetX = (screen_w - canvas_w * scale) / 2.0f;
+        float offsetY = (screen_h - canvas_h * scale) / 2.0f;
 
-        Rectangle canvasSrc = { 0, 0, static_cast<float>(canvasWidth), -static_cast<float>(canvasHeight) }; // negative flips Y
-        Rectangle canvasDst = { offsetX, offsetY, canvasWidth * scale, canvasHeight * scale };
+        Rectangle canvas_src = { 0, 0, static_cast<float>(canvas_w), -static_cast<float>(canvas_h) }; // negative flips Y
+        Rectangle canvas_dst = { offsetX, offsetY, canvas_w * scale, canvas_h * scale };
 
         // Draw the canvas to the screen
         BeginDrawing();
         ClearBackground(BLACK);
-        DrawTexturePro(canvas.texture, canvasSrc, canvasDst, {0, 0}, 0.0f, WHITE);
+        DrawTexturePro(canvas.texture, canvas_src, canvas_dst, {0, 0}, 0.0f, WHITE);
         EndDrawing();
     }
 
