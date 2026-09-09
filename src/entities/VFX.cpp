@@ -21,6 +21,8 @@ void UpdateVFX(VFXPool& pool, float delta_t) {
             }
         }
 
+        v.y += info.vy * delta_t;
+
         // Despawn when animation completes
         if (v.anim_done) {
             pool.RemoveVFX(i);

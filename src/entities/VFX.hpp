@@ -19,6 +19,7 @@ struct VFXTemplateInfo {
     int max_frames;
     float anim_speed;
     int texture_index;
+    float vy;
 };
 
 // Database
@@ -26,16 +27,16 @@ const VFXTemplateInfo VFXTemplateTable[] = {
     // srcX, srcY, frameW, frameH, maxFrames, AnimSpeed
 
     // 0. Placeholder
-    { 0.0f,  0.0f,  0.0f, 0.0f, 0, 0.0f, 0 },
+    { 0.0f,  0.0f,  0.0f, 0.0f, 0, 0.0f, 0, 0.0f },
 
     // 1. Enemy hit
-    { 0.0f,  72.0f, 16.0f, 16.0f, 4, 0.05f, 0 },
+    { 0.0f,  72.0f, 16.0f, 16.0f, 4, 0.05f, 0, -120.0f },
 
     // 2. Enemy dead
-    { 256.0f, 0.0f, 32.0f, 32.0f, 8, 0.1f, 0 },
+    { 256.0f, 0.0f, 32.0f, 32.0f, 8, 0.1f, 0, 0.0f },
 
     // 3. Player dead
-    {128.0f,  0.0f,  32.0f, 47.0f, 6, 0.1f,  1 },
+    {128.0f,  0.0f,  32.0f, 47.0f, 6, 0.1f,  1, 0.0f },
 };
 
 struct VFXInstance {
