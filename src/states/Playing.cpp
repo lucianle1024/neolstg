@@ -14,8 +14,8 @@ void Playing::Reset() {
     item_pool.count = 0;
 
     player.type = PlayerType::Player1;
-    player.x = canvas_w / 2.0f;
-    player.y = canvas_h - 80.0f;
+    player.x = Config::canvas_w / 2.0f;
+    player.y = Config::canvas_h - 80.0f;
     player.lives = 3;
     player.power = 10;
     player.bombs = 3;
@@ -37,12 +37,12 @@ void Playing::Update(float delta_t, StateManager& sm) {
         return;
     }
 
-    UpdatePlayer(player, player_bullet_pool, delta_t, canvas_w, canvas_h);
-    UpdateEnemy(enemy_pool, delta_t, canvas_w, canvas_h);
-    UpdateBullets(player_bullet_pool, delta_t, canvas_w, canvas_h);
-    UpdateBullets(enemy_bullet_pool, delta_t, canvas_w, canvas_h);
+    UpdatePlayer(player, player_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
+    UpdateEnemy(enemy_pool, delta_t, Config::canvas_w, Config::canvas_h);
+    UpdateBullets(player_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
+    UpdateBullets(enemy_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
     UpdateVFX(vfx_pool, delta_t);
-    UpdateItem(item_pool, delta_t, canvas_h);
+    UpdateItem(item_pool, delta_t, Config::canvas_h);
 
     CheckCollision(player, enemy_pool, player_bullet_pool, enemy_bullet_pool, vfx_pool, item_pool);
 

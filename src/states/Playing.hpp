@@ -5,6 +5,7 @@
 #ifndef NEOLSTG_PLAYING_HPP
 #define NEOLSTG_PLAYING_HPP
 #include "GameState.hpp"
+#include "../systems/Config.hpp"
 #include "../systems/Assets.hpp"
 #include "../systems/Script.hpp"
 #include "../entities/Player.hpp"
@@ -24,10 +25,6 @@ private:
     BulletPool enemy_bullet_pool;
     VFXPool vfx_pool;
     ItemPool item_pool;
-
-    // Temporary, will refactor later
-    float canvas_w = 640.0f;
-    float canvas_h = 480.0f;
 
 public:
     Playing(Assets& a) : assets(a) {}

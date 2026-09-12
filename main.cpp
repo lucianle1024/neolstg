@@ -3,6 +3,7 @@
 #include <raylib.h>
 #include <string>
 #include <algorithm>
+#include "src/systems/Config.hpp"
 #include "src/systems/Assets.hpp"
 #include "src/states/GameState.hpp"
 #include "src/states/Playing.hpp"
@@ -11,9 +12,8 @@
 
 int main() {
     constexpr int game_w = 800;
-    constexpr int game_h= 600;
-    constexpr float canvas_w = 640.0f;
-    constexpr float canvas_h = 480.0f;
+    constexpr int game_h = 600;
+    
     const std::string title = "Test";
 
     InitWindow(game_w, game_h, title.c_str());
@@ -24,8 +24,8 @@ int main() {
 
     // Create virtual canvas
     RenderTexture2D canvas = LoadRenderTexture(
-        static_cast<int>(canvas_w),
-        static_cast<int>(canvas_h)
+        static_cast<int>(Config::canvas_w),
+        static_cast<int>(Config::canvas_h)
     );
 
     // Load assets manager
@@ -61,12 +61,12 @@ int main() {
         // Scale canvas to fit the window
         auto screen_w = static_cast<float>(GetScreenWidth());
         auto screen_h = static_cast<float>(GetScreenHeight());
-        float scale = std::min(screen_w / canvas_w, screen_h / canvas_h);
-        float offset_x = (screen_w - canvas_w * scale) / 2.0f;
-        float offset_y = (screen_h - canvas_h * scale) / 2.0f;
+        float scale = std::min(screen_w / Config::canvas_w, screen_h / Config::canvas_h);
+        float offset_x = (screen_w - Config::canvas_w * scale) / 2.0f;
+        float offset_y = (screen_h - Config::canvas_h * scale) / 2.0f;
 
-        Rectangle canvas_src = { 0, 0, static_cast<float>(canvas_w), -static_cast<float>(canvas_h) }; // negative flips Y
-        Rectangle canvas_dst = { offset_x, offset_y, canvas_w * scale, canvas_h * scale };
+        Rectangle canvas_src = { 0, 0, static_cast<float>(Config::canvas_w), -static_cast<float>(Config::canvas_h) }; // negative flips Y
+        Rectangle canvas_dst = { offset_x, offset_y, Config::canvas_w * scale, Config::canvas_h * scale };
 
         // Draw the canvas to the screen
         BeginDrawing();

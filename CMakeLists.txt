@@ -53,6 +53,7 @@ add_executable(${PROJECT_NAME} main.cpp
         src/systems/Script.cpp
         src/states/Pause.hpp
         src/states/Pause.cpp
+        src/systems/Config.hpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
