@@ -5,10 +5,11 @@
 #include <raylib.h>
 #include <algorithm>
 #include "Player.hpp"
+#include "../systems/Config.hpp"
 
 static const PlayerTemplateInfo player_array[] {
     // 0. Player0
-    {"none", 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {},
 
     // 1. Player1
     { "player_sprite", 32.0f, 48.0f, 2.0f, 300.0f, 150.0f}
@@ -21,7 +22,7 @@ const PlayerTemplateInfo& GetPlayerTemplate(int index) {
 void RespawnPlayer(Player& p, float canvas_w, float canvas_h) {
     // Reset player position after death
     p.x = canvas_w / 2.0f;
-    p.y = canvas_h - 80.0f;
+    p.y = canvas_h;
 
     // Lose some power
     p.power = std::max(0, p.power - 5);
@@ -29,6 +30,8 @@ void RespawnPlayer(Player& p, float canvas_w, float canvas_h) {
     // Invincibility window
     p.invincible = true;
     p.inv_timer = 2.0f;
+
+    p.respawning = true;
 }
 
 void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, float canvas_w, float canvas_h) {
@@ -38,7 +41,21 @@ void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, floa
         p.death_timer -= delta_t;
         if (p.death_timer <= 0.0f) {
             RespawnPlayer(p, canvas_w, canvas_h);
+
         }
+        return;
+    }
+
+    constexpr float vy = -300.0f;
+
+    if (p.respawning) {
+        p.y += vy * delta_t;
+
+        if (p.y <= Config::player_spawn_y) {
+            p.y = Config::player_spawn_y;
+            p.respawning = false;
+        }
+
         return;
     }
 

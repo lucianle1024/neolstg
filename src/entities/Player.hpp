@@ -36,6 +36,7 @@ struct Player {
     bool invincible = false;
     float inv_timer = 0.0f;
     float death_timer = 0.0f;
+    bool respawning = false;
 };
 
 const PlayerTemplateInfo& GetPlayerTemplate(int index);

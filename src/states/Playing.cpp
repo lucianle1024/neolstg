@@ -15,8 +15,7 @@ void Playing::Reset() {
 
     player.type = PlayerType::Player1;
     player.x = Config::canvas_w / 2.0f;
-    player.y = Config::canvas_h - 80.0f;
-    player.lives = 3;
+    player.y = Config::player_spawn_y;
     player.power = 10;
     player.bombs = 3;
     player.score = 0;
