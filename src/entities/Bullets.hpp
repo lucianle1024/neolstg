@@ -6,6 +6,11 @@
 #define NEOLSTG_BULLETS_HPP
 #include <raylib.h>
 
+enum class BulletOwner {
+    Player,
+    Enemy,
+};
+
 struct BulletPool {
     static constexpr int MAX = 1024;
     int count = 0;
@@ -46,16 +51,12 @@ struct BulletSpriteInfo {
     float src_x, src_y, frame_w, frame_h;
 };
 
-const BulletSpriteInfo PlayerBulletSpriteTable[] = {
-    {0, 23, 16 ,16},
-};
+const BulletSpriteInfo& GetPlayerBulletSprite(int type);
 
-const BulletSpriteInfo EnemyBulletSpriteTable[] = {
-    {0, 23, 16 ,16},
-};
+const BulletSpriteInfo& GetEnemyBulletSprite(int type);
 
 void UpdateBullets(BulletPool& pool, float delta_t, float canvas_w, float canvas_h);
 
-void DrawBullets(const BulletPool& pool, Texture2D& sheet, const BulletSpriteInfo* sprite_table, bool show_hitbox);
+void DrawBullets(const BulletPool& pool, Texture2D& sheet, BulletOwner owner, bool show_hitbox);
 
 #endif //NEOLSTG_BULLETS_HPP

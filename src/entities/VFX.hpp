@@ -22,23 +22,6 @@ struct VFXTemplateInfo {
     float vy;
 };
 
-// Database
-const VFXTemplateInfo VFXTemplateTable[] = {
-    // srcX, srcY, frameW, frameH, maxFrames, AnimSpeed
-
-    // 0. Placeholder
-    { 0.0f,  0.0f,  0.0f, 0.0f, 0, 0.0f, 0, 0.0f },
-
-    // 1. Enemy hit
-    { 0.0f,  72.0f, 16.0f, 16.0f, 4, 0.05f, 0, -120.0f },
-
-    // 2. Enemy dead
-    { 256.0f, 0.0f, 32.0f, 32.0f, 8, 0.1f, 0, 0.0f },
-
-    // 3. Player dead
-    {128.0f,  0.0f,  32.0f, 47.0f, 6, 0.1f,  1, 0.0f },
-};
-
 struct VFXInstance {
     VFXType type = VFXType::Placeholder;
     float x = 0.0f;
@@ -47,6 +30,8 @@ struct VFXInstance {
     float anim_timer = 0.0f;
     bool anim_done = false; // True when animation ends
 };
+
+const VFXTemplateInfo& GetVFXTemplate(int index);
 
 struct VFXPool {
     static constexpr int MAX = 1024;

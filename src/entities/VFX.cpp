@@ -4,10 +4,30 @@
 
 #include "VFX.hpp"
 
+static const VFXTemplateInfo vfx_array[] {
+    // src_X, src_y, frame_w, frame_h, max_frames, anim_speed
+
+    // 0. Placeholder
+    { 0.0f,  0.0f,  0.0f, 0.0f, 0, 0.0f, 0, 0.0f },
+
+    // 1. Enemy hit
+    { 0.0f,  72.0f, 16.0f, 16.0f, 4, 0.05f, 0, -120.0f },
+
+    // 2. Enemy dead
+    { 256.0f, 0.0f, 32.0f, 32.0f, 8, 0.1f, 0, 0.0f },
+
+    // 3. Player dead
+    {128.0f,  0.0f,  32.0f, 47.0f, 6, 0.1f,  1, 0.0f },
+};
+
+const VFXTemplateInfo& GetVFXTemplate(int index) {
+    return vfx_array[index];
+}
+
 void UpdateVFX(VFXPool& pool, float delta_t) {
     for (int i = pool.count - 1; i >= 0; i--) {
         auto& v = pool.vfx[i];
-        const auto& info = VFXTemplateTable[static_cast<int>(v.type)];
+        const auto& info = GetVFXTemplate(static_cast<int>(v.type));
 
         // Animate
         v.anim_timer += delta_t;
@@ -33,7 +53,7 @@ void UpdateVFX(VFXPool& pool, float delta_t) {
 void DrawVFX(VFXPool& pool, Texture2D& objects_sheet, Texture2D& player_sheet) {
     for (int i = 0; i < pool.count; i++) {
         const auto& v = pool.vfx[i];
-        const auto& info = VFXTemplateTable[static_cast<int>(v.type)];
+        const auto& info = GetVFXTemplate(static_cast<int>(v.type));
         Texture2D& sheet = (info.texture_index == 0) ? objects_sheet : player_sheet;
 
         Rectangle src = {

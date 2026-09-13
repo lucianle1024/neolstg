@@ -17,17 +17,6 @@ struct ItemTemplateInfo {
     float src_x, src_y, frame_w, frame_h, hitbox_r;
 };
 
-const ItemTemplateInfo ItemTemplateTable[] = {
-    // 0. Placeholder
-    {0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
-
-    // 1. Power
-    {1, 0.0f, 0.0f, 16.0f, 16.0f,  8.0f},
-
-    // 2. Score
-    {2, 0.0f, 0.0f, 16.0f, 16.0f,  8.0f},
-};
-
 struct Item {
     ItemType type = ItemType::Placeholder;
     float x = 0.0f;
@@ -35,6 +24,8 @@ struct Item {
     float vx = 0.0f;
     float vy = -120.0f;
 };
+
+const ItemTemplateInfo& GetItemTemplate(int index);
 
 struct ItemPool {
     static constexpr int MAX = 1024;

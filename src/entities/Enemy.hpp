@@ -26,30 +26,7 @@ struct EnemyTemplateInfo {
     int score_value;
 };
 
-// Enemy database
-const EnemyTemplateInfo EnemyTemplateTable[] {
-    // src_x, src_y, frame_w, frame_h, frame_gap, max_frames, anim_speed, max_health, hitbox_r, score_value
-
-    // 0. Placeholder
-    { 0.0f,  0.0f,  0.0f, 0.0f, 0.0f, 0, 0.0f, 0, 0.0f, 0 },
-
-    // 1. Entity1
-{
-    12.0f,
-    6.0f,
-    32.0f,
-    32.0f,
-    4.0f,
-    3,
-    0.5f,
-    5,
-    8.0f,
-    100,
-    },
-};
-
 // Instances (Unique data per enemy)
-static int next_enemy_id = 1;
 struct Enemy {
     int id = 0;
 
@@ -68,6 +45,8 @@ struct Enemy {
     float shoot_timer = 0.0f;
 };
 
+const EnemyTemplateInfo& GetEnemyTemplate(int index);
+
 struct EnemyPool {
     static constexpr int MAX = 512;
     Enemy enemies[MAX];
@@ -78,29 +57,7 @@ struct EnemyPool {
         enemies[i] = enemies[count];
     }
 
-    int SpawnEnemy(EnemyType type, int hp_override, float x, float y, float vx, float vy) {
-        if (count >= MAX) return - 1;
-
-        enemies[count] = Enemy();
-
-        enemies[count].id = next_enemy_id++;
-        enemies[count].type = type;
-        enemies[count].x = x;
-        enemies[count].y = y;
-        enemies[count].vx = vx;
-        enemies[count].vy = vy;
-
-        // Look up max health from the template database
-        if (hp_override > 0) {
-            enemies[count].current_hp = hp_override;
-        }
-        else {
-            enemies[count].current_hp = EnemyTemplateTable[static_cast<int>(type)].max_hp;
-        }
-
-        count++;
-        return enemies[count - 1].id;
-    }
+    int SpawnEnemy(EnemyType type, int hp_override, float x, float y, float vx, float vy);
 };
 
 void UpdateEnemy(EnemyPool& pool, float delta_t, float canvas_w, float canvas_h);

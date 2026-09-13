@@ -59,11 +59,11 @@ void Playing::Draw() {
     Texture2D enemy_sheet = assets.GetTexture("enemy_sheet");
     Texture2D flash = assets.GetTexture("flash");
 
-    DrawBullets(player_bullet_pool, objects_sheet, PlayerBulletSpriteTable, false);
+    DrawBullets(player_bullet_pool, objects_sheet, BulletOwner::Player, false);
     DrawPlayer(player, player_sheet, false);
 
     DrawEnemy(enemy_pool, enemy_sheet, flash, false);
-    DrawBullets(enemy_bullet_pool, objects_sheet, EnemyBulletSpriteTable, false);
+    DrawBullets(enemy_bullet_pool, objects_sheet, BulletOwner::Enemy, false);
 
     DrawVFX(vfx_pool, objects_sheet, player_sheet);
 

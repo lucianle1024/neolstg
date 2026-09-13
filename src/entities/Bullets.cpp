@@ -4,6 +4,22 @@
 
 #include "Bullets.hpp"
 
+static const BulletSpriteInfo player_bullet_array[] = {
+    {0, 23, 16 ,16},
+};
+
+static const BulletSpriteInfo enemy_bullet_array[] = {
+    {0, 23, 16 ,16},
+};
+
+const BulletSpriteInfo& GetPlayerBulletSprite(int type) {
+    return player_bullet_array[type];
+}
+
+const BulletSpriteInfo& GetEnemyBulletSprite(int type) {
+    return enemy_bullet_array[type];
+}
+
 void UpdateBullets(BulletPool& pool, float delta_t, float canvas_w, float canvas_h) {
     for (int i = pool.count - 1; i >= 0; i--) {
         pool.x[i] += pool.vx[i] * delta_t;
@@ -16,9 +32,11 @@ void UpdateBullets(BulletPool& pool, float delta_t, float canvas_w, float canvas
     }
 }
 
-void DrawBullets(const BulletPool& pool, Texture2D& sheet, const BulletSpriteInfo* sprite_table, bool show_hitbox = false) {
+void DrawBullets(const BulletPool& pool, Texture2D& sheet, BulletOwner owner, bool show_hitbox = false) {
     for (int i = 0; i < pool.count; i++) {
-        const auto& info = sprite_table[pool.type[i]];
+        const auto& info = (owner == BulletOwner::Player)
+            ? GetPlayerBulletSprite(pool.type[i])
+            : GetEnemyBulletSprite(pool.type[i]);
 
         Rectangle src = {info.src_x + static_cast<float>(pool.frame[i]) * info.frame_w,
                             info.src_y, info.frame_w, info.frame_h};

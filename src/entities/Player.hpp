@@ -22,14 +22,6 @@ struct PlayerTemplateInfo {
     float focus_speed;
 };
 
-const PlayerTemplateInfo PlayerTemplateTable[] = {
-    // 0. Player0
-    {"none", 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
-
-    // 1. Player1
-    { "player_sprite", 32.0f, 48.0f, 2.0f, 300.0f, 150.0f}
-};
-
 struct Player {
     PlayerType type = PlayerType::Placeholder;
 
@@ -45,6 +37,8 @@ struct Player {
     float inv_timer = 0.0f;
     float death_timer = 0.0f;
 };
+
+const PlayerTemplateInfo& GetPlayerTemplate(int index);
 
 void RespawnPlayer(Player& p, float canvas_w, float canvas_h );
 

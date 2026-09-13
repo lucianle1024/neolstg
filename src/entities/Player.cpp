@@ -6,6 +6,18 @@
 #include <algorithm>
 #include "Player.hpp"
 
+static const PlayerTemplateInfo player_array[] {
+    // 0. Player0
+    {"none", 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+
+    // 1. Player1
+    { "player_sprite", 32.0f, 48.0f, 2.0f, 300.0f, 150.0f}
+};
+
+const PlayerTemplateInfo& GetPlayerTemplate(int index) {
+    return player_array[index];
+}
+
 void RespawnPlayer(Player& p, float canvas_w, float canvas_h) {
     // Reset player position after death
     p.x = canvas_w / 2.0f;
@@ -20,7 +32,7 @@ void RespawnPlayer(Player& p, float canvas_w, float canvas_h) {
 }
 
 void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, float canvas_w, float canvas_h) {
-    const auto& info = PlayerTemplateTable[static_cast<int>(p.type)];
+    const auto& info = GetPlayerTemplate(static_cast<int>(p.type));
 
     if (p.death_timer > 0.0f) {
         p.death_timer -= delta_t;
@@ -30,14 +42,14 @@ void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, floa
         return;
     }
 
-    float dynamicSpeed = IsKeyDown(KEY_LEFT_SHIFT) ? info.focus_speed : info.move_speed;
+    float dynamic_speed = IsKeyDown(KEY_LEFT_SHIFT) ? info.focus_speed : info.move_speed;
 
     if (IsKeyDown(KEY_RIGHT)) {
-        p.x += dynamicSpeed * delta_t;
+        p.x += dynamic_speed * delta_t;
         p.sprite_frame = 3;
     }
     else if (IsKeyDown(KEY_LEFT)) {
-        p.x -= dynamicSpeed * delta_t;
+        p.x -= dynamic_speed * delta_t;
         p.sprite_frame = 2;
     }
     else {
@@ -45,10 +57,10 @@ void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, floa
     }
 
     if (IsKeyDown(KEY_UP)) {
-        p.y -= dynamicSpeed * delta_t;
+        p.y -= dynamic_speed * delta_t;
     }
     if (IsKeyDown(KEY_DOWN)) {
-        p.y += dynamicSpeed * delta_t;
+        p.y += dynamic_speed * delta_t;
     }
 
     if (IsKeyDown(KEY_Z) && p.shoot_cooldown <= 0.0f) {
@@ -74,7 +86,7 @@ void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, floa
 void DrawPlayer(const Player& p, Texture2D& sheet, bool show_hitbox = false) {
     if (p.death_timer > 0.0f) return;
 
-    const auto& info = PlayerTemplateTable[static_cast<int>(p.type)];
+    const auto& info = GetPlayerTemplate(static_cast<int>(p.type));
     Rectangle src = {p.sprite_frame * info.frame_w, 0, info.frame_w, info.frame_h};
     Rectangle dst = {p.x - info.frame_w / 2.0f, p.y - info.frame_h / 2.0f, info.frame_w, info.frame_h};
     DrawTexturePro(sheet, src, dst, {0, 0}, 0.0f, WHITE);

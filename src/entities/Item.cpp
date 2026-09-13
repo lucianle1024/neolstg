@@ -4,6 +4,21 @@
 
 #include "Item.hpp"
 
+static const ItemTemplateInfo item_array[] {
+    // 0. Placeholder
+    {},
+
+    // 1. Power
+    {1, 0.0f, 0.0f, 16.0f, 16.0f,  8.0f},
+
+    // 2. Score
+    {2, 0.0f, 0.0f, 16.0f, 16.0f,  8.0f},
+};
+
+const ItemTemplateInfo& GetItemTemplate(int index) {
+    return item_array[index];
+}
+
 void UpdateItem(ItemPool& pool, float delta_t, float canvas_h) {
     constexpr float gravity = 120.0f;
 
@@ -24,7 +39,7 @@ void DrawItem(const ItemPool& pool, Texture2D& sheet, bool show_hitbox = false) 
     // Loop forwards based on the active count
     for (int i = 0; i < pool.count; i++) {
         const auto& item = pool.items[i];
-        const auto& info = ItemTemplateTable[static_cast<int>(item.type)];
+        const auto& info = GetItemTemplate(static_cast<int>(item.type));
 
         Rectangle src = { static_cast<float>(info.frame) * info.frame_w,
                           info.src_y, info.frame_w, info.frame_h };

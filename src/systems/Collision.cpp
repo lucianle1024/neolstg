@@ -26,7 +26,8 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
             if (!e.alive) continue;
 
             // Look up the hitbox radius for this enemy type
-            float enemy_r = EnemyTemplateTable[static_cast<int>(e.type)].hitbox_r;
+            const auto& enemy_in_array = GetEnemyTemplate(static_cast<int>(e.type));
+            float enemy_r = enemy_in_array.hitbox_r;
 
             if (CheckCircleCollision(player_bullet_pool.x[b], player_bullet_pool.y[b], player_bullet_pool.radius[b],
                                      e.x, e.y, enemy_r)) {
@@ -57,7 +58,8 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
     // Enemy Bullets vs Player
     if (!player.invincible) {
         for (int b = enemy_bullet_pool.count - 1; b >= 0; b--) {
-            float player_r = PlayerTemplateTable[static_cast<int>(player.type)].hitbox_r;
+            const auto& player_in_array= GetPlayerTemplate(static_cast<int>(player.type));
+            float player_r = player_in_array.hitbox_r;
 
             if (CheckCircleCollision(enemy_bullet_pool.x[b], enemy_bullet_pool.y[b], enemy_bullet_pool.radius[b],
                                      player.x, player.y, player_r)) {
@@ -85,8 +87,11 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
 
             if (!e.alive) continue;
 
-            float enemy_r = EnemyTemplateTable[static_cast<int>(e.type)].hitbox_r;
-            float player_r = PlayerTemplateTable[static_cast<int>(player.type)].hitbox_r;
+            const auto& enemy_in_array = GetEnemyTemplate(static_cast<int>(e.type));
+            float enemy_r = enemy_in_array.hitbox_r;
+
+            const auto& player_in_array = GetPlayerTemplate(static_cast<int>(player.type));
+            float player_r = player_in_array.hitbox_r;
 
             if (CheckCircleCollision(e.x, e.y, enemy_r,
                                      player.x, player.y, player_r)) {
@@ -113,8 +118,12 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
     // Player vs Items (Collection)
     for (int i = item_pool.count - 1; i >= 0; i--) {
         auto& item = item_pool.items[i];
-        float item_r = ItemTemplateTable[static_cast<int>(item.type)].hitbox_r;
-        float player_r = PlayerTemplateTable[static_cast<int>(player.type)].hitbox_r;
+
+        const auto& item_in_array = GetItemTemplate(static_cast<int>(item.type));
+        float item_r = item_in_array.hitbox_r;
+
+        const auto& player_in_array = GetPlayerTemplate(static_cast<int>(player.type));
+        float player_r = player_in_array.hitbox_r;
 
         if (CheckCircleCollision(player.x, player.y, player_r * 6.0f,
                                  item.x, item.y, item_r)) {
