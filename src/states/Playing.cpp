@@ -16,6 +16,7 @@ void Playing::Reset() {
     player.type = PlayerType::Player1;
     player.x = Config::canvas_w / 2.0f;
     player.y = Config::player_spawn_y;
+    player.lives = 1;
     player.power = 10;
     player.bombs = 3;
     player.score = 0;
@@ -31,6 +32,11 @@ void Playing::Enter() {
 
 void Playing::Update(float delta_t, StateManager& sm) {
     // Stuff happens
+    if (player.lives < 0) {
+        sm.SwitchState(sm.game_over);
+        return;
+    }
+
     if (IsKeyPressed(KEY_ESCAPE)) {
         sm.PushState(sm.pause);
         return;

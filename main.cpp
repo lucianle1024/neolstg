@@ -3,6 +3,8 @@
 #include <raylib.h>
 #include <string>
 #include <algorithm>
+
+#include "src/states/GameOver.hpp"
 #include "src/systems/Config.hpp"
 #include "src/systems/Assets.hpp"
 #include "src/states/GameState.hpp"
@@ -35,11 +37,13 @@ int main() {
     Playing playing(assets);
     Menu menu(assets);
     Pause pause(assets);
+    GameOver game_over(assets);
 
     StateManager sm;
     sm.playing = &playing;
     sm.menu = &menu;
     sm.pause = &pause;
+    sm.game_over = &game_over;
 
     sm.SwitchState(sm.menu);
 
