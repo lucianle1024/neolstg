@@ -26,7 +26,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(sol2)
 
-add_executable(${PROJECT_NAME} main.cpp
+add_executable(${PROJECT_NAME} src/main.cpp
         src/entities/Player.hpp
         src/entities/Bullets.hpp
         src/entities/Enemy.hpp

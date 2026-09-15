@@ -4,13 +4,13 @@
 #include <string>
 #include <algorithm>
 
-#include "src/states/GameOver.hpp"
-#include "src/systems/Config.hpp"
-#include "src/systems/Assets.hpp"
-#include "src/states/GameState.hpp"
-#include "src/states/Playing.hpp"
-#include "src/states/Menu.hpp"
-#include "src/states/Pause.hpp"
+#include "states/GameOver.hpp"
+#include "systems/Config.hpp"
+#include "systems/Assets.hpp"
+#include "states/GameState.hpp"
+#include "states/Playing.hpp"
+#include "states/Menu.hpp"
+#include "states/Pause.hpp"
 
 int main() {
     constexpr int game_w = 800;
