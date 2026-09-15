@@ -5,7 +5,6 @@
 #ifndef NEOLSTG_PLAYING_HPP
 #define NEOLSTG_PLAYING_HPP
 #include "GameState.hpp"
-#include "../systems/Config.hpp"
 #include "../systems/Assets.hpp"
 #include "../systems/Script.hpp"
 #include "../entities/Player.hpp"
@@ -13,6 +12,7 @@
 #include "../entities/Enemy.hpp"
 #include "../entities/VFX.hpp"
 #include "../entities/Item.hpp"
+#include "../entities/Bomb.hpp"
 
 class Playing : public GameState {
 private:
@@ -25,6 +25,7 @@ private:
     BulletPool enemy_bullet_pool;
     VFXPool vfx_pool;
     ItemPool item_pool;
+    Bomb bomb;
 
 public:
     Playing(Assets& a) : assets(a) {}

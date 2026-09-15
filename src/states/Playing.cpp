@@ -5,6 +5,7 @@
 #include "Playing.hpp"
 #include "../systems/Collision.hpp"
 #include "../systems/HUD.hpp"
+#include "../systems/Config.hpp"
 
 void Playing::Reset() {
     enemy_pool.count = 0;
@@ -42,12 +43,18 @@ void Playing::Update(float delta_t, StateManager& sm) {
         return;
     }
 
+    if (IsKeyPressed(KEY_X) && player.bombs > 0 && !bomb.active) {
+        player.bombs--;
+        ActivateBomb(bomb, BombType::Bomb1, player, enemy_bullet_pool);
+    }
+
     UpdatePlayer(player, player_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
     UpdateEnemy(enemy_pool, delta_t, Config::canvas_w, Config::canvas_h);
     UpdateBullets(player_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
     UpdateBullets(enemy_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
     UpdateVFX(vfx_pool, delta_t);
     UpdateItem(item_pool, delta_t, Config::canvas_h);
+    UpdateBomb(bomb, enemy_pool, vfx_pool, item_pool, delta_t);
 
     CheckCollision(player, enemy_pool, player_bullet_pool, enemy_bullet_pool, vfx_pool, item_pool);
 
@@ -71,6 +78,11 @@ void Playing::Draw() {
     DrawBullets(enemy_bullet_pool, objects_sheet, BulletOwner::Enemy, false);
 
     DrawVFX(vfx_pool, objects_sheet, player_sheet);
+
+    DrawBomb(bomb);
+
+    DrawBullets(player_bullet_pool, objects_sheet, BulletOwner::Player, false);
+    DrawPlayer(player, player_sheet, false);
 
     DrawItem(item_pool, objects_sheet, false);
 

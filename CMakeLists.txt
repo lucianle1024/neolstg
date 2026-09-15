@@ -56,6 +56,8 @@ add_executable(${PROJECT_NAME} main.cpp
         src/systems/Config.hpp
         src/states/GameOver.hpp
         src/states/GameOver.cpp
+        src/entities/Bomb.hpp
+        src/entities/Bomb.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

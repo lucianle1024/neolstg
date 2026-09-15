@@ -27,15 +27,20 @@ struct Player {
 
     float x = 0.0f;
     float y = 0.0f;
+
     int power = 0;
     int lives = 0;
     int bombs = 0;
     int score = 0;
+
     float sprite_frame = 0.0f;
+
     float shoot_cooldown = 0.0f;
+
     bool invincible = false;
     float inv_timer = 0.0f;
     float death_timer = 0.0f;
+
     bool respawning = false;
 };
 
