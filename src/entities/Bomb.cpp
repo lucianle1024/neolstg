@@ -35,7 +35,8 @@ void ActivateBomb(Bomb& bomb, BombType type, Player& player, BulletPool& enemy_b
     player.inv_timer = info.duration;
 }
 
-void UpdateBomb(Bomb& bomb, EnemyPool& enemy_pool, VFXPool& vfx_pool, ItemPool& item_pool, float delta_t) {
+void UpdateBomb(Bomb& bomb, EnemyPool& enemy_pool, VFXPool& vfx_pool,
+                Script& script, float delta_t) {
     if (!bomb.active) return;
 
     const auto& info = GetBombTemplate(static_cast<int>(bomb.type));
@@ -57,8 +58,7 @@ void UpdateBomb(Bomb& bomb, EnemyPool& enemy_pool, VFXPool& vfx_pool, ItemPool& 
             if (e.current_hp <= 0) {
                 e.alive = false;
                 vfx_pool.SpawnVFX(VFXType::EnemyDead, e.x, e.y);
-                item_pool.SpawnItem(ItemType::Power, e.x, e.y);
-                item_pool.SpawnItem(ItemType::Score, e.x, e.y + 15.0f);
+                script.OnEnemyDeath(e.id, static_cast<int>(e.type), e.x, e.y);
             }
         }
     }

@@ -9,10 +9,10 @@ static const ItemTemplateInfo item_array[] {
     {},
 
     // 1. Power
-    {1, 0.0f, 0.0f, 16.0f, 16.0f,  8.0f},
+    {0, 0.0f, 0.0f, 16.0f, 16.0f,  8.0f},
 
     // 2. Score
-    {2, 0.0f, 0.0f, 16.0f, 16.0f,  8.0f},
+    {1, 0.0f, 0.0f, 16.0f, 16.0f,  8.0f},
 };
 
 const ItemTemplateInfo& GetItemTemplate(int index) {

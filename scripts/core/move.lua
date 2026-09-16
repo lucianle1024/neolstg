@@ -6,51 +6,51 @@
 
 local move = {}
 
-function move.to_pos(id, target_x, target_y, frame_time, smooth)
-    local start_x, start_y = get_enemy_pos(id)
+function move.to_pos(args)
+    local start_x, start_y = get_enemy_pos(args.id)
     if start_x < -100 then return end -- Cancel if enemy is dead
 
-    for i = 1, frame_time do
+    for i = 1, args.frame_time do
         -- Check if enemy died during movement
-        local current_x = get_enemy_pos(id)
+        local current_x = get_enemy_pos(args.id)
         if current_x < -100 then return end
 
         -- "t" goes from 0.0 to 1.0 over the duration of the movement
-        local t = i / frame_time
+        local t = i / args.frame_time
 
         local percent = t
 
-        if smooth then
+        if args.smooth then
             percent = t * t * (3 - 2 * t)
         end
 
         -- Calculate the exact pixel for this frame (lerp)
-        local new_x = start_x + (target_x - start_x) * percent
-        local new_y = start_y + (target_y - start_y) * percent
+        local new_x = start_x + (args.target_x - start_x) * percent
+        local new_y = start_y + (args.target_y - start_y) * percent
 
         -- Tell C++ to move the sprite here
-        set_enemy_pos(id, new_x, new_y)
+        set_enemy_pos(args.id, new_x, new_y)
 
         -- wait for the next frame
         coroutine.yield()
     end
 end
 
-function move.steer(id, angle, speed, turn_speed, frame_time)
-    for _ = 1, frame_time do
-        local ex, ey = get_enemy_pos(id)
+function move.steer(args)
+    for _ = 1, args.frame_time do
+        local ex, ey = get_enemy_pos(args.id)
         if ex < -100 then return end
 
         -- Turn
-        angle = angle + turn_speed
+        args.angle = args.angle + args.turn_speed
 
-        local vx = math.cos(angle) * speed
-        local vy = math.sin(angle) * speed
+        local vx = math.cos(args.angle) * args.speed
+        local vy = math.sin(args.angle) * args.speed
 
         local new_x = ex + vx
         local new_y = ey + vy
 
-        set_enemy_pos(id, new_x, new_y)
+        set_enemy_pos(args.id, new_x, new_y)
 
         coroutine.yield()
     end

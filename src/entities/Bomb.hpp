@@ -8,7 +8,7 @@
 #include "Player.hpp"
 #include "Enemy.hpp"
 #include "VFX.hpp"
-#include "Item.hpp"
+#include "../systems/Script.hpp"
 
 enum class BombType {
     Placeholder,
@@ -32,7 +32,7 @@ const BombTemplateInfo& GetBombTemplate(int index);
 
 void ActivateBomb(Bomb& bomb, BombType type, Player& player, BulletPool& enemy_bullet_pool);
 
-void UpdateBomb(Bomb& bomb, EnemyPool& enemy_pool, VFXPool& vfx_pool, ItemPool& item_pool, float delta_t);
+void UpdateBomb(Bomb& bomb, EnemyPool& enemy_pool, VFXPool& vfx_pool, Script& script, float delta_t);
 
 void DrawBomb(const Bomb& bomb);
 

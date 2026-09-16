@@ -22,7 +22,7 @@ void Playing::Reset() {
     player.bombs = 3;
     player.score = 0;
 
-    script.Init(player, enemy_pool, enemy_bullet_pool);
+    script.Init(player, enemy_pool, enemy_bullet_pool, item_pool);
     script.LoadStage("scripts/stages/stage0.lua");
 }
 
@@ -54,9 +54,11 @@ void Playing::Update(float delta_t, StateManager& sm) {
     UpdateBullets(enemy_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
     UpdateVFX(vfx_pool, delta_t);
     UpdateItem(item_pool, delta_t, Config::canvas_h);
-    UpdateBomb(bomb, enemy_pool, vfx_pool, item_pool, delta_t);
+    UpdateBomb(bomb, enemy_pool, vfx_pool, script, delta_t);
 
-    CheckCollision(player, enemy_pool, player_bullet_pool, enemy_bullet_pool, vfx_pool, item_pool);
+    CheckCollision(player, enemy_pool, player_bullet_pool,
+                enemy_bullet_pool, vfx_pool, item_pool,
+                script);
 
     script.Update();
 

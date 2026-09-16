@@ -10,6 +10,7 @@
 #include "../entities/Player.hpp"
 #include "../entities/Enemy.hpp"
 #include "../entities/Bullets.hpp"
+#include "../entities/Item.hpp"
 
 class Script {
 private:
@@ -17,7 +18,9 @@ private:
     sol::coroutine stage_runner;
 
 public:
-    void Init(Player& player, EnemyPool& enemy_pool, BulletPool& enemy_bullet_pool);
+    void Init(Player& player, EnemyPool& enemy_pool, BulletPool& enemy_bullet_pool, ItemPool& item_pool);
+
+    void OnEnemyDeath(int id, int enemy_type, float x, float y);
 
     void LoadStage(const std::string& script_name);
 

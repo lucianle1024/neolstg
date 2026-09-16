@@ -15,7 +15,7 @@ bool CheckCircleCollision(float x1, float y1, float r1, float x2, float y2, floa
 
 void CheckCollision(Player& player, EnemyPool& enemy_pool,
                     BulletPool& player_bullet_pool, BulletPool& enemy_bullet_pool,
-                    VFXPool& vfx_pool, ItemPool& item_pool) {
+                    VFXPool& vfx_pool, ItemPool& item_pool, Script& script) {
     // Player Bullets vs Enemies
     for (int b = player_bullet_pool.count - 1; b >= 0; b--) {
         bool bullet_hit = false;
@@ -39,10 +39,7 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
                 if (e.current_hp <= 0) {
                     e.alive = false;
                     vfx_pool.SpawnVFX(VFXType::EnemyDead, e.x, e.y);
-
-                    // Temp (will refactor)
-                    item_pool.SpawnItem(ItemType::Power, e.x, e.y);
-                    item_pool.SpawnItem(ItemType::Score, e.x, e.y + 15.0f);
+                    script.OnEnemyDeath(e.id, static_cast<int>(e.type), e.x, e.y);
                 }
 
                 bullet_hit = true;

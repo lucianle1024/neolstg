@@ -6,32 +6,33 @@
 
 local action = {}
 
-function action.wait(frames)
-    for _ = 1, frames do
+function action.wait(args)
+    for _ = 1, args.frames do
         coroutine.yield()
     end
 end
 
--- Holds all enemy scripts
 local enemy_scripts = {}
 
 -- Helper to spawn an enemy and give it a script
-function action.spawn(type, hp, x, y, vx, vy, script_func)
-    local id = spawn_enemy(type, hp, x, y, vx, vy)
+function action.spawn(args)
+    local id = spawn_enemy(args.type, args.hp, args.x, args.y, args.vx, args.vy)
 
     -- Create a new coroutine for this specific enemy and save it
-    local co = coroutine.create(function() script_func(id) end)
+    local co = coroutine.create(function() args.script_func(id) end)
     table.insert(enemy_scripts, co)
+
+    return id
 end
 
 -- Sub-task
-function action.async(id, script_func)
-    local co = coroutine.create(function() script_func(id) end)
+function action.async(args)
+    local co = coroutine.create(function() args.script_func(args.id) end)
     table.insert(enemy_scripts, co)
 end
 
-function action.wait_ex(frames)
-    for _ = 1, frames do
+function action.wait_ex(args)
+    for _ = 1, args.frames do
         -- Advance all living enemy scripts by 1 frame
         for i = #enemy_scripts, 1, -1 do
             local co = enemy_scripts[i]
@@ -45,7 +46,7 @@ function action.wait_ex(frames)
             end
         end
 
-        -- Yield the main stage back to C++ to render the game
+        -- Yield the main stage back to c++ to render the game
         coroutine.yield()
     end
 end

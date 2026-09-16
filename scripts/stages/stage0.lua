@@ -1,6 +1,7 @@
 local action = dofile("scripts/core/action.lua")
 local attack = dofile("scripts/core/attack.lua")
 local move = dofile("scripts/core/move.lua")
+local drop = dofile("scripts/core/drop.lua")
 
 local function test_attack(id)
     --action.async(id, function(enemy_id)
@@ -13,11 +14,19 @@ local function test_attack(id)
         local ex, ey = get_enemy_pos(id)
         if ex < -100 then break end
 
-        attack.aim(ex, ey, 200, 4.0, 0, 0)
-        action.wait(20)
+        attack.aim({
+            x = ex,
+            y = ey,
+            speed = 200,
+            radius = 4.0,
+            frame = 0,
+            type = 0
+        })
+
+        action.wait({frames = 20})
     end
 
-    action.wait(0)
+    action.wait({frames = 0})
 
     --move.to_pos(id, -50, -50, 120)
 end
@@ -28,6 +37,19 @@ end
 --    action.spawn(1, 1, x, y, 0, 0, test_attack)
 --end
 
-action.spawn(1, 1000, 100, 100, 0, 0, test_attack)
+local test_entity = action.spawn({
+    type = 1,
+    hp = 1,
+    x = 100,
+    y = 100,
+    vx = 0,
+    vy = 0,
+    script_func = test_attack
+})
 
-action.wait_ex(60 * 10)
+drop.assign_drop({
+    enemy_id = test_entity,
+    item_type = 1
+})
+
+action.wait_ex({frames = 60 * 10})
