@@ -26,6 +26,14 @@ void DrawHUD(const Player& p, Font custom_font) {
     DrawTextEx(custom_font, "Power:", {190, 460}, font_size, spacing, tint);
     DrawTextEx(custom_font, TextFormat("%d", p.power), {250, 460}, font_size, spacing, tint);
 
+
+}
+
+void AlwaysDrawHUD(Font custom_font) {
+    constexpr float font_size = 16.0f;
+    constexpr float spacing = 1.0f;
+    constexpr Color tint = { 255, 255, 255, 255};
+
     // FPS
     DrawTextEx(custom_font, TextFormat("%2ifps", GetFPS()), {590, 460}, font_size, spacing, tint);
 }

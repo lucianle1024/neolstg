@@ -7,6 +7,7 @@
 #include "states/GameOver.hpp"
 #include "systems/Config.hpp"
 #include "systems/Assets.hpp"
+#include "systems/HUD.hpp"
 #include "states/GameState.hpp"
 #include "states/Playing.hpp"
 #include "states/Menu.hpp"
@@ -55,11 +56,10 @@ int main() {
 
         // Draw into the canvas
         BeginTextureMode(canvas);
-
             ClearBackground(PURPLE);
-
             sm.Draw();
-
+            Font custom_font = assets.GetFont("custom_font_0");
+            AlwaysDrawHUD(custom_font);
         EndTextureMode();
 
         // Scale canvas to fit the window
@@ -74,8 +74,8 @@ int main() {
 
         // Draw the canvas to the screen
         BeginDrawing();
-        ClearBackground(BLACK);
-        DrawTexturePro(canvas.texture, canvas_src, canvas_dst, {0, 0}, 0.0f, WHITE);
+            ClearBackground(BLACK);
+            DrawTexturePro(canvas.texture, canvas_src, canvas_dst, {0, 0}, 0.0f, WHITE);
         EndDrawing();
     }
 

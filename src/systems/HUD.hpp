@@ -7,5 +7,6 @@
 #include "../entities/Player.hpp"
 
 void DrawHUD(const Player& p, Font custom_font);
+void AlwaysDrawHUD(Font custom_font);
 
 #endif //NEOLSTG_HUD_HPP
