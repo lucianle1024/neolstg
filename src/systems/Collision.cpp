@@ -32,7 +32,8 @@ void CheckCollision(Player& player, EnemyPool& enemy_pool,
             if (CheckCircleCollision(player_bullet_pool.x[b], player_bullet_pool.y[b], player_bullet_pool.radius[b],
                                      e.x, e.y, enemy_r)) {
                 // Enemy takes damage
-                e.current_hp -= 1;
+                const auto& bullet_stats = GetPlayerBulletSprite(player_bullet_pool.type[b]);
+                e.current_hp -= bullet_stats.damage;
                 e.flash_timer = 0.05f;
                 vfx_pool.SpawnVFX(VFXType::EnemyHit, player_bullet_pool.x[b], player_bullet_pool.y[b]);
 

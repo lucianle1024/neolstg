@@ -5,11 +5,15 @@
 #include "Bullets.hpp"
 
 static const BulletSpriteInfo player_bullet_array[] = {
-    {0, 23, 16 ,16},
+    // 0. Player shot
+    {67, 25, 12 ,13, 1},
+
+    // 1. Forward shot
+    {64, 48, 16, 16, 2}
 };
 
 static const BulletSpriteInfo enemy_bullet_array[] = {
-    {0, 23, 16 ,16},
+    {0, 23, 16 ,16, 1},
 };
 
 const BulletSpriteInfo& GetPlayerBulletSprite(int type) {

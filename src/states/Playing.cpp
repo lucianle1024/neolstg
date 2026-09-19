@@ -6,6 +6,7 @@
 #include "../systems/Collision.hpp"
 #include "../systems/HUD.hpp"
 #include "../systems/Config.hpp"
+#include "../entities/shot.h"
 
 void Playing::Reset() {
     enemy_pool.count = 0;
@@ -18,9 +19,10 @@ void Playing::Reset() {
     player.x = Config::canvas_w / 2.0f;
     player.y = Config::player_spawn_y;
     player.lives = 1;
-    player.power = 10;
+    player.power = 29;
     player.bombs = 3;
     player.score = 0;
+    player.shotType = ShotType::Forward;
 
     script.Init(player, enemy_pool, enemy_bullet_pool, item_pool);
     script.LoadStage("scripts/stages/stage0.lua");
@@ -49,6 +51,7 @@ void Playing::Update(float delta_t, StateManager& sm) {
     }
 
     UpdatePlayer(player, player_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
+    UpdateShot(player, delta_t);
     UpdateEnemy(enemy_pool, delta_t, Config::canvas_w, Config::canvas_h);
     UpdateBullets(player_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
     UpdateBullets(enemy_bullet_pool, delta_t, Config::canvas_w, Config::canvas_h);
@@ -85,6 +88,7 @@ void Playing::Draw() {
 
     DrawBullets(player_bullet_pool, objects_sheet, BulletOwner::Player, false);
     DrawPlayer(player, player_sheet, false);
+    DrawShot(player, objects_sheet);
 
     DrawItem(item_pool, objects_sheet, false);
 

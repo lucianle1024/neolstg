@@ -26,6 +26,7 @@ private:
     VFXPool vfx_pool;
     ItemPool item_pool;
     Bomb bomb;
+    Shot shot;
 
 public:
     Playing(Assets& a) : assets(a) {}

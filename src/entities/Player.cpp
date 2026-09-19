@@ -6,6 +6,7 @@
 #include <algorithm>
 #include "Player.hpp"
 #include "../systems/Config.hpp"
+#include "shot.h"
 
 static const PlayerTemplateInfo player_array[] {
     // 0. Player0
@@ -80,13 +81,24 @@ void UpdatePlayer(Player& p, BulletPool& player_bullet_pool, float delta_t, floa
         p.y += dynamic_speed * delta_t;
     }
 
-    if (IsKeyDown(KEY_Z) && p.shoot_cooldown <= 0.0f) {
-        p.shoot_cooldown = 0.08f;
-        PlayerShoot(p, player_bullet_pool);
+    if (IsKeyDown(KEY_Z)) {
+        if (p.shoot_cooldown <= 0.0f) {
+            p.shoot_cooldown = 0.08f;
+            ExecuteMainShoot(p, player_bullet_pool);
+        }
+
+        if (p.option_cooldown <= 0.0f) {
+            p.option_cooldown = 0.25f;
+            ExecuteOptionShoot(p, player_bullet_pool);
+        }
     }
 
     if (p.shoot_cooldown > 0.0f) {
         p.shoot_cooldown -= delta_t;
+    }
+
+    if (p.option_cooldown > 0.0f) {
+        p.option_cooldown -= delta_t;
     }
 
     if (p.invincible) {
@@ -110,19 +122,5 @@ void DrawPlayer(const Player& p, Texture2D& sheet, bool show_hitbox = false) {
     
     if (show_hitbox) {
         DrawCircleLines(static_cast<int>(p.x), static_cast<int>(p.y), info.hitbox_r, GREEN);
-    }
-}
-
-void PlayerShoot(const Player& p, BulletPool& pool) {
-    constexpr float speed = -900.0f;
-    constexpr float radius = 4.0f;
-    constexpr int frame = 0;
-
-    if (p.power < 20) {
-        pool.SpawnBullets(p.x, p.y - 20.0f, 0.0f, speed, radius, frame);
-    }
-    else if (p.power < 30) {
-        pool.SpawnBullets(p.x - 10.0f, p.y - 20.0f, 0.0f, speed, radius, frame);
-        pool.SpawnBullets(p.x + 10.0f, p.y - 20.0f, 0.0f, speed, radius, frame);
     }
 }

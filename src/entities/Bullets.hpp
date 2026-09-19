@@ -49,6 +49,7 @@ struct BulletPool {
 
 struct BulletSpriteInfo {
     float src_x, src_y, frame_w, frame_h;
+    int damage;
 };
 
 const BulletSpriteInfo& GetPlayerBulletSprite(int type);
