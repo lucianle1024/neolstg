@@ -3,6 +3,8 @@ local attack = dofile("scripts/core/attack.lua")
 local move = dofile("scripts/core/move.lua")
 local drop = dofile("scripts/core/drop.lua")
 
+--print("Executing Stage")
+
 local function test_attack(id)
     --action.async(id, function(enemy_id)
     --    move.steer(enemy_id, math.rad(90), 4, 0, 20)
@@ -46,6 +48,8 @@ local test_entity = action.spawn({
     vy = 0,
     script_func = test_attack
 })
+
+--print("Spawned enemy ID: " .. tostring(test_entity))
 
 drop.assign_drop({
     enemy_id = test_entity,

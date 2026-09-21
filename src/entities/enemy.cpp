@@ -29,6 +29,9 @@ const EnemyTemplateInfo& GetEnemyTemplate(int index) {
 
 static int nextEnemyID = 1;
 
+void ResetEnemyID() {
+    nextEnemyID = 1;
+}
 int SpawnEnemy(EnemyPool& pool, EnemyType type, 
                int hpOverride, 
                float x, float y, float vx, float vy) {

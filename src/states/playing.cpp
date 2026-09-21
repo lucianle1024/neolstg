@@ -9,6 +9,8 @@
 #include "../entities/shot.h"
 
 void Playing::Reset() {
+    ResetEnemyID();
+
     enemyPool.count = 0;
     playerBulletPool.count = 0;
     enemyBulletPool.count = 0;
@@ -23,6 +25,9 @@ void Playing::Reset() {
     player.bombs = 3;
     player.score = 0;
     player.shotType = ShotType::Forward;
+
+    script.~Script();
+    new (&script) Script();
 
     script.Init(player, enemyPool, enemyBulletPool, itemPool);
     script.LoadStage("scripts/stages/stage0.lua");

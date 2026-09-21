@@ -15,5 +15,6 @@ int SpawnEnemy(EnemyPool& pool, EnemyType type,
 void RemoveEnemy(EnemyPool& pool, int i);
 void UpdateEnemy(EnemyPool& pool, float dt, float canvasW, float canvasH);
 void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash, bool showHitbox);
+void ResetEnemyID();
 
 #endif //NEOLSTG_ENEMY_H
