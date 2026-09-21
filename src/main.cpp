@@ -4,22 +4,22 @@
 #include <string>
 #include <algorithm>
 
-#include "states/GameOver.hpp"
-#include "systems/Config.hpp"
-#include "systems/Assets.hpp"
-#include "systems/HUD.hpp"
-#include "states/GameState.hpp"
-#include "states/Playing.hpp"
-#include "states/Menu.hpp"
-#include "states/Pause.hpp"
+#include "states/game_over.hpp"
+#include "systems/config.h"
+#include "systems/assets.h"
+#include "systems/hud.h"
+#include "states/game_state.hpp"
+#include "states/playing.hpp"
+#include "states/menu.hpp"
+#include "states/pause.hpp"
 
 int main() {
-    constexpr int game_w = 800;
-    constexpr int game_h = 600;
+    constexpr int gameW = 800;
+    constexpr int gameH = 600;
     
     const std::string title = "Test";
 
-    InitWindow(game_w, game_h, title.c_str());
+    InitWindow(gameW, gameH, title.c_str());
     // SetWindowState(FLAG_WINDOW_RESIZABLE);
     SetExitKey(KEY_NULL);
 
@@ -27,8 +27,8 @@ int main() {
 
     // Create virtual canvas
     RenderTexture2D canvas = LoadRenderTexture(
-        static_cast<int>(Config::canvas_w),
-        static_cast<int>(Config::canvas_h)
+        static_cast<int>(Config::CANVAS_W),
+        static_cast<int>(Config::CANVAS_H)
     );
 
     // Load assets manager
@@ -38,44 +38,44 @@ int main() {
     Playing playing(assets);
     Menu menu(assets);
     Pause pause(assets);
-    GameOver game_over(assets);
+    GameOver gameOver(assets);
 
     StateManager sm;
     sm.playing = &playing;
     sm.menu = &menu;
     sm.pause = &pause;
-    sm.game_over = &game_over;
+    sm.game_over = &gameOver;
 
     sm.SwitchState(sm.menu);
 
     // Game loop
     while (!WindowShouldClose() && !sm.quit) {
-        float delta_t = GetFrameTime();
+        float dt = GetFrameTime();
 
-        sm.Update(delta_t);
+        sm.Update(dt);
 
         // Draw into the canvas
         BeginTextureMode(canvas);
             ClearBackground(PURPLE);
             sm.Draw();
-            Font custom_font = assets.GetFont("custom_font_0");
-            AlwaysDrawHUD(custom_font);
+            Font customFont = assets.GetFont("custom_font_0");
+            AlwaysDrawHUD(customFont);
         EndTextureMode();
 
         // Scale canvas to fit the window
-        auto screen_w = static_cast<float>(GetScreenWidth());
-        auto screen_h = static_cast<float>(GetScreenHeight());
-        float scale = std::min(screen_w / Config::canvas_w, screen_h / Config::canvas_h);
-        float offset_x = (screen_w - Config::canvas_w * scale) / 2.0f;
-        float offset_y = (screen_h - Config::canvas_h * scale) / 2.0f;
+        auto screenW = static_cast<float>(GetScreenWidth());
+        auto screenH = static_cast<float>(GetScreenHeight());
+        float scale = std::min(screenW / Config::CANVAS_W, screenH / Config::CANVAS_H);
+        float offsetX = (screenW - Config::CANVAS_W * scale) / 2.0f;
+        float offsetY = (screenH - Config::CANVAS_H * scale) / 2.0f;
 
-        Rectangle canvas_src = { 0, 0, static_cast<float>(Config::canvas_w), -static_cast<float>(Config::canvas_h) }; // negative flips Y
-        Rectangle canvas_dst = { offset_x, offset_y, Config::canvas_w * scale, Config::canvas_h * scale };
+        Rectangle canvasSrc = { 0, 0, static_cast<float>(Config::CANVAS_W), -static_cast<float>(Config::CANVAS_H) }; // negative flips Y
+        Rectangle canvasDst = { offsetX, offsetY, Config::CANVAS_W * scale, Config::CANVAS_H * scale };
 
         // Draw the canvas to the screen
         BeginDrawing();
             ClearBackground(BLACK);
-            DrawTexturePro(canvas.texture, canvas_src, canvas_dst, {0, 0}, 0.0f, WHITE);
+            DrawTexturePro(canvas.texture, canvasSrc, canvasDst, {0, 0}, 0.0f, WHITE);
         EndDrawing();
     }
 

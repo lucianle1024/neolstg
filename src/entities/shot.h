@@ -6,11 +6,11 @@
 #define NEOLSTG_SHOT_H
 
 #include <raylib.h>
-#include "Player.hpp"
-#include "Bullets.hpp"
+#include "player.h"
+#include "bullets.h"
 
 const ShotTemplateInfo& GetShotTemplate(ShotType type);
-void UpdateShot(Player& p, float delta_t);
+void UpdateShot(Player& p, float dt);
 void DrawShot(const Player& p, Texture2D& sheet);
 void ExecuteMainShoot(const Player& p, BulletPool& pool);
 void ExecuteOptionShoot(const Player& p, BulletPool& pool);

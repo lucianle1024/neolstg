@@ -21,20 +21,20 @@ const ShotTemplateInfo& GetShotTemplate(ShotType type) {
     return shotTable[static_cast<int>(type)];
 }
 
-void UpdateShot(Player& p, float delta_t) {
+void UpdateShot(Player& p, float dt) {
     float lerpSpeed = 30.0f;
 
     // Left option [0]
     float targetX0 = p.x - 30.0f;
     float targetY0 = p.y;
-    p.option[0].x += (targetX0 - p.option[0].x) * lerpSpeed * delta_t;
-    p.option[0].y += (targetY0 - p.option[0].y) * lerpSpeed * delta_t;
+    p.option[0].x += (targetX0 - p.option[0].x) * lerpSpeed * dt;
+    p.option[0].y += (targetY0 - p.option[0].y) * lerpSpeed * dt;
 
     // Left option [1]
     float targetX1 = p.x + 30.0f;
     float targetY1 = p.y;
-    p.option[1].x += (targetX1 - p.option[1].x) * lerpSpeed * delta_t;
-    p.option[1].y += (targetY1 - p.option[1].y) * lerpSpeed * delta_t;
+    p.option[1].x += (targetX1 - p.option[1].x) * lerpSpeed * dt;
+    p.option[1].y += (targetY1 - p.option[1].y) * lerpSpeed * dt;
 
     if (p.power < 20) {
         p.activeOption = 0;
@@ -84,11 +84,11 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
         }
         case ShotType::Forward: {
             if (p.power < 20) {
-                pool.SpawnBullets(p.x, p.y - 20.0f, 0.0f, speed, radius, frame, type);
+                SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed, radius, frame, type);
             }
             else {
-                pool.SpawnBullets(p.x - 10.0f, p.y - 20.0f, 0.0f, speed, radius, frame, type);
-                pool.SpawnBullets(p.x + 10.0f, p.y - 20.0f, 0.0f, speed, radius, frame, type);
+                SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, 0.0f, speed, radius, frame, type);
+                SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f, 0.0f, speed, radius, frame, type);
             }
 
             break;
@@ -111,11 +111,11 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
                 float spreadVX = (i == 0) ? -100.0f : 100.0f;
 
                 if (p.power >= 20 && p.power < 30) {
-                    pool.SpawnBullets(p.option[i].x, p.option[i].y,0.0f, speed, radius, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y,0.0f, speed, radius, frame, type);
                 }
                 else if (p.power >= 30 && p.power < 40) {
-                    pool.SpawnBullets(p.option[i].x, p.option[i].y, spreadVX - 50.0f, speed, radius, frame, type);
-                    pool.SpawnBullets(p.option[i].x, p.option[i].y, spreadVX + 50.0f, speed, radius, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX - 50.0f, speed, radius, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX + 50.0f, speed, radius, frame, type);
                 }
             }
 

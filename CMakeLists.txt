@@ -26,41 +26,48 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(sol2)
 
-add_executable(${PROJECT_NAME} src/main.cpp
-        src/entities/Player.hpp
-        src/entities/Bullets.hpp
-        src/entities/Enemy.hpp
-        src/systems/Collision.hpp
-        src/entities/VFX.hpp
-        src/entities/Item.hpp
-        src/systems/HUD.hpp
-        src/states/GameState.hpp
-        src/states/GameState.cpp
-        src/states/Menu.hpp
-        src/states/Menu.cpp
-        src/states/Playing.hpp
-        src/states/Playing.cpp
-        src/systems/Assets.hpp
-        src/systems/Assets.cpp
-        src/entities/Bullets.cpp
-        src/entities/Enemy.cpp
-        src/entities/Player.cpp
-        src/entities/Item.cpp
-        src/entities/VFX.cpp
-        src/systems/Collision.cpp
-        src/systems/HUD.cpp
-        src/systems/Script.hpp
-        src/systems/Script.cpp
-        src/states/Pause.hpp
-        src/states/Pause.cpp
-        src/systems/Config.hpp
-        src/states/GameOver.hpp
-        src/states/GameOver.cpp
-        src/entities/Bomb.hpp
-        src/entities/Bomb.cpp
-        src/entity_data/shot_data.h
+add_executable(${PROJECT_NAME}
+        src/entities/bomb.cpp
+        src/entities/bomb.h
+        src/entities/bullets.cpp
+        src/entities/bullets.h
+        src/entities/enemy.cpp
+        src/entities/enemy.h
+        src/entities/item.cpp
+        src/entities/item.h
+        src/entities/player.cpp
+        src/entities/player.h
         src/entities/shot.cpp
         src/entities/shot.h
+        src/entities/vfx.cpp
+        src/entities/vfx.h
+        src/entity_data/bomb_data.h
+        src/entity_data/bullets_data.h
+        src/entity_data/enemy_data.h
+        src/entity_data/item_data.h
+        src/entity_data/player_data.h
+        src/entity_data/shot_data.h
+        src/entity_data/vfx_data.h
+        src/main.cpp
+        src/states/game_over.cpp
+        src/states/game_over.hpp
+        src/states/pause.cpp
+        src/states/pause.hpp
+        src/states/playing.cpp
+        src/states/playing.hpp
+        src/states/game_state.cpp
+        src/states/game_state.hpp
+        src/states/menu.cpp
+        src/states/menu.hpp
+        src/systems/assets.cpp
+        src/systems/assets.h
+        src/systems/collision.cpp
+        src/systems/collision.h
+        src/systems/config.h
+        src/systems/hud.cpp
+        src/systems/hud.h
+        src/systems/script.cpp
+        src/systems/script.h
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

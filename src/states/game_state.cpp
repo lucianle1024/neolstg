@@ -1,0 +1,41 @@
+//
+// Created by lucianle1024 on 2/9/26.
+//
+
+#include "game_state.hpp"
+
+void StateManager::SwitchState(GameState* newState) {
+    // Full transition: exit current, replace it
+    if (!states.empty()) {
+        states.top()->Exit();
+        states.pop();
+    }
+    states.push(newState);
+    newState->Enter();
+}
+
+void StateManager::PushState(GameState* newState) {
+    // Overlay: freeze current, push new on top
+    states.push(newState);
+    newState->Enter();
+}
+
+void StateManager::PopState() {
+    // Remove overlay: no Enter() on what's below, it just resumes
+    if (!states.empty()) {
+        states.top()->Exit();
+        states.pop();
+    }
+}
+
+void StateManager::Update(float dt) {
+    if (!states.empty()) {
+        states.top()->Update(dt, *this);
+    }
+}
+
+void StateManager::Draw() const {
+    if (!states.empty()) {
+        states.top()->Draw();
+    }
+}
