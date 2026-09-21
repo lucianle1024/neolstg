@@ -63,9 +63,6 @@
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/stages/stage0.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage0.lua" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/enemy.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/enemy.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/enemy.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/enemy.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/states/playing.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/playing.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

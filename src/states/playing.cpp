@@ -17,6 +17,8 @@ void Playing::Reset() {
     vfxPool.count = 0;
     itemPool.count = 0;
 
+    bomb.active = false;
+
     player.type = PlayerType::Player1;
     player.x = Config::CANVAS_W / 2.0f;
     player.y = Config::PLAYER_SPAWN_Y;
