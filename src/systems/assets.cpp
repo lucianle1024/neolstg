@@ -10,12 +10,28 @@ Assets::~Assets() {
 }
 
 void Assets::LoadAllAssets() {
+    // Fonts
     LoadFontAsset("custom_font_0", "assets/fonts/pc-9800.ttf");
 
+    // Textures
     LoadTextureAsset("player_sheet", "assets/sprites/pl00.png");
     LoadTextureAsset("objects_sheet", "assets/sprites/objects.png");
     LoadTextureAsset("enemy_sheet", "assets/sprites/enemies.png");
     CreateFlashTexture("flash", "assets/sprites/enemies.png");
+
+    // SFX
+    LoadSFXAsset("select", "assets/sfx/select00.wav");
+    LoadSFXAsset("ok", "assets/sfx/ok00.wav");
+    LoadSFXAsset("cancel", "assets/sfx/cancel00.wav");
+    LoadSFXAsset("player_shoot", "assets/sfx/plst00.wav");
+    LoadSFXAsset("enemy_hit", "assets/sfx/damage00.wav");
+    LoadSFXAsset("enemy_dead", "assets/sfx/enep00.wav");
+    LoadSFXAsset("player_dead", "assets/sfx/pldead00.wav");
+    LoadSFXAsset("item_collect", "assets/sfx/item00.wav");
+
+    // BGM
+    LoadBGMAsset("menu", "assets/bgm/menu.mp3");
+    LoadBGMAsset("stage1", "assets/bgm/stage1.mp3");
 }
 
 void Assets::CreateFlashTexture(const std::string& name, const std::string& path) {
@@ -45,7 +61,6 @@ void Assets::CreateFlashTexture(const std::string& name, const std::string& path
     UnloadImage(image);
 }
 
-// Textures
 void Assets::LoadTextureAsset(const std::string& name, const std::string& path) {
     if (textures.find(name) == textures.end()) {
         Texture2D texture = LoadTexture(path.c_str());
@@ -61,7 +76,6 @@ Texture2D Assets::GetTexture(const std::string& name) {
     return Texture2D{0}; // Return empty texture if not found
 }
 
-// Fonts
 void Assets::LoadFontAsset(const std::string& name, const std::string& path) {
     if (fonts.find(name) == fonts.end()) {
         Font font = LoadFont(path.c_str());
@@ -77,17 +91,90 @@ Font Assets::GetFont(const std::string& name) {
     return Font{0};
 }
 
+void Assets::LoadSFXAsset(const std::string& name, const std::string& path) {
+    if (sfx.find(name) == sfx.end()) {
+        Sound sound = LoadSound(path.c_str());
+        sfx[name] = sound;
+    }
+}
+
+Sound Assets::GetSFX(const std::string& name) {
+    if (sfx.find(name) != sfx.end()) {
+        return sfx[name];
+    }
+
+    return Sound{0};
+}
+
+void Assets::PlaySFX(const std::string& name) {
+    if (sfx.find(name) != sfx.end()) {
+        PlaySound(sfx[name]);
+    }
+}
+
+void Assets::LoadBGMAsset(const std::string& name, const std::string& path) {
+    if (bgm.find(name) == bgm.end()) {
+        Music music = LoadMusicStream(path.c_str());
+        bgm[name] = music;
+    }
+}
+
+Music Assets::GetBGM(const std::string& name) {
+    if (bgm.find(name) != bgm.end()) {
+        return bgm[name];
+    }
+
+    return Music{0};
+}
+
+void Assets::PlayBGM(const std::string& name) {
+    // If it's already playing this exact track, do nothing
+    if (currentBGM == name) return;
+
+    // Stop the old track if another one is playing
+    if (!currentBGM.empty() && bgm.find(currentBGM) != bgm.end()) {
+        StopMusicStream(bgm[currentBGM]);
+    }
+
+    // Start the new track
+    if (bgm.find(name) != bgm.end()) {
+        currentBGM = name;
+        PlayMusicStream(bgm[name]);
+    }
+}
+
+void Assets::StopBGM() {
+    if (!currentBGM.empty() && bgm.find(currentBGM) != bgm.end()) {
+        StopMusicStream(bgm[currentBGM]);
+        currentBGM = "";
+    }
+}
+
+void Assets::UpdateBGM() {                                  
+    if (!currentBGM.empty() && bgm.find(currentBGM) != bgm.end()) { 
+        UpdateMusicStream(bgm[currentBGM]);               
+    }                                                       
+} 
+
 // Cleanup
 void Assets::Clear() {
-    // Unload textures
     for (auto& pair : textures) {
         UnloadTexture(pair.second);
     }
     textures.clear();
 
-    // Unload fonts
     for (auto& pair : fonts) {
         UnloadFont(pair.second);
     }
     fonts.clear();
+
+    for (auto& pair : sfx) {
+        UnloadSound(pair.second);
+    }
+    sfx.clear();
+
+    for (auto& pair : bgm) {
+        UnloadMusicStream(pair.second);
+    }
+    bgm.clear();
 }

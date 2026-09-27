@@ -19,13 +19,14 @@ void Playing::Reset() {
 
     bomb.active = false;
 
+    player = Player();
+
     player.type = PlayerType::Player1;
     player.x = Config::CANVAS_W / 2.0f;
     player.y = Config::PLAYER_SPAWN_Y;
     player.lives = 1;
     player.power = 29;
     player.bombs = 3;
-    player.score = 0;
     player.shotType = ShotType::Forward;
 
     script.~Script();
@@ -38,6 +39,7 @@ void Playing::Reset() {
 void Playing::Enter() {
     // Initialize stuff
     Reset();
+    //assets.PlayBGM("stage1");
 }
 
 void Playing::Update(float dt, StateManager& sm) {
@@ -57,7 +59,7 @@ void Playing::Update(float dt, StateManager& sm) {
         ActivateBomb(bomb, BombType::Bomb1, player, enemyBulletPool);
     }
 
-    UpdatePlayer(player, playerBulletPool, dt, Config::CANVAS_W, Config::CANVAS_H);
+    UpdatePlayer(player, playerBulletPool, dt, Config::CANVAS_W, Config::CANVAS_H, assets);
     UpdateShot(player, dt);
     UpdateEnemy(enemyPool, dt, Config::CANVAS_W, Config::CANVAS_H);
     UpdateBullets(playerBulletPool, dt, Config::CANVAS_W, Config::CANVAS_H);
@@ -67,8 +69,8 @@ void Playing::Update(float dt, StateManager& sm) {
     UpdateBomb(bomb, enemyPool, vfxPool, script, dt);
 
     CheckCollision(player, enemyPool, playerBulletPool,
-                enemyBulletPool, vfxPool, itemPool,
-                script);
+                   enemyBulletPool, vfxPool, itemPool,
+                   script, assets);
 
     script.Update();
 

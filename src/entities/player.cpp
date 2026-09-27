@@ -43,7 +43,8 @@ void RespawnPlayer(Player& p, float canvasW, float canvasH) {
 }
 
 void UpdatePlayer(Player& p, BulletPool& playerBulletPool, 
-                  float dt, float canvasW, float canvasH) {
+                  float dt, float canvasW, float canvasH,
+                  Assets& assets) {
     const auto& info = GetPlayerTemplate(static_cast<int>(p.type));
 
     if (p.deathTimer > 0.0f) {
@@ -89,10 +90,11 @@ void UpdatePlayer(Player& p, BulletPool& playerBulletPool,
         p.y += dynamicSpeed * dt;
     }
 
-    if (IsKeyDown(KEY_Z)) {
+    if (IsKeyDown(KEY_Z) && !p.respawning) {
         if (p.shootCooldown <= 0.0f) {
             p.shootCooldown = 0.08f;
             ExecuteMainShoot(p, playerBulletPool);
+            assets.PlaySFX("player_shoot");
         }
 
         if (p.optionCooldown <= 0.0f) {

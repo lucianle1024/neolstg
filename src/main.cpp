@@ -31,6 +31,8 @@ int main() {
         static_cast<int>(Config::CANVAS_H)
     );
 
+    InitAudioDevice();
+
     // Load assets manager
     Assets assets;
     assets.LoadAllAssets();
@@ -52,6 +54,7 @@ int main() {
     while (!WindowShouldClose() && !sm.quit) {
         float dt = GetFrameTime();
 
+        assets.UpdateBGM();
         sm.Update(dt);
 
         // Draw into the canvas

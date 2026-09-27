@@ -13,6 +13,10 @@ class Assets {
 private:
     std::unordered_map<std::string, Texture2D> textures;
     std::unordered_map<std::string, Font> fonts;
+    std::unordered_map<std::string, Sound> sfx;
+    std::unordered_map<std::string, Music> bgm;
+
+    std::string currentBGM;
 
 public:
     // Clean up all loaded assets when the manager is destroyed
@@ -27,6 +31,16 @@ public:
 
     void LoadFontAsset(const std::string& name, const std::string& path);
     Font GetFont(const std::string& name);
+
+    void LoadSFXAsset(const std::string& name, const std::string& path);
+    Sound GetSFX(const std::string& name);
+    void PlaySFX(const std::string& name);
+
+    void LoadBGMAsset(const std::string& name, const std::string& path);
+    Music GetBGM(const std::string& name);
+    void PlayBGM(const std::string& name);
+    void StopBGM();
+    void UpdateBGM();
 
     // Clear memory
     void Clear();

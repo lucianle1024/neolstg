@@ -11,6 +11,18 @@ void Pause::Enter() {
 }
 
 void Pause::Update(float dt, StateManager& sm) {
+    if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_DOWN)) {
+        assets.PlaySFX("select");
+    }
+
+    if (IsKeyPressed(KEY_Z)) {
+        assets.PlaySFX("ok");
+    }
+
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        assets.PlaySFX("cancel");
+    }
+
     if (IsKeyPressed(KEY_ESCAPE)) {
         sm.PopState();
         return;
