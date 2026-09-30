@@ -6,7 +6,7 @@
 #include <raylib.h>
 
 void Menu::Enter() {
-    //assets.PlayBGM("menu");
+    assets.PlayBGM("menu");
 }
 
 void Menu::Update(float dt, StateManager& sm) {

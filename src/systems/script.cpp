@@ -5,7 +5,9 @@
 #include <iostream>
 #include "script.h"
 
-void Script::Init(Player& player, EnemyPool& enemyPool, BulletPool& enemyBulletPool, ItemPool& itemPool) {
+void Script::Init(Player& player, EnemyPool& enemyPool,
+                  BulletPool& enemyBulletPool, ItemPool& itemPool,
+                  Assets& assets) {
     stageRunner = sol::coroutine{};
     lua = sol::state{};
     lua.open_libraries(sol::lib::base, sol::lib::math, sol::lib::string, sol::lib::coroutine, sol::lib::table);
@@ -59,6 +61,18 @@ void Script::Init(Player& player, EnemyPool& enemyPool, BulletPool& enemyBulletP
 
     lua.set_function("spawn_item", [&itemPool](ItemType type, float x, float y) {
         SpawnItem(itemPool, type, x, y);
+    });
+
+    lua.set_function("play_sfx", [&assets](const std::string& name) {
+        assets.PlaySFX(name);
+    });
+
+    lua.set_function("play_bgm", [&assets](const std::string& name) {
+        assets.PlayBGM(name);
+    });
+
+    lua.set_function("stop_bgm", [&assets]() {
+        assets.StopBGM();
     });
 }
 

@@ -28,6 +28,7 @@ void Assets::LoadAllAssets() {
     LoadSFXAsset("enemy_dead", "assets/sfx/enep00.wav");
     LoadSFXAsset("player_dead", "assets/sfx/pldead00.wav");
     LoadSFXAsset("item_collect", "assets/sfx/item00.wav");
+    LoadSFXAsset("enemy_shoot_test", "assets/sfx/tan01.wav");
 
     // BGM
     LoadBGMAsset("menu", "assets/bgm/menu.mp3");

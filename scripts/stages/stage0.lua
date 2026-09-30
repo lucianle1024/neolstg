@@ -5,6 +5,8 @@ local drop = dofile("scripts/core/drop.lua")
 
 --print("Executing Stage")
 
+play_bgm("stage1")
+
 local function test_attack(id)
     --action.async(id, function(enemy_id)
     --    move.steer(enemy_id, math.rad(90), 4, 0, 20)
@@ -16,6 +18,7 @@ local function test_attack(id)
         local ex, ey = get_enemy_pos(id)
         if ex < -100 then break end
 
+        play_sfx("enemy_shoot_test")
         attack.aim({
             x = ex,
             y = ey,

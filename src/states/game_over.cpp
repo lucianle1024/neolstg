@@ -9,9 +9,22 @@
 
 void GameOver::Enter() {
     selectedIndex = 0;
+    assets.StopBGM();
 }
 
 void GameOver::Update(float dt, StateManager& sm) {
+    if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_DOWN)) {
+        assets.PlaySFX("select");
+    }
+
+    if (IsKeyPressed(KEY_Z)) {
+        assets.PlaySFX("ok");
+    }
+
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        assets.PlaySFX("cancel");
+    }
+
     if (IsKeyPressed(KEY_DOWN)) {
         selectedIndex++;
         if (selectedIndex >= options.size()) selectedIndex = 0;

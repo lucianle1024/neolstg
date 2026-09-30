@@ -32,7 +32,9 @@ void Playing::Reset() {
     script.~Script();
     new (&script) Script();
 
-    script.Init(player, enemyPool, enemyBulletPool, itemPool);
+    assets.StopBGM();
+
+    script.Init(player, enemyPool, enemyBulletPool, itemPool, assets);
     script.LoadStage("scripts/stages/stage0.lua");
 }
 
