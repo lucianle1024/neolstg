@@ -5,7 +5,6 @@
 #include "playing.hpp"
 #include "../systems/collision.h"
 #include "../systems/hud.h"
-#include "../systems/config.h"
 #include "../entities/shot.h"
 
 void Playing::Reset() {
@@ -22,7 +21,7 @@ void Playing::Reset() {
     player = Player();
 
     player.type = PlayerType::Player1;
-    player.x = Config::CANVAS_W / 2.0f;
+    player.x = Config::AREA_W / 2.0f;
     player.y = Config::PLAYER_SPAWN_Y;
     player.lives = 1;
     player.power = 29;
@@ -61,13 +60,13 @@ void Playing::Update(float dt, StateManager& sm) {
         ActivateBomb(bomb, BombType::Bomb1, player, enemyBulletPool);
     }
 
-    UpdatePlayer(player, playerBulletPool, dt, Config::CANVAS_W, Config::CANVAS_H, assets);
+    UpdatePlayer(player, playerBulletPool, dt, Config::AREA_W, Config::AREA_H, assets);
     UpdateShot(player, dt);
-    UpdateEnemy(enemyPool, dt, Config::CANVAS_W, Config::CANVAS_H);
-    UpdateBullets(playerBulletPool, dt, Config::CANVAS_W, Config::CANVAS_H);
-    UpdateBullets(enemyBulletPool, dt, Config::CANVAS_W, Config::CANVAS_H);
+    UpdateEnemy(enemyPool, dt, Config::AREA_W, Config::AREA_H);
+    UpdateBullets(playerBulletPool, dt, Config::AREA_W, Config::AREA_H);
+    UpdateBullets(enemyBulletPool, dt, Config::AREA_W, Config::AREA_H);
     UpdateVFX(vfxPool, dt);
-    UpdateItem(itemPool, dt, Config::CANVAS_H);
+    UpdateItem(itemPool, dt, Config::AREA_H);
     UpdateBomb(bomb, enemyPool, vfxPool, script, dt);
 
     CheckCollision(player, enemyPool, playerBulletPool,
@@ -78,30 +77,52 @@ void Playing::Update(float dt, StateManager& sm) {
 
 }
 
-void Playing::Draw() {
-    // Display stuff
-    Font customFont = assets.GetFont("custom_font_0");
-
+void Playing::DrawOffscreen() {
     Texture2D objectsSheet = assets.GetTexture("objects_sheet");
     Texture2D playerSheet = assets.GetTexture("player_sheet");
     Texture2D enemySheet = assets.GetTexture("enemy_sheet");
     Texture2D flash = assets.GetTexture("flash");
 
-    DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, false);
-    DrawPlayer(player, playerSheet, false);
+    BeginTextureMode(areaCanvas);
+        ClearBackground(DARKGRAY);
 
-    DrawEnemy(enemyPool, enemySheet, flash, false);
-    DrawBullets(enemyBulletPool, objectsSheet, BulletOwner::Enemy, false);
+        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, false);
+        DrawPlayer(player, playerSheet, false);
 
-    DrawVFX(vfxPool, objectsSheet, playerSheet);
+        DrawEnemy(enemyPool, enemySheet, flash, false);
+        DrawBullets(enemyBulletPool, objectsSheet, BulletOwner::Enemy, false);
 
-    DrawBomb(bomb);
+        DrawVFX(vfxPool, objectsSheet, playerSheet);
 
-    DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, false);
-    DrawPlayer(player, playerSheet, false);
-    DrawShot(player, objectsSheet);
+        DrawBomb(bomb);
 
-    DrawItem(itemPool, objectsSheet, false);
+        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, false);
+        DrawPlayer(player, playerSheet, false);
+        DrawShot(player, objectsSheet);
+
+        DrawItem(itemPool, objectsSheet, false);
+    EndTextureMode();
+}
+
+void Playing::Draw() {
+    // Display stuff
+    Font customFont = assets.GetFont("custom_font_0");
+
+    Rectangle src = {
+        .x = 0.0f,
+        .y = 0.0f,
+        .width = static_cast<float>(areaCanvas.texture.width),
+        .height = -static_cast<float>(areaCanvas.texture.height)
+    };
+
+    Rectangle dst = {
+        .x = Config::AREA_OFFSET_X,
+        .y = Config::AREA_OFFSET_Y,
+        .width = static_cast<float>(areaCanvas.texture.width),
+        .height = static_cast<float>(areaCanvas.texture.height)
+    };
+
+    DrawTexturePro(areaCanvas.texture, src, dst, {0, 0}, 0.0f, WHITE);
 
     DrawHUD(player, customFont);
 }

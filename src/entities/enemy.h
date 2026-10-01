@@ -13,7 +13,7 @@ int SpawnEnemy(EnemyPool& pool, EnemyType type,
                int hpOverride,
                float x, float y, float vx, float vy);
 void RemoveEnemy(EnemyPool& pool, int i);
-void UpdateEnemy(EnemyPool& pool, float dt, float canvasW, float canvasH);
+void UpdateEnemy(EnemyPool& pool, float dt, float areaW, float areaH);
 void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash, bool showHitbox);
 void ResetEnemyID();
 

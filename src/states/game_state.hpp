@@ -15,6 +15,7 @@ public:
     virtual void Enter() {}
     virtual void Exit() {}
     virtual void Update(float dt, StateManager& sm) {}
+    virtual void DrawOffscreen() {}
     virtual void Draw() {}
     virtual void Reset() {}
 };
@@ -35,6 +36,7 @@ public:
     void PopState();
 
     void Update(float dt);
+    void DrawOffscreen() const;
     void Draw() const;
 };
 

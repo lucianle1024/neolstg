@@ -66,13 +66,13 @@ void RemoveBullets(BulletPool& pool, int i) {
     pool.type[i] = pool.type[pool.count];
 }
 
-void UpdateBullets(BulletPool& pool, float dt, float canvasW, float canvasH) {
+void UpdateBullets(BulletPool& pool, float dt, float areaW, float areaH) {
     for (int i = pool.count - 1; i >= 0; i--) {
         pool.x[i] += pool.vx[i] * dt;
         pool.y[i] += pool.vy[i] * dt;
 
-        if (pool.x[i] < -50.0f || pool.x[i] > canvasW + 50.0f ||
-            pool.y[i] < -50.0f || pool.y[i] > canvasH + 50.0f) {
+        if (pool.x[i] < -50.0f || pool.x[i] > areaW + 50.0f ||
+            pool.y[i] < -50.0f || pool.y[i] > areaH + 50.0f) {
             RemoveBullets(pool, i);
         }
     }

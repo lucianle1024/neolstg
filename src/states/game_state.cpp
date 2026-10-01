@@ -39,3 +39,9 @@ void StateManager::Draw() const {
         states.top()->Draw();
     }
 }
+
+void StateManager::DrawOffscreen() const {
+    if (!states.empty()) {
+        states.top()->DrawOffscreen();
+    }
+}

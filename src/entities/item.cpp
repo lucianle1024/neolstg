@@ -52,7 +52,7 @@ void RemoveItem(ItemPool& pool, int i) {
     pool.items[i] = pool.items[pool.count];
 }
 
-void UpdateItem(ItemPool& pool, float dt, float canvasH) {
+void UpdateItem(ItemPool& pool, float dt, float areaH) {
     constexpr float gravity = 120.0f;
 
     for (int i = pool.count - 1; i >= 0; i--) {
@@ -62,7 +62,7 @@ void UpdateItem(ItemPool& pool, float dt, float canvasH) {
         item.x += item.vx * dt;
         item.y += item.vy * dt;
 
-        if (item.y > canvasH + 20.0f) {
+        if (item.y > areaH + 20.0f) {
             RemoveItem(pool, i);
         }
     }

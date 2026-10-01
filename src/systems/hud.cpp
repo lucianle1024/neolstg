@@ -15,18 +15,16 @@ void DrawHUD(const Player& p, Font customFont) {
     DrawTextEx(customFont, TextFormat("%08d", p.score), {560, 10}, fontSize, spacing, tint);
 
     // Lives
-    DrawTextEx(customFont, "Lives:", {10, 460}, fontSize, spacing, tint);
-    DrawTextEx(customFont, TextFormat("%d", p.lives), {70, 460}, fontSize, spacing, tint);
+    DrawTextEx(customFont, "Lives:", {500, 30}, fontSize, spacing, tint);
+    DrawTextEx(customFont, TextFormat("%d", p.lives), {560, 30}, fontSize, spacing, tint);
 
     // Bombs
-    DrawTextEx(customFont, "Bombs:", {100, 460}, fontSize, spacing, tint);
-    DrawTextEx(customFont, TextFormat("%d", p.bombs), {160, 460}, fontSize, spacing, tint);
+    DrawTextEx(customFont, "Bombs:", {500, 50}, fontSize, spacing, tint);
+    DrawTextEx(customFont, TextFormat("%d", p.bombs), {560, 50}, fontSize, spacing, tint);
 
     // Power
-    DrawTextEx(customFont, "Power:", {190, 460}, fontSize, spacing, tint);
-    DrawTextEx(customFont, TextFormat("%d", p.power), {250, 460}, fontSize, spacing, tint);
-
-
+    DrawTextEx(customFont, "Power:", {500, 70}, fontSize, spacing, tint);
+    DrawTextEx(customFont, TextFormat("%d", p.power), {560, 70}, fontSize, spacing, tint);
 }
 
 void AlwaysDrawHUD(Font customFont) {
@@ -35,5 +33,5 @@ void AlwaysDrawHUD(Font customFont) {
     constexpr Color tint = { 255, 255, 255, 255};
 
     // FPS
-    DrawTextEx(customFont, TextFormat("%2ifps", GetFPS()), {590, 460}, fontSize, spacing, tint);
+    DrawTextEx(customFont, TextFormat("%2ifps", GetFPS()), {590, 380}, fontSize, spacing, tint);
 }

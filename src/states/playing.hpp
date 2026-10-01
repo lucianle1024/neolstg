@@ -5,6 +5,7 @@
 #ifndef NEOLSTG_PLAYING_HPP
 #define NEOLSTG_PLAYING_HPP
 
+#include "raylib.h"
 #include "game_state.hpp"
 #include "../systems/assets.h"
 #include "../systems/script.h"
@@ -14,6 +15,7 @@
 #include "../entities/vfx.h"
 #include "../entities/item.h"
 #include "../entities/bomb.h"
+#include "../systems/config.h"
 
 class Playing : public GameState {
 private:
@@ -29,11 +31,23 @@ private:
     Bomb bomb;
     Shot shot;
 
+    RenderTexture2D areaCanvas{};
+
 public:
-    Playing(Assets& a) : assets(a) {}
+    Playing(Assets& a) : assets(a) {
+        areaCanvas = LoadRenderTexture(
+            static_cast<int>(Config::AREA_W),
+            static_cast<int>(Config::AREA_H)
+        );
+    }
+
+    ~Playing() override {
+        UnloadRenderTexture(areaCanvas);
+    }
 
     void Enter() override;
     void Update(float dt, StateManager& sm) override;
+    void DrawOffscreen() override;
     void Draw() override;
     void Exit() override;
     void Reset() override;

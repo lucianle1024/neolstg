@@ -14,8 +14,8 @@
 #include "states/pause.hpp"
 
 int main() {
-    constexpr int gameW = 800;
-    constexpr int gameH = 600;
+    constexpr int gameW = Config::CANVAS_W * 2;
+    constexpr int gameH = Config::CANVAS_H * 2;
     
     const std::string title = "Test";
 
@@ -57,9 +57,11 @@ int main() {
         assets.UpdateBGM();
         sm.Update(dt);
 
+        sm.DrawOffscreen();
+
         // Draw into the canvas
         BeginTextureMode(canvas);
-            ClearBackground(PURPLE);
+            ClearBackground(BLACK);
             sm.Draw();
             Font customFont = assets.GetFont("custom_font_0");
             AlwaysDrawHUD(customFont);

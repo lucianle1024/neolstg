@@ -11,7 +11,7 @@
 const ItemTemplateInfo& GetItemTemplate(int index);
 void SpawnItem(ItemPool& pool, ItemType type, float x, float y);
 void RemoveItem(ItemPool& pool, int i);
-void UpdateItem(ItemPool& pool, float dt, float canvaH);
+void UpdateItem(ItemPool& pool, float dt, float areaH);
 void DrawItem(const ItemPool& pool, Texture2D& sheet, bool showHitbox);
 
 #endif //NEOLSTG_ITEM_H

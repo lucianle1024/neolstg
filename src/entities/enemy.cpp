@@ -64,7 +64,7 @@ void RemoveEnemy(EnemyPool& pool, int i) {
     pool.enemies[i] = pool.enemies[pool.count];
 }
 
-void UpdateEnemy(EnemyPool& pool, float dt, float canvasW, float canvasH) {
+void UpdateEnemy(EnemyPool& pool, float dt, float areaW, float areaH) {
     for (int i = pool.count - 1; i >= 0; i--) {
         auto& e = pool.enemies[i];
         const auto& info = GetEnemyTemplate(static_cast<int>(e.type));
@@ -88,8 +88,8 @@ void UpdateEnemy(EnemyPool& pool, float dt, float canvasW, float canvasH) {
         }
 
         // Despawn if enemy is way off screen or dead
-        if (e.x < -100.0f || e.x > canvasW + 100.0f ||
-            e.y < -100.0f || e.y > canvasH + 100.0f ||
+        if (e.x < -100.0f || e.x > areaW + 100.0f ||
+            e.y < -100.0f || e.y > areaH + 100.0f ||
             !e.alive) {
             RemoveEnemy(pool, i);
         }
