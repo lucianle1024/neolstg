@@ -4,6 +4,7 @@
 
 #include "pause.hpp"
 #include "playing.hpp"
+#include "../systems/config.h"
 
 void Pause::Enter() {
     // Reset selected index, and music stops?
@@ -65,25 +66,44 @@ void Pause::Update(float dt, StateManager& sm) {
 
 void Pause::Draw() {
     Font customFont = assets.GetFont("custom_font_0");
+    float fontSize = 16.0f;
 
-    Vector2 titleSize = MeasureTextEx(customFont, "PAUSE", 30 ,1);
-    float titleX = (640.0f / 2.0f) - (titleSize.x / 2.0f);
-    DrawTextEx(customFont, "PAUSE", {titleX, 150}, 30, 1, WHITE);
+    float areaCenter = Config::AREA_OFFSET_X + (Config::AREA_W / 2.0f);
+  
+    // Pause title
+    Vector2 titleSize = MeasureTextEx(customFont, "PAUSE", fontSize,1);
+    float titleX = areaCenter - (titleSize.x / 2.0f);
+    DrawTextEx(customFont, "PAUSE", {titleX, 150}, fontSize, 1, WHITE);
 
-    // Loop through all options and draw them
+    // Pause options
     for (int i = 0; i < options.size(); i++) {
         std::string text = "> " + options[i] + " <";
-        Vector2 size = MeasureTextEx(customFont, text.c_str(), 20 ,1);
-        Vector2 selectSize = MeasureTextEx(customFont, "> ", 20, 1);
-        float xPos = (640.0f / 2.0f) - (size.x / 2.0f);
-        int yPos = 250 + (i * 40);
-
+        Vector2 size = MeasureTextEx(customFont, text.c_str(), fontSize ,1);
+        Vector2 selectSize = MeasureTextEx(customFont, "> ", fontSize, 1);
+            
+        float xPos = areaCenter - (size.x / 2.0f); // Use areaCenter here!
+        int yPos = static_cast<int>(titleX) + (i * 32);
+  
         if (i == selectedIndex) {
-            DrawTextEx(customFont, text.c_str(), {xPos, static_cast<float>(yPos)}, 20, 1, YELLOW);
+            DrawTextEx(
+                customFont,
+                text.c_str(),
+                {xPos, static_cast<float>(yPos)},
+                fontSize,
+                1,
+                YELLOW
+            );
         }
         else {
             // Self-reminder: remove + selectSize.x for "better" effect
-            DrawTextEx(customFont, options[i].c_str(), {xPos + selectSize.x, static_cast<float>(yPos)}, 20, 1, GRAY);
+            DrawTextEx(
+                customFont,
+                options[i].c_str(),
+                {xPos + selectSize.x, static_cast<float>(yPos)},
+                fontSize,
+                1,
+                GRAY
+            );
         }
     }
 }

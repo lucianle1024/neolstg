@@ -36,12 +36,23 @@ void StateManager::Update(float dt) {
 
 void StateManager::Draw() const {
     if (!states.empty()) {
-        states.top()->Draw();
+        if (states.top() == pause && playing != nullptr) {
+            playing->Draw();
+            pause->Draw();
+        }
+        else {
+            states.top()->Draw();
+        }
     }
 }
 
 void StateManager::DrawOffscreen() const {
     if (!states.empty()) {
-        states.top()->DrawOffscreen();
+        if (states.top() == pause && playing != nullptr) {
+            playing->DrawOffscreen();
+        }
+        else {
+            states.top()->DrawOffscreen();
+        }
     }
 }
