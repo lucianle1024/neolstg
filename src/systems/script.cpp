@@ -74,6 +74,19 @@ void Script::Init(Player& player, EnemyPool& enemyPool,
     lua.set_function("stop_bgm", [&assets]() {
         assets.StopBGM();
     });
+
+    lua.set_function("finish_stage", [this]() {
+        isStageFinished = true;
+    });
+
+    lua.set_function("is_enemy_alive", [&enemyPool](int id) -> bool {
+        for (int i = 0; i < enemyPool.count; i++) {
+            if (enemyPool.enemies[i].id == id && enemyPool.enemies[i].alive) {
+                return true;
+            }
+        }
+        return false; // Not found or already dead
+    });
 }
 
 void Script::OnEnemyDeath(int id, int enemyType, float x, float y) {
@@ -87,6 +100,7 @@ void Script::OnEnemyDeath(int id, int enemyType, float x, float y) {
 }
 
 void Script::LoadStage(const std::string& scriptName) {
+    isStageFinished = false;
     sol::load_result script = lua.load_file(scriptName);
     stageRunner = script;
 }

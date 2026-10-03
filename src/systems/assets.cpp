@@ -35,6 +35,7 @@ void Assets::LoadAllAssets() {
     // BGM
     LoadBGMAsset("menu", "assets/bgm/menu.mp3");
     LoadBGMAsset("stage1", "assets/bgm/stage1.mp3");
+    LoadBGMAsset("stage2", "assets/bgm/stage2.mp3");
 }
 
 void Assets::CreateFlashTexture(const std::string& name, const std::string& path) {

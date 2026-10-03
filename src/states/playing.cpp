@@ -6,35 +6,48 @@
 #include "../systems/collision.h"
 #include "../systems/hud.h"
 #include "../entities/shot.h"
+#include <string>
 
-void Playing::Reset() {
+void Playing::ClearStageEntities() {
     ResetEnemyID();
-
     enemyPool.count = 0;
     playerBulletPool.count = 0;
     enemyBulletPool.count = 0;
     vfxPool.count = 0;
     itemPool.count = 0;
-
     bomb.active = false;
+}
 
-    player = Player();
+void Playing::LoadCurrentStage() {
+    ClearStageEntities();
 
-    player.type = PlayerType::Player1;
-    player.x = Config::AREA_W / 2.0f;
-    player.y = Config::PLAYER_SPAWN_Y;
-    player.lives = 1;
-    player.power = 29;
-    player.bombs = 3;
-    player.shotType = ShotType::Forward;
+    std::string scriptPath = "scripts/stages/stage" + std::to_string(currentStageIndex) + ".lua";
 
     script.~Script();
     new (&script) Script();
 
+    script.Init(player, enemyPool, enemyBulletPool, itemPool, assets);
+    script.LoadStage(scriptPath);
+}
+
+void Playing::Reset() {
+    currentStageIndex = 1;
+    transitioning = false;
+    stageTransitionTimer = 0.0f;
+
+    // Reset Player Stats
+    player = Player();
+    player.type = PlayerType::Player1;
+    player.x = Config::AREA_W / 2.0f;
+    player.y = Config::PLAYER_SPAWN_Y;
+    player.lives = 0;
+    player.power = 29;
+    player.bombs = 3;
+    player.shotType = ShotType::Forward;
+
     assets.StopBGM();
 
-    script.Init(player, enemyPool, enemyBulletPool, itemPool, assets);
-    script.LoadStage("scripts/stages/stage0.lua");
+    LoadCurrentStage();
 }
 
 void Playing::Enter() {
@@ -58,6 +71,19 @@ void Playing::Update(float dt, StateManager& sm) {
     if (IsKeyPressed(KEY_X) && player.bombs > 0 && !bomb.active) {
         player.bombs--;
         ActivateBomb(bomb, BombType::Bomb1, player, enemyBulletPool);
+    }
+
+    if (transitioning) {
+        stageTransitionTimer -= dt;
+        if (stageTransitionTimer <= 0.0f) {
+            currentStageIndex++;
+            transitioning = false;
+            LoadCurrentStage();
+        }
+    }
+    else if (script.IsStageFinished()) {
+        transitioning = true;
+        stageTransitionTimer = 3.0f;
     }
 
     UpdatePlayer(player, playerBulletPool, dt, Config::AREA_W, Config::AREA_H, assets);

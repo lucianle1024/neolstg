@@ -51,4 +51,23 @@ function action.wait_ex(args)
     end
 end
 
+function action.wait_until_clear(args)
+    while is_enemy_alive(args.id) do
+        for i = #enemy_scripts, 1, -1 do
+            local co = enemy_scripts[i]
+            if coroutine.status(co) == "dead" then
+                table.remove(enemy_scripts, i)
+            else
+                local success, err_msg = coroutine.resume(co)
+                if not success then
+                    print("COROUTINE CRASHED: ", err_msg)
+                end
+            end
+        end
+
+        -- Yield back to C++ for the next frame
+        coroutine.yield()
+    end
+end
+
 return action

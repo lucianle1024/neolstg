@@ -17,6 +17,7 @@ class Script {
 private:
     sol::state lua;
     sol::coroutine stageRunner;
+    bool isStageFinished = false;
 
 public:
     void Init(Player& player, EnemyPool& enemyPool,
@@ -25,6 +26,7 @@ public:
     void OnEnemyDeath(int id, int enemyType, float x, float y);
     void LoadStage(const std::string& scriptName);
     void Update();
+    [[nodiscard]] bool IsStageFinished() const { return isStageFinished; }
 };
 
 #endif //NEOLSTG_SCRIPT_H

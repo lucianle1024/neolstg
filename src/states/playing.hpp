@@ -33,6 +33,13 @@ private:
 
     RenderTexture2D areaCanvas{};
 
+    int currentStageIndex = 1;
+    float stageTransitionTimer = 0.0f;
+    bool transitioning = false;
+
+    void ClearStageEntities();
+    void LoadCurrentStage();
+
 public:
     Playing(Assets& a) : assets(a) {
         areaCanvas = LoadRenderTexture(

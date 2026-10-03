@@ -56,7 +56,11 @@ local test_entity = action.spawn({
 
 drop.assign_drop({
     enemy_id = test_entity,
-    item_type = 1
+    item_type = 2
 })
 
-action.wait_ex({frames = 60 * 10})
+action.wait_ex({frames = 60 * 2})
+
+action.wait_until_clear({id = test_entity})
+
+finish_stage()
