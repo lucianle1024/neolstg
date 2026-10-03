@@ -108,6 +108,8 @@ void Playing::Draw() {
     // Display stuff
     Font customFont = assets.GetFont("custom_font_0");
 
+    Texture2D charsSheet = assets.GetTexture("chars_sheet");
+
     Rectangle src = {
         .x = 0.0f,
         .y = 0.0f,
@@ -124,7 +126,7 @@ void Playing::Draw() {
 
     DrawTexturePro(areaCanvas.texture, src, dst, {0, 0}, 0.0f, WHITE);
 
-    DrawHUD(player, customFont);
+    DrawHUD(player, charsSheet);
 }
 
 void Playing::Exit() {

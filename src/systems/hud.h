@@ -5,9 +5,28 @@
 #ifndef NEOLSTG_HUD_H
 #define NEOLSTG_HUD_H
 
+#include "raylib.h"
 #include "../entities/player.h"
 
-void DrawHUD(const Player& p, Font customFont);
+enum class HUDType {
+    Placeholder,
+    Score,
+    Bomb,
+    Live,
+    BombStock,
+    LiveStock,
+    Power,
+    NumberZero
+};
+
+struct HUDTemplateInfo {
+    float srcX, srcY, frameW, frameH;
+};
+
+const HUDTemplateInfo& GetHUDTemplate(int index);
+void DrawHUDElement(Texture2D& sheet, HUDType type, float x, float y, Color color);
+void DrawSpriteScore(Texture2D& sheet, int score, float startX, float startY);
+void DrawHUD(const Player& p, Texture2D& sheet);
 void AlwaysDrawHUD(Font customFont);
 
 #endif //NEOLSTG_HUD_H

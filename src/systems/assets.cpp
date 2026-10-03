@@ -12,12 +12,14 @@ Assets::~Assets() {
 void Assets::LoadAllAssets() {
     // Fonts
     LoadFontAsset("custom_font_0", "assets/fonts/pc-9800.ttf");
+    LoadFontAsset("custom_font_1", "assets/fonts/touhou98.ttf");
 
     // Textures
     LoadTextureAsset("player_sheet", "assets/sprites/pl00.png");
     LoadTextureAsset("objects_sheet", "assets/sprites/objects.png");
     LoadTextureAsset("enemy_sheet", "assets/sprites/enemies.png");
     CreateFlashTexture("flash", "assets/sprites/enemies.png");
+    LoadTextureAsset("chars_sheet", "assets/sprites/chars.png");
 
     // SFX
     LoadSFXAsset("select", "assets/sfx/select00.wav");
