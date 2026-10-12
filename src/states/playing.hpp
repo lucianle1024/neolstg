@@ -16,10 +16,12 @@
 #include "../entities/item.h"
 #include "../entities/bomb.h"
 #include "../systems/config.h"
+#include "../systems/score.h"
 
 class Playing : public GameState {
 private:
     Assets& assets;
+    ScoreSystem& scoreSystem;
     Script script;
 
     Player player;
@@ -41,7 +43,7 @@ private:
     void LoadCurrentStage();
 
 public:
-    Playing(Assets& a) : assets(a) {
+    Playing(Assets& a, ScoreSystem& s) : assets(a), scoreSystem(s) {
         areaCanvas = LoadRenderTexture(
             static_cast<int>(Config::AREA_W),
             static_cast<int>(Config::AREA_H)

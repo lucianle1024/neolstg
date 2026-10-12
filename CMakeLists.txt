@@ -26,6 +26,14 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(sol2)
 
+# nlohmann_json
+FetchContent_Declare(
+        nlohmann_json
+        GIT_REPOSITORY https://github.com/nlohmann/json.git
+        GIT_TAG v3.11.3
+)
+FetchContent_MakeAvailable(nlohmann_json)
+
 add_executable(${PROJECT_NAME}
         src/entities/bomb.cpp
         src/entities/bomb.h
@@ -68,6 +76,8 @@ add_executable(${PROJECT_NAME}
         src/systems/hud.h
         src/systems/script.cpp
         src/systems/script.h
+        src/systems/score.h
+        src/systems/score.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})
@@ -75,7 +85,6 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${LUAJIT_INCLUDE_DIRS})
 target_link_libraries(${PROJECT_NAME} PRIVATE
         raylib
         sol2
+        nlohmann_json::nlohmann_json
         ${LUAJIT_LIBRARIES}
 )
-
-

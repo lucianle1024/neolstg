@@ -59,6 +59,11 @@ void Playing::Enter() {
 void Playing::Update(float dt, StateManager& sm) {
     // Stuff happens
     if (player.lives < 0) {
+        scoreSystem.SubmitRecord(
+            "Player",
+            player.score,
+            "Stage " + std::to_string(currentStageIndex)
+        );
         sm.SwitchState(sm.game_over);
         return;
     }
@@ -99,8 +104,9 @@ void Playing::Update(float dt, StateManager& sm) {
                    enemyBulletPool, vfxPool, itemPool,
                    script, assets);
 
-    script.Update();
+    scoreSystem.CheckHighScore(player.score);
 
+    script.Update();
 }
 
 void Playing::DrawOffscreen() {
@@ -152,7 +158,7 @@ void Playing::Draw() {
 
     DrawTexturePro(areaCanvas.texture, src, dst, {0, 0}, 0.0f, WHITE);
 
-    DrawHUD(player, charsSheet);
+    DrawHUD(player, charsSheet, scoreSystem.highScore);
 }
 
 void Playing::Exit() {

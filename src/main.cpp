@@ -37,7 +37,10 @@ int main() {
     Assets assets;
     assets.LoadAllAssets();
 
-    Playing playing(assets);
+    ScoreSystem scoreSystem;
+    scoreSystem.Init();
+
+    Playing playing(assets, scoreSystem);
     Menu menu(assets);
     Pause pause(assets);
     GameOver gameOver(assets);

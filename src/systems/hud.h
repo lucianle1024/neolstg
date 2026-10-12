@@ -10,6 +10,7 @@
 
 enum class HUDType {
     Placeholder,
+    HiScore,
     Score,
     Bomb,
     Live,
@@ -26,7 +27,7 @@ struct HUDTemplateInfo {
 const HUDTemplateInfo& GetHUDTemplate(int index);
 void DrawHUDElement(Texture2D& sheet, HUDType type, float x, float y, Color color);
 void DrawSpriteScore(Texture2D& sheet, int score, float startX, float startY);
-void DrawHUD(const Player& p, Texture2D& sheet);
+void DrawHUD(const Player& p, Texture2D& sheet, int highScore);
 void AlwaysDrawHUD(Font customFont);
 
 #endif //NEOLSTG_HUD_H

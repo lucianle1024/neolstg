@@ -6,6 +6,7 @@
 #include "config.h"
 #include "sol/usertype_core.hpp"
 
+static const float highScoreLabelW = 53.0f;
 static const float powerLabelW = 32.0f;
 static const float scoreLabelW = 37.0f;
 static const float scoreValueFrame = 16.0f;
@@ -14,25 +15,28 @@ static const HUDTemplateInfo hudTable[] {
     // 0. Placeholder
     {},
 
-    // 1. Score
+    // 1. HiScore
+    {.srcX = 96.0f, .srcY = 208.0f, .frameW = highScoreLabelW, .frameH = 16.0f},
+
+    // 2. Score
     {.srcX = 112.0f, .srcY = 208.0f, .frameW = scoreLabelW, .frameH = 16.0f},
 
-    // 2. Bomb
+    // 3. Bomb
     {.srcX = 0.0f, .srcY = 226.0f, .frameW = 31.0f, .frameH = 13.0f},
 
-    // 3. Live
+    // 4. Live
     {.srcX = 32.0f, .srcY = 226.0f, .frameW = 32.0f, .frameH = 14.0f},
 
-    // 4. BombStock
+    // 5. BombStock
     {.srcX = 48.0f, .srcY = 209.0f, .frameW = 15.0f, .frameH = 15.0f},
 
-    // 5. LiveStock
+    // 6. LiveStock
     {.srcX = 146.0f, .srcY = 192.0f, .frameW = 14.0f, .frameH = 16.0f},
 
-    // 6. Power
+    // 7. Power
     {.srcX = 64.0f, .srcY = 226.0f, .frameW = powerLabelW, .frameH = 13.0f},
 
-    // 7. NumberZero
+    // 8. NumberZero
     {.srcX = 0.0f, .srcY = 160.0f, .frameW = scoreValueFrame, .frameH = scoreValueFrame}
 };
 
@@ -85,24 +89,31 @@ void DrawSpriteScore(Texture2D& sheet, int score, float startX, float startY) {
     }
 }
 
-void DrawHUD(const Player& p, Texture2D& sheet) {
-    float labelX = Config::AREA_OFFSET_X + Config::AREA_W + 80.0f;
-    float lineBreakY = 80.0f;
+void DrawHUD(const Player& p, Texture2D& sheet, int highScore) {
+    float columnCenterX = Config::AREA_OFFSET_X + Config::AREA_W + 100.0f;
+    float lineBreakY = 50.0f;
     float spacingY = 24.0f;
+    int scoreDigit = 8;
+    float valueW = scoreValueFrame * static_cast<float>(scoreDigit);
+    float valueStartX = columnCenterX - valueW / 2.0f;
+
+    // HiScore
+    float highScoreLabelX = columnCenterX - (highScoreLabelW / 2.0f);
+    DrawHUDElement(sheet, HUDType::HiScore, highScoreLabelX, lineBreakY, YELLOW);
+    lineBreakY += spacingY;
+
+    DrawSpriteScore(sheet, highScore, valueStartX, lineBreakY);
+    lineBreakY += spacingY;
 
     // Score
-    DrawHUDElement(sheet, HUDType::Score, labelX, lineBreakY, YELLOW);
+    float scoreLabelX = columnCenterX - (scoreLabelW / 2.0f);
+    DrawHUDElement(sheet, HUDType::Score, scoreLabelX, lineBreakY, YELLOW);
     lineBreakY += spacingY;
-    
-    float scoreLabelCenterX = labelX + scoreLabelW / 2.0f;
-    float scoreValueW = scoreValueFrame * 8.0f; // 8 digits
-    float scoreValueStartX = scoreLabelCenterX - scoreValueW / 2.0f;
 
-    DrawSpriteScore(sheet, p.score, scoreValueStartX, lineBreakY);
-
+    DrawSpriteScore(sheet, p.score, valueStartX, lineBreakY);
     lineBreakY += spacingY + 100.0f;
 
-    float bpLabelX = scoreValueStartX;
+    float bpLabelX = valueStartX;
     float valueX = bpLabelX + 50.0f;
 
     // Bombs
@@ -122,13 +133,13 @@ void DrawHUD(const Player& p, Texture2D& sheet) {
     lineBreakY += spacingY + 20.0f;
 
     // Power
-    DrawHUDElement(sheet, HUDType::Power, labelX, lineBreakY, YELLOW);
+    float powerLabelX = columnCenterX - (powerLabelW / 2.0f);
+    DrawHUDElement(sheet, HUDType::Power, powerLabelX, lineBreakY, YELLOW);
 
     int maxPower = 60; // temporary value
     float powerBarW = 128.0f;
     float powerBarH = 8.0f;
-    float powerLabelCenterX = labelX + powerLabelW / 2.0f;
-    int powerBarStartX = static_cast<int>(powerLabelCenterX - (powerBarW / 2));
+    int powerBarStartX = static_cast<int>(valueStartX);
     int powerBarOffsetY = 20;
     float powerFill = std::min(
         static_cast<float>(p.power) / static_cast<float>(maxPower), 1.0f
