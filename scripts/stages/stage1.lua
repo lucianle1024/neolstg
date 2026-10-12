@@ -1,4 +1,4 @@
-local action = dofile("scripts/core/action.lua")
+local event = dofile("scripts/core/event.lua")
 local attack = dofile("scripts/core/attack.lua")
 local move = dofile("scripts/core/move.lua")
 local drop = dofile("scripts/core/drop.lua")
@@ -8,7 +8,7 @@ local drop = dofile("scripts/core/drop.lua")
 play_bgm("stage1")
 
 local function test_attack(id)
-    --action.async(id, function(enemy_id)
+    --event.async(id, function(enemy_id)
     --    move.steer(enemy_id, math.rad(90), 4, 0, 20)
     --    move.steer(enemy_id, math.rad(90), 4, math.rad(-1.5), 45)
     --    move.steer(enemy_id, math.rad(0), 4, 0, 180)
@@ -28,10 +28,10 @@ local function test_attack(id)
             type = 0
         })
 
-        action.wait({frames = 20})
+        event.wait(20)
     end
 
-    action.wait({frames = 0})
+    event.wait(0)
 
     --move.to_pos(id, -50, -50, 120)
 end
@@ -39,10 +39,10 @@ end
 --for i = 1, 3 do
 --    local x = 100
 --    local y = -50 - i * 15
---    action.spawn(1, 1, x, y, 0, 0, test_attack)
+--    event.spawn(1, 1, x, y, 0, 0, test_attack)
 --end
 
-local test_entity = action.spawn({
+local test_entity = event.spawn({
     type = 1,
     hp = 1,
     x = 100,
@@ -54,13 +54,13 @@ local test_entity = action.spawn({
 
 --print("Spawned enemy ID: " .. tostring(test_entity))
 
-drop.assign_drop({
-    enemy_id = test_entity,
-    item_type = 2
-})
+drop.assign(
+    test_entity,
+    {item_type = 2}
+)
 
-action.wait_ex({frames = 60 * 2})
+event.wait_ex(60 * 2)
 
-action.wait_until_clear({id = test_entity})
+event.wait_until_clear(test_entity)
 
 finish_stage()

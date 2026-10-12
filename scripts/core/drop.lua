@@ -24,8 +24,8 @@ function on_enemy_death(id, enemy_type, x, y)
     end
 end
 
-function drop.assign_drop(args)
-    special_drops[args.enemy_id] = args.item_type
+function drop.assign(enemy_id, args)
+    special_drops[enemy_id] = args.item_type
 end
 
 return drop

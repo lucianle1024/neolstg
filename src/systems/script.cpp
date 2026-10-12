@@ -14,8 +14,8 @@ void Script::Init(Player& player, EnemyPool& enemyPool,
     
     lua.set_function("spawn_enemy", [&enemyPool]
     (int type, int hp, float x, float y, float vx, float vy) -> int {
-        auto e_type = static_cast<EnemyType>(type);
-        return SpawnEnemy(enemyPool, e_type, hp, x, y, vx, vy);
+        auto eType = static_cast<EnemyType>(type);
+        return SpawnEnemy(enemyPool, eType, hp, x, y, vx, vy);
     });
 
     lua.set_function("get_enemy_pos", [&enemyPool](int id) -> std::tuple<float, float> {

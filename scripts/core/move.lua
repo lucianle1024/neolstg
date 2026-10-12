@@ -6,7 +6,7 @@
 
 local move = {}
 
-function move.to_pos(args)
+function move.to_pos(args) -- id, frame_time, smooth, target_x, target_y
     local start_x, start_y = get_enemy_pos(args.id)
     if start_x < -100 then return end -- Cancel if enemy is dead
 
@@ -36,7 +36,7 @@ function move.to_pos(args)
     end
 end
 
-function move.steer(args)
+function move.steer(args) -- frame_time, id, angle, turn_speed, speed
     for _ = 1, args.frame_time do
         local ex, ey = get_enemy_pos(args.id)
         if ex < -100 then return end

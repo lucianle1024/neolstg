@@ -6,7 +6,7 @@
 
 local attack = {}
 
-function attack.aim(args)
+function attack.aim(args) -- x, y, speed, radius, frame, type
     local px, py = get_player_pos()
 
     -- find the distance between player and enemy
@@ -25,7 +25,7 @@ function attack.aim(args)
     spawn_bullet(args.x, args.y, vx, vy, args.radius, args.frame, args.type)
 end
 
-function attack.ring(args)
+function attack.ring(args) -- x, y, count, speed, radius, frame, type
     local step = (2 * math.pi) / args.count
 
     for i = 0, args.count - 1 do

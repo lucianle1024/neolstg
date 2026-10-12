@@ -4,14 +4,14 @@
 --- DateTime: 3/10/26 22:23
 ---
 
-local action = dofile("scripts/core/action.lua")
+local event = dofile("scripts/core/event.lua")
 local attack = dofile("scripts/core/attack.lua")
 local move = dofile("scripts/core/move.lua")
 local drop = dofile("scripts/core/drop.lua")
 
 play_bgm("stage2")
 
-local test_entity = action.spawn({
+local test_entity = event.spawn({
     type = 1,
     hp = 1,
     x = 200,
