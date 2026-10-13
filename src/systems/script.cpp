@@ -7,7 +7,7 @@
 
 void Script::Init(Player& player, EnemyPool& enemyPool,
                   BulletPool& enemyBulletPool, ItemPool& itemPool,
-                  Assets& assets) {
+                  Assets& assets, BG& bg) {
     stageRunner = sol::coroutine{};
     lua = sol::state{};
     lua.open_libraries(sol::lib::base, sol::lib::math, sol::lib::string, sol::lib::coroutine, sol::lib::table);
@@ -86,6 +86,19 @@ void Script::Init(Player& player, EnemyPool& enemyPool,
             }
         }
         return false; // Not found or already dead
+    });
+
+    lua.set_function("set_bg", [&bg, &assets]
+    (const std::string& name, float speed, bool loop) {
+        LoadBG(bg, assets.GetTexture(name), speed, loop);
+    });
+
+    lua.set_function("set_bg_speed", [&bg](float speed) {
+        bg.scrollSpeed = speed;
+    });
+
+    lua.set_function("get_bg_speed", [&bg]() -> float {
+        return bg.scrollSpeed;
     });
 }
 

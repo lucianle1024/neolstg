@@ -21,12 +21,15 @@ void Playing::ClearStageEntities() {
 void Playing::LoadCurrentStage() {
     ClearStageEntities();
 
+    UnloadBG(bg);
+    //LoadBG(bg, assets.GetTexture("stage1_bg"), 60.0f, true);
+
     std::string scriptPath = "scripts/stages/stage" + std::to_string(currentStageIndex) + ".lua";
 
     script.~Script();
     new (&script) Script();
 
-    script.Init(player, enemyPool, enemyBulletPool, itemPool, assets);
+    script.Init(player, enemyPool, enemyBulletPool, itemPool, assets, bg);
     script.LoadStage(scriptPath);
 }
 
@@ -99,6 +102,7 @@ void Playing::Update(float dt, StateManager& sm) {
     UpdateVFX(vfxPool, dt);
     UpdateItem(itemPool, dt, Config::AREA_H);
     UpdateBomb(bomb, enemyPool, vfxPool, script, dt);
+    UpdateBG(bg, dt);
 
     CheckCollision(player, enemyPool, playerBulletPool,
                    enemyBulletPool, vfxPool, itemPool,
@@ -117,6 +121,8 @@ void Playing::DrawOffscreen() {
 
     BeginTextureMode(areaCanvas);
         ClearBackground(DARKGRAY);
+
+        DrawBG(bg);
 
         DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, false);
         DrawPlayer(player, playerSheet, false);
@@ -163,6 +169,7 @@ void Playing::Draw() {
 
 void Playing::Exit() {
     // Unload stuff to free memory
+    UnloadBG(bg);
     enemyPool.count = 0;
     playerBulletPool.count = 0;
     enemyBulletPool.count = 0;

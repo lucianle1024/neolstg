@@ -78,6 +78,8 @@ add_executable(${PROJECT_NAME}
         src/systems/script.h
         src/systems/score.h
         src/systems/score.cpp
+        src/systems/bg.h
+        src/systems/bg.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

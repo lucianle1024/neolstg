@@ -12,6 +12,7 @@
 #include "../entities/bullets.h"
 #include "../entities/item.h"
 #include "../systems/assets.h"
+#include "../systems/bg.h"
 
 class Script {
 private:
@@ -22,7 +23,7 @@ private:
 public:
     void Init(Player& player, EnemyPool& enemyPool,
               BulletPool& enemyBulletPool, ItemPool& itemPool,
-              Assets& assets);
+              Assets& assets, BG& bg);
     void OnEnemyDeath(int id, int enemyType, float x, float y);
     void LoadStage(const std::string& scriptName);
     void Update();

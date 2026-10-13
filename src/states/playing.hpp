@@ -17,6 +17,7 @@
 #include "../entities/bomb.h"
 #include "../systems/config.h"
 #include "../systems/score.h"
+#include "../systems/bg.h"
 
 class Playing : public GameState {
 private:
@@ -32,6 +33,7 @@ private:
     ItemPool itemPool;
     Bomb bomb;
     Shot shot;
+    BG bg;
 
     RenderTexture2D areaCanvas{};
 

@@ -20,6 +20,7 @@ void Assets::LoadAllAssets() {
     LoadTextureAsset("enemy_sheet", "assets/sprites/enemies.png");
     CreateFlashTexture("flash", "assets/sprites/enemies.png");
     LoadTextureAsset("chars_sheet", "assets/sprites/chars.png");
+    LoadTextureAsset("stage1_bg", "assets/bg/stage1.png");
 
     // SFX
     LoadSFXAsset("select", "assets/sfx/select00.wav");
