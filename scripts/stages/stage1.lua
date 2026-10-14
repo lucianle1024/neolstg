@@ -6,7 +6,7 @@ local drop = dofile("scripts/core/drop.lua")
 --print("Executing Stage")
 
 play_bgm("stage1")
-set_bg("stage1_bg", 60.0, true)
+event.set_bg("stage1_bg", 60.0, {loop = true})
 
 local function test_attack(id)
     --event.async(id, function(enemy_id)
@@ -59,7 +59,7 @@ drop.assign(test_entity, {item_type = 2})
 
 event.wait_ex(60 * 2)
 
-set_bg_speed(0)
+--set_bg_speed(0)
 
 event.wait_until_clear(test_entity)
 

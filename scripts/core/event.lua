@@ -66,4 +66,8 @@ function event.wait_until_clear(id)
     end
 end
 
+function event.set_bg(name, speed, args)
+    set_bg_script(name, speed, args.loop)
+end
+
 return event

@@ -88,7 +88,7 @@ void Script::Init(Player& player, EnemyPool& enemyPool,
         return false; // Not found or already dead
     });
 
-    lua.set_function("set_bg", [&bg, &assets]
+    lua.set_function("set_bg_script", [&bg, &assets]
     (const std::string& name, float speed, bool loop) {
         LoadBG(bg, assets.GetTexture(name), speed, loop);
     });
