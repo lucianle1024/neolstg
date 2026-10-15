@@ -12,7 +12,42 @@
             "stage": "Stage 2"
         },
         {
+            "name": "Player",
+            "score": 100,
+            "stage": "Stage 2"
+        },
+        {
+            "name": "Player",
+            "score": 100,
+            "stage": "Stage 2"
+        },
+        {
             "name": "AAA",
+            "score": 0,
+            "stage": "Stage 1"
+        },
+        {
+            "name": "Player",
+            "score": 0,
+            "stage": "Stage 1"
+        },
+        {
+            "name": "Player",
+            "score": 0,
+            "stage": "Stage 1"
+        },
+        {
+            "name": "Player",
+            "score": 0,
+            "stage": "Stage 1"
+        },
+        {
+            "name": "Player",
+            "score": 0,
+            "stage": "Stage 1"
+        },
+        {
+            "name": "Player",
             "score": 0,
             "stage": "Stage 1"
         }

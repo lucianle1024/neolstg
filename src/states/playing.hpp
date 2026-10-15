@@ -18,11 +18,14 @@
 #include "../systems/config.h"
 #include "../systems/score.h"
 #include "../systems/bg.h"
+#include "../systems/debug.h"
 
 class Playing : public GameState {
 private:
     Assets& assets;
     ScoreSystem& scoreSystem;
+    Debug& debug;
+
     Script script;
 
     Player player;
@@ -45,7 +48,7 @@ private:
     void LoadCurrentStage();
 
 public:
-    Playing(Assets& a, ScoreSystem& s) : assets(a), scoreSystem(s) {
+    Playing(Assets& a, ScoreSystem& s, Debug& d) : assets(a), scoreSystem(s), debug(d) {
         areaCanvas = LoadRenderTexture(
             static_cast<int>(Config::AREA_W),
             static_cast<int>(Config::AREA_H)
@@ -62,6 +65,8 @@ public:
     void Draw() override;
     void Exit() override;
     void Reset() override;
+
+    [[nodiscard]] int GetCurrentStage() const { return currentStageIndex; }
 };
 
 #endif //NEOLSTG_PLAYING_HPP

@@ -19,7 +19,8 @@ bool CheckCircleCollision(float x1, float y1, float r1, float x2, float y2, floa
 void CheckCollision(Player& player, EnemyPool& enemyPool,
                     BulletPool& playerBulletPool, BulletPool& enemyBulletPool,
                     VFXPool& vfxPool, ItemPool& itemPool,
-                    Script& script, Assets& assets) {
+                    Script& script, Assets& assets,
+                    Debug& debug) {
     // Player Bullets vs Enemies
     for (int b = playerBulletPool.count - 1; b >= 0; b--) {
         bool bulletHit = false;
@@ -67,20 +68,23 @@ void CheckCollision(Player& player, EnemyPool& enemyPool,
 
             if (CheckCircleCollision(enemyBulletPool.x[b], enemyBulletPool.y[b], enemyBulletPool.radius[b],
                                      player.x, player.y, playerR)) {
-                player.lives -= 1;
-                RemoveBullets(enemyBulletPool, b);
-                assets.PlaySFX("player_dead");
+                debug.hit = true;
+                if (!player.invincible && !debug.invincible) {
+                    player.lives -= 1;
+                    RemoveBullets(enemyBulletPool, b);
+                    assets.PlaySFX("player_dead");
 
-                if (player.lives >= 0) {
-                    SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
+                    if (player.lives >= 0) {
+                        SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
 
-                    // Clear enemy bullets when player dies
-                    enemyBulletPool.count = 0;
+                        // Clear enemy bullets when player dies
+                        enemyBulletPool.count = 0;
 
-                    player.deathTimer = 0.5f;
-                    player.invincible = true;
+                        player.deathTimer = 0.5f;
+                        player.invincible = true;
+                    }
+                    break; // Stop checking when player is invincible
                 }
-                break; // Stop checking when player is invincible
             }
         }
     }
@@ -100,23 +104,26 @@ void CheckCollision(Player& player, EnemyPool& enemyPool,
 
             if (CheckCircleCollision(e.x, e.y, enemyR,
                                      player.x, player.y, playerR)) {
-                player.lives -= 1;
-                assets.PlaySFX("player_dead");
+                debug.hit = true;
+                if (!player.invincible && !debug.invincible) {
+                    player.lives -= 1;
+                    assets.PlaySFX("player_dead");
 
-                for (int b = playerBulletPool.count - 1; b >= 0; b--) {
-                    RemoveBullets(enemyBulletPool, b);
+                    for (int b = playerBulletPool.count - 1; b >= 0; b--) {
+                        RemoveBullets(enemyBulletPool, b);
+                    }
+
+                    if (player.lives >= 0) {
+                        SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
+
+                        // Clear enemy bullets when player dies
+                        enemyBulletPool.count = 0;
+
+                        player.deathTimer = 1.0f;
+                        player.invincible = true;
+                    }
+                    break;
                 }
-
-                if (player.lives >= 0) {
-                    SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
-
-                    // Clear enemy bullets when player dies
-                    enemyBulletPool.count = 0;
-
-                    player.deathTimer = 1.0f;
-                    player.invincible = true;
-                }
-                break;
             }
         }
     }

@@ -43,7 +43,7 @@ void Playing::Reset() {
     player.type = PlayerType::Player1;
     player.x = Config::AREA_W / 2.0f;
     player.y = Config::PLAYER_SPAWN_Y;
-    player.lives = 0;
+    player.lives = 5;
     player.power = 29;
     player.bombs = 3;
     player.shotType = ShotType::Forward;
@@ -61,6 +61,17 @@ void Playing::Enter() {
 
 void Playing::Update(float dt, StateManager& sm) {
     // Stuff happens
+    debug.hit = false;
+
+    UpdatePlayer(player, playerBulletPool, dt, Config::AREA_W, Config::AREA_H, assets);
+    UpdateShot(player, dt);
+
+    CheckCollision(player, enemyPool, playerBulletPool,
+                   enemyBulletPool, vfxPool, itemPool,
+                   script, assets, debug);
+
+    if (debug.pause) return;
+
     if (player.lives < 0) {
         scoreSystem.SubmitRecord(
             "Player",
@@ -94,8 +105,6 @@ void Playing::Update(float dt, StateManager& sm) {
         stageTransitionTimer = 3.0f;
     }
 
-    UpdatePlayer(player, playerBulletPool, dt, Config::AREA_W, Config::AREA_H, assets);
-    UpdateShot(player, dt);
     UpdateEnemy(enemyPool, dt, Config::AREA_W, Config::AREA_H);
     UpdateBullets(playerBulletPool, dt, Config::AREA_W, Config::AREA_H);
     UpdateBullets(enemyBulletPool, dt, Config::AREA_W, Config::AREA_H);
@@ -103,10 +112,6 @@ void Playing::Update(float dt, StateManager& sm) {
     UpdateItem(itemPool, dt, Config::AREA_H);
     UpdateBomb(bomb, enemyPool, vfxPool, script, dt);
     UpdateBG(bg, dt);
-
-    CheckCollision(player, enemyPool, playerBulletPool,
-                   enemyBulletPool, vfxPool, itemPool,
-                   script, assets);
 
     scoreSystem.CheckHighScore(player.score);
 
@@ -124,27 +129,27 @@ void Playing::DrawOffscreen() {
 
         DrawBG(bg);
 
-        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, false);
-        DrawPlayer(player, playerSheet, false);
+        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, debug.active);
+        DrawPlayer(player, playerSheet, debug.active);
 
-        DrawEnemy(enemyPool, enemySheet, flash, false);
-        DrawBullets(enemyBulletPool, objectsSheet, BulletOwner::Enemy, false);
+        DrawEnemy(enemyPool, enemySheet, flash, debug.active);
+        DrawBullets(enemyBulletPool, objectsSheet, BulletOwner::Enemy, debug.active);
 
         DrawVFX(vfxPool, objectsSheet, playerSheet);
 
         DrawBomb(bomb);
 
-        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, false);
-        DrawPlayer(player, playerSheet, false);
+        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, debug.active);
+        DrawPlayer(player, playerSheet, debug.active);
         DrawShot(player, objectsSheet);
 
-        DrawItem(itemPool, objectsSheet, false);
+        DrawItem(itemPool, objectsSheet, debug.active);
     EndTextureMode();
 }
 
 void Playing::Draw() {
     // Display stuff
-    Font customFont = assets.GetFont("custom_font_0");
+    //Font customFont = assets.GetFont("custom_font_0");
 
     Texture2D charsSheet = assets.GetTexture("chars_sheet");
 
@@ -165,6 +170,8 @@ void Playing::Draw() {
     DrawTexturePro(areaCanvas.texture, src, dst, {0, 0}, 0.0f, WHITE);
 
     DrawHUD(player, charsSheet, scoreSystem.highScore);
+
+    DrawDebugHUDPlaying(assets, debug, currentStageIndex, bg, enemyPool, enemyBulletPool, player);
 }
 
 void Playing::Exit() {
