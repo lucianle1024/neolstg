@@ -80,6 +80,8 @@ add_executable(${PROJECT_NAME}
         src/systems/score.cpp
         src/systems/bg.h
         src/systems/bg.cpp
+        src/systems/debug.h
+        src/systems/debug.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

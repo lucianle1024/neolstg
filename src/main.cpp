@@ -8,6 +8,7 @@
 #include "systems/config.h"
 #include "systems/assets.h"
 #include "systems/hud.h"
+#include "systems/debug.h"
 #include "states/game_state.hpp"
 #include "states/playing.hpp"
 #include "states/menu.hpp"
@@ -40,7 +41,9 @@ int main() {
     ScoreSystem scoreSystem;
     scoreSystem.Init();
 
-    Playing playing(assets, scoreSystem);
+    Debug debug;
+
+    Playing playing(assets, scoreSystem, debug);
     Menu menu(assets);
     Pause pause(assets);
     GameOver gameOver(assets);
@@ -57,6 +60,8 @@ int main() {
     while (!WindowShouldClose() && !sm.quit) {
         float dt = GetFrameTime();
 
+        HandleDebugInput(debug);
+
         assets.UpdateBGM();
         sm.Update(dt);
 
@@ -68,6 +73,7 @@ int main() {
             sm.Draw();
             Font customFont = assets.GetFont("custom_font_0");
             AlwaysDrawHUD(customFont);
+            DrawDebugHUD(debug, assets, sm.GetCurrentState());
         EndTextureMode();
 
         // Scale canvas to fit the window

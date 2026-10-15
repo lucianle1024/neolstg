@@ -6,6 +6,9 @@
 #define NEOLSTG_GAME_STATE_HPP
 
 #include <stack>
+#include <string>
+
+#include "nlohmann/detail/value_t.hpp"
 
 class StateManager;
 
@@ -38,6 +41,8 @@ public:
     void Update(float dt);
     void DrawOffscreen() const;
     void Draw() const;
+
+    std::string GetCurrentState() const;
 };
 
 #endif //NEOLSTG_GAME_STATE_HPP

@@ -41,6 +41,7 @@ public:
     void PlayBGM(const std::string& name);
     void StopBGM();
     void UpdateBGM();
+    const std::string& GetCurrentBGM() const;
 
     // Clear memory
     void Clear();

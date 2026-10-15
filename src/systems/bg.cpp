@@ -4,8 +4,9 @@
 
 #include "bg.h"
 
-void LoadBG(BG& bg, const Texture2D& texture, float scrollSpeed, bool loop) {
+void LoadBG(BG& bg, const std::string& name, const Texture2D& texture, float scrollSpeed, bool loop) {
     bg.map = texture;
+    bg.name = name;
     bg.scrollSpeed = scrollSpeed;
     bg.loop = loop;
     bg.mapPxH = static_cast<float>(bg.map.height);
@@ -14,7 +15,14 @@ void LoadBG(BG& bg, const Texture2D& texture, float scrollSpeed, bool loop) {
 }
 
 void UnloadBG(BG& bg) {
+
     bg.loaded = false;
+}
+
+const std::string& GetBGName(const BG& bg) {
+    static constexpr std::string NONE = "none";
+    if (!bg.loaded) return NONE;
+    return bg.name;
 }
 
 void UpdateBG(BG& bg, float dt) {
