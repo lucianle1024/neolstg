@@ -14,14 +14,12 @@ void Assets::LoadAllAssets() {
     LoadFontAsset("custom_font_0", "assets/fonts/pc-9800.ttf");
     LoadFontAsset("custom_font_1", "assets/fonts/touhou98.ttf");
 
-    // Textures - Object Sprites
+    // Textures
     LoadTextureAsset("player_sheet", "assets/sprites/pl00.png");
     LoadTextureAsset("objects_sheet", "assets/sprites/objects.png");
     LoadTextureAsset("enemy_sheet", "assets/sprites/enemies.png");
     CreateFlashTexture("flash", "assets/sprites/enemies.png");
     LoadTextureAsset("chars_sheet", "assets/sprites/chars.png");
-
-    // Textures - BG
     LoadTextureAsset("stage1_bg", "assets/bg/stage1.png");
 
     // SFX
@@ -161,13 +159,7 @@ void Assets::UpdateBGM() {
     if (!currentBGM.empty() && bgm.find(currentBGM) != bgm.end()) { 
         UpdateMusicStream(bgm[currentBGM]);               
     }                                                       
-}
-
-const std::string& Assets::GetCurrentBGM() const {
-    static constexpr std::string NONE = "none";
-    if (currentBGM.empty()) return NONE;
-    return currentBGM;
-}
+} 
 
 // Cleanup
 void Assets::Clear() {

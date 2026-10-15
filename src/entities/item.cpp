@@ -91,7 +91,7 @@ void DrawItem(const ItemPool& pool, Texture2D& sheet, bool showHitbox = false) {
         DrawTexturePro(sheet, src, dst, {0, 0}, 0.0f, WHITE);
 
         if (showHitbox) {
-            DrawCircleLines(static_cast<int>(item.x), static_cast<int>(item.y), itemProps.hitboxR, BLUE);
+            DrawCircleLines(static_cast<int>(item.x), static_cast<int>(item.y), itemProps.hitboxR, GREEN);
         }
     }
 }

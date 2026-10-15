@@ -56,13 +56,3 @@ void StateManager::DrawOffscreen() const {
         }
     }
 }
-
-std::string StateManager::GetCurrentState() const {
-    if (states.empty()) return "none";
-    GameState* currentState = states.top();
-    if (currentState == menu) return "menu";
-    if (currentState == playing) return "playing";
-    if (currentState == pause) return "pause";
-    if (currentState == game_over) return "game_over";
-    return "unknown";
-}

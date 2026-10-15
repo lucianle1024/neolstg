@@ -18,7 +18,7 @@ static const EnemyTemplateInfo enemyTable[] {
         .maxFrames = 3,
         .animSpeed = 0.5f,
         .maxHP = 5,
-        .hitboxR = 12.0f,
+        .hitboxR = 8.0f,
         .scoreValue = 100,
     },
 };

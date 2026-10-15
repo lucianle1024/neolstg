@@ -90,7 +90,7 @@ void Script::Init(Player& player, EnemyPool& enemyPool,
 
     lua.set_function("set_bg_script", [&bg, &assets]
     (const std::string& name, float speed, bool loop) {
-        LoadBG(bg, name, assets.GetTexture(name), speed, loop);
+        LoadBG(bg, assets.GetTexture(name), speed, loop);
     });
 
     lua.set_function("set_bg_speed", [&bg](float speed) {

@@ -102,7 +102,7 @@ void DrawBullets(const BulletPool& pool, Texture2D& sheet, BulletOwner owner, bo
             sheet, src, dst, {0, 0}, 0.0f, WHITE);
 
         if (showHitbox) {
-            DrawCircleLines(static_cast<int>(pool.x[i]), static_cast<int>(pool.y[i]), pool.radius[i], GREEN);
+            DrawCircleLines(static_cast<int>(pool.x[i]), static_cast<int>(pool.y[i]), pool.radius[i], WHITE);
         }
     }
 }
