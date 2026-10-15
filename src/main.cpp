@@ -18,7 +18,7 @@ int main() {
     constexpr int gameW = Config::CANVAS_W * 2;
     constexpr int gameH = Config::CANVAS_H * 2;
     
-    const std::string title = "Test";
+    const std::string title = "Neo L-STG";
 
     InitWindow(gameW, gameH, title.c_str());
     // SetWindowState(FLAG_WINDOW_RESIZABLE);
