@@ -17,7 +17,7 @@ static const PlayerTemplateInfo playerTable[] {
         .spriteName = "player_sprite", 
         .frameW = 32.0f, 
         .frameH = 48.0f, 
-        .hitboxR = 2.0f, 
+        .hitboxR = 4.0f,
         .moveSpeed = 300.0f, 
         .focusSpeed = 150.0f
     }

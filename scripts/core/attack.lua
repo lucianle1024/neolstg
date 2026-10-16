@@ -6,7 +6,7 @@
 
 local attack = {}
 
-function attack.aim(args) -- x, y, speed, radius, frame, type
+function attack.aim(args) -- x, y, speed, frame, type
     local px, py = get_player_pos()
 
     -- find the distance between player and enemy
@@ -21,11 +21,10 @@ function attack.aim(args) -- x, y, speed, radius, frame, type
     local vx = math.cos(angle) * args.speed
     local vy = math.sin(angle) * args.speed
 
-    -- Spawn the bullet in C++
-    spawn_bullet(args.x, args.y, vx, vy, args.radius, args.frame, args.type)
+    spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
 end
 
-function attack.ring(args) -- x, y, count, speed, radius, frame, type
+function attack.ring(args) -- x, y, count, speed, frame, type
     local step = (2 * math.pi) / args.count
 
     for i = 0, args.count - 1 do
@@ -33,7 +32,7 @@ function attack.ring(args) -- x, y, count, speed, radius, frame, type
         local vx = math.cos(angle) * args.speed
         local vy = math.sin(angle) * args.speed
 
-        spawn_bullet(args.x, args.y, vx, vy, args.radius, args.frame, args.type)
+        spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
     end
 end
 

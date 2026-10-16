@@ -54,6 +54,9 @@ public:
             static_cast<int>(Config::AREA_W),
             static_cast<int>(Config::AREA_H)
         );
+
+        playerBulletPool.owner = BulletOwner::Player;
+        enemyBulletPool.owner = BulletOwner::Enemy;
     }
 
     ~Playing() override {

@@ -4,6 +4,8 @@
 
 #include "bullets.h"
 
+#include "sol/types.hpp"
+
 static const BulletSpriteInfo playerBulletTable[] = {
     // 0. Player shot
     {
@@ -11,6 +13,7 @@ static const BulletSpriteInfo playerBulletTable[] = {
         .srcY = 25,
         .frameW = 12,
         .frameH = 13,
+        .hitboxR = 3.0f,
         .damage = 1
     },
 
@@ -20,15 +23,18 @@ static const BulletSpriteInfo playerBulletTable[] = {
         .srcY = 48,
         .frameW = 16,
         .frameH = 16,
+        .hitboxR = 4.0f,
         .damage = 2
     }
 };
 
 static const BulletSpriteInfo enemyBulletTable[] = {
-    {.srcX = 0,
+    {
+        .srcX = 0,
         .srcY = 23,
         .frameW = 16, 
         .frameH = 16,
+        .hitboxR = 4.0f,
         .damage = 1
     },
 };
@@ -43,15 +49,20 @@ const BulletSpriteInfo& GetEnemyBulletSprite(int type) {
 
 void SpawnBullets(BulletPool& pool,
                   float x, float y, float vx, float vy,
-                  float r, int f, int t) {
+                  int frame, int type) {
     if (pool.count >= BulletPool::MAX) return;
+
+    const auto& bulletProps = (pool.owner == BulletOwner::Enemy)
+        ? GetEnemyBulletSprite(type)
+        : GetPlayerBulletSprite(type);
+
     pool.x[pool.count] = x;
     pool.y[pool.count] = y;
     pool.vx[pool.count] = vx;
     pool.vy[pool.count] = vy;
-    pool.radius[pool.count] = r;
-    pool.frame[pool.count] = f;
-    pool.type[pool.count] = t;
+    pool.radius[pool.count] = bulletProps.hitboxR;
+    pool.frame[pool.count] = frame;
+    pool.type[pool.count] = type;
     pool.count++;
 }
 

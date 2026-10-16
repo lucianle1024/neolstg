@@ -63,11 +63,17 @@
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/playing.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/playing.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/core/attack.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/core/attack.lua" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/stages/stage1.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage1.lua" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/bullets.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bullets.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/bullets.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bullets.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/enemy.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/enemy.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/player.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/player.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/shot.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/shot.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity_data/bullets_data.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity_data/bullets_data.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/states/playing.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/playing.hpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/debug.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/debug.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/debug.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/debug.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/systems/hud.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/hud.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/systems/script.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/script.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

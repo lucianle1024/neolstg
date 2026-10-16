@@ -74,7 +74,6 @@ void DrawShot(const Player& p, Texture2D& sheet) {
 
 void ExecuteMainShoot(const Player& p, BulletPool& pool) {
     constexpr float speed = -900.0f;
-    constexpr float radius = 4.0f;
     constexpr int frame = 0;
     constexpr int type = 0;
 
@@ -84,11 +83,11 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
         }
         case ShotType::Forward: {
             if (p.power < 20) {
-                SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed, radius, frame, type);
+                SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed, frame, type);
             }
             else {
-                SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, 0.0f, speed, radius, frame, type);
-                SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f, 0.0f, speed, radius, frame, type);
+                SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, 0.0f, speed, frame, type);
+                SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f, 0.0f, speed, frame, type);
             }
 
             break;
@@ -98,7 +97,6 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
 
 void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
     constexpr float speed = -600.0f;
-    constexpr float radius = 4.0f;
     constexpr int frame = 0;
     constexpr int type = 1;
 
@@ -111,11 +109,11 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
                 float spreadVX = (i == 0) ? -100.0f : 100.0f;
 
                 if (p.power >= 20 && p.power < 30) {
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y,0.0f, speed, radius, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y,0.0f, speed, frame, type);
                 }
                 else if (p.power >= 30 && p.power < 40) {
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX - 50.0f, speed, radius, frame, type);
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX + 50.0f, speed, radius, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX - 50.0f, speed, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX + 50.0f, speed, frame, type);
                 }
             }
 

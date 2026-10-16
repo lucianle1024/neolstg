@@ -49,8 +49,8 @@ void Script::Init(Player& player, EnemyPool& enemyPool,
     });
 
     lua.set_function("spawn_bullet", [&enemyBulletPool]
-    (float x, float y, float vx, float vy, float radius, int frame, int type) {
-        SpawnBullets(enemyBulletPool, x, y, vx, vy, radius, frame, type);
+    (float x, float y, float vx, float vy, int frame, int type) {
+        SpawnBullets(enemyBulletPool, x, y, vx, vy, frame, type);
     });
 
     lua.new_enum("ItemType",

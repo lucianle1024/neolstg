@@ -13,6 +13,7 @@ enum class BulletOwner {
 struct BulletPool {
     static constexpr int MAX = 1024;
     int count = 0;
+    BulletOwner owner = BulletOwner::Enemy;
 
     float x[MAX] = {};
     float y[MAX] = {};
@@ -24,7 +25,7 @@ struct BulletPool {
 };
 
 struct BulletSpriteInfo {
-    float srcX, srcY, frameW, frameH;
+    float srcX, srcY, frameW, frameH, hitboxR;
     int damage;
 };
 

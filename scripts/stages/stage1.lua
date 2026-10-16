@@ -24,7 +24,6 @@ local function test_attack(id)
             x = ex,
             y = ey,
             speed = 200,
-            radius = 4.0,
             frame = 0,
             type = 0
         })
