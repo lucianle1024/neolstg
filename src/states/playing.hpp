@@ -41,6 +41,7 @@ private:
     RenderTexture2D areaCanvas{};
 
     int currentStageIndex = 1;
+    int stageFrames = 0;
     float stageTransitionTimer = 0.0f;
     bool transitioning = false;
 
@@ -67,6 +68,7 @@ public:
     void Reset() override;
 
     [[nodiscard]] int GetCurrentStage() const { return currentStageIndex; }
+    [[nodiscard]] int GetStageFrames() const { return stageFrames; }
 };
 
 #endif //NEOLSTG_PLAYING_HPP

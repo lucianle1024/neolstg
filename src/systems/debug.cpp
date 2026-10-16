@@ -60,6 +60,7 @@ void DrawDebugHUD(const Debug& debug, Assets& assets, const std::string& current
 void DrawDebugHUDPlaying(Assets& assets,
                         const Debug& debug,
                         int stageIndex,
+                        int stageFrames,
                         const BG& bg,
                         const EnemyPool& enemyPool,
                         const BulletPool& enemyBulletPool,
@@ -72,6 +73,10 @@ void DrawDebugHUDPlaying(Assets& assets,
 
     std::string currentStage = std::to_string(stageIndex);
     DebugLine(customFont, row, "Stage: " + currentStage, WHITE);
+
+    float seconds = static_cast<float>(stageFrames) / static_cast<float>(GetFPS());
+    std::string currentFrames = std::to_string(stageFrames) + TextFormat(" (%.1fs)", seconds);
+    DebugLine(customFont, row, "StageFrames: " + currentFrames, WHITE);
 
     DebugLine(customFont, row, "CurrentBG: " + GetBGName(bg), WHITE);
 

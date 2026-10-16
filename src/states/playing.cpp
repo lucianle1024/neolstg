@@ -20,6 +20,7 @@ void Playing::ClearStageEntities() {
 
 void Playing::LoadCurrentStage() {
     ClearStageEntities();
+    stageFrames = 0;
 
     UnloadBG(bg);
     //LoadBG(bg, assets.GetTexture("stage1_bg"), 60.0f, true);
@@ -71,6 +72,8 @@ void Playing::Update(float dt, StateManager& sm) {
                    script, assets, debug);
 
     if (debug.pause) return;
+
+    stageFrames++;
 
     if (player.lives < 0) {
         scoreSystem.SubmitRecord(
@@ -171,7 +174,16 @@ void Playing::Draw() {
 
     DrawHUD(player, charsSheet, scoreSystem.highScore);
 
-    DrawDebugHUDPlaying(assets, debug, currentStageIndex, bg, enemyPool, enemyBulletPool, player);
+    DrawDebugHUDPlaying(
+        assets,
+        debug,
+        currentStageIndex,
+        stageFrames,
+        bg,
+        enemyPool,
+        enemyBulletPool,
+        player
+    );
 }
 
 void Playing::Exit() {

@@ -25,6 +25,7 @@ void DrawDebugHUD(const Debug& debug, Assets& assets, const std::string& current
 void DrawDebugHUDPlaying(Assets& assets,
                          const Debug& debug,
                          int stageIndex,
+                         int stageFrames,
                          const BG& bg,
                          const EnemyPool& enemyPool,
                          const BulletPool& enemyBulletPool,
