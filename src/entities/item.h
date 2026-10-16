@@ -13,5 +13,6 @@ void SpawnItem(ItemPool& pool, ItemType type, float x, float y);
 void RemoveItem(ItemPool& pool, int i);
 void UpdateItem(ItemPool& pool, float dt, float areaH);
 void DrawItem(const ItemPool& pool, Texture2D& sheet, bool showHitbox);
+inline void ClearItem(ItemPool& pool) {pool.count = 0;}
 
 #endif //NEOLSTG_ITEM_H

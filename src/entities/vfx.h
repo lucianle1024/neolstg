@@ -13,5 +13,6 @@ void SpawnVFX(VFXPool& pool, VFXType type, float x, float y);
 void RemoveVFX(VFXPool& pool, int i);
 void UpdateVFX(VFXPool& pool, float dt);
 void DrawVFX(VFXPool& pool, Texture2D& objectsSheet, Texture2D& playerSheet);
+inline void ClearVFX(VFXPool& pool) {pool.count = 0;}
 
 #endif //NEOLSTG_VFX_H

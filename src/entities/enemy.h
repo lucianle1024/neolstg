@@ -16,5 +16,6 @@ void RemoveEnemy(EnemyPool& pool, int i);
 void UpdateEnemy(EnemyPool& pool, float dt, float areaW, float areaH);
 void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash, bool showHitbox);
 void ResetEnemyID();
+inline void ClearEnemy(EnemyPool& pool) {pool.count = 0;}
 
 #endif //NEOLSTG_ENEMY_H

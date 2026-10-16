@@ -151,7 +151,7 @@ void DrawHUD(const Player& p, Texture2D& sheet, int highScore) {
         static_cast<int>(lineBreakY) + powerBarOffsetY,
         static_cast<int>(powerBarW),
         static_cast<int>(powerBarH),
-        MAROON
+        RED
     );
 
     // Power bar fill

@@ -15,7 +15,7 @@ enum class PlayerType {
 
 struct PlayerTemplateInfo {
     std::string spriteName;
-    float frameW, frameH, hitboxR, moveSpeed, focusSpeed;
+    float frameW, frameH, hitboxR, collectR, moveSpeed, focusSpeed;
 };
 
 struct Player {

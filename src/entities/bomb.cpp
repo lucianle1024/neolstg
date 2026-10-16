@@ -30,7 +30,7 @@ void ActivateBomb(Bomb& bomb, BombType type,
     bomb.tick = 0.0f;
 
     if (GetBombTemplate(static_cast<int>(bomb.type)).clearBullets) {
-        enemyBulletPool.count = 0;
+        ClearBullets(enemyBulletPool);
     }
 
     player.invincible = true;

@@ -97,8 +97,8 @@ void Script::Init(Player& player, EnemyPool& enemyPool,
         bg.scrollSpeed = speed;
     });
 
-    lua.set_function("get_bg_speed", [&bg]() -> float {
-        return bg.scrollSpeed;
+    lua.set_function("clear_enemy_bullets", [&enemyBulletPool]() {
+        ClearBullets(enemyBulletPool);
     });
 }
 

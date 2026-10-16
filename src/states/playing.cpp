@@ -8,13 +8,17 @@
 #include "../entities/shot.h"
 #include <string>
 
-void Playing::ClearStageEntities() {
-    ResetEnemyID();
+void Playing::ClearAllPools() {
     enemyPool.count = 0;
     playerBulletPool.count = 0;
     enemyBulletPool.count = 0;
     vfxPool.count = 0;
     itemPool.count = 0;
+}
+
+void Playing::ClearStageEntities() {
+    ResetEnemyID();
+    ClearAllPools();
     bomb.active = false;
 }
 
@@ -189,9 +193,5 @@ void Playing::Draw() {
 void Playing::Exit() {
     // Unload stuff to free memory
     UnloadBG(bg);
-    enemyPool.count = 0;
-    playerBulletPool.count = 0;
-    enemyBulletPool.count = 0;
-    vfxPool.count = 0;
-    itemPool.count = 0;
+    ClearAllPools();
 }

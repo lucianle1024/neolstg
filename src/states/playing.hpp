@@ -47,6 +47,7 @@ private:
 
     void ClearStageEntities();
     void LoadCurrentStage();
+    void ClearAllPools();
 
 public:
     Playing(Assets& a, ScoreSystem& s, Debug& d) : assets(a), scoreSystem(s), debug(d) {

@@ -18,6 +18,7 @@ static const PlayerTemplateInfo playerTable[] {
         .frameW = 32.0f, 
         .frameH = 48.0f, 
         .hitboxR = 4.0f,
+        .collectR = 12.0f,
         .moveSpeed = 300.0f, 
         .focusSpeed = 150.0f
     }
@@ -144,5 +145,6 @@ void DrawPlayer(const Player& p, Texture2D& sheet, bool showHitbox = false) {
     
     if (showHitbox) {
         DrawCircleLines(static_cast<int>(p.x), static_cast<int>(p.y), playerProps.hitboxR, GREEN);
+        DrawCircleLines(static_cast<int>(p.x), static_cast<int>(p.y), playerProps.collectR, BLUE);
     }
 }

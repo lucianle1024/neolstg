@@ -77,8 +77,7 @@ void CheckCollision(Player& player, EnemyPool& enemyPool,
                     if (player.lives >= 0) {
                         SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
 
-                        // Clear enemy bullets when player dies
-                        enemyBulletPool.count = 0;
+                        ClearBullets(enemyBulletPool);
 
                         player.deathTimer = 0.5f;
                         player.invincible = true;
@@ -136,9 +135,9 @@ void CheckCollision(Player& player, EnemyPool& enemyPool,
         float itemR = itemInTable.hitboxR;
 
         const auto& playerInTable = GetPlayerTemplate(static_cast<int>(player.type));
-        float playerR = playerInTable.hitboxR;
+        float playerR = playerInTable.collectR;
 
-        if (CheckCircleCollision(player.x, player.y, playerR * 6.0f,
+        if (CheckCircleCollision(player.x, player.y, playerR,
                                  item.x, item.y, itemR)) {
             if (item.type == ItemType::Power) {
                 player.power = std::min(player.power + 1, 60);
