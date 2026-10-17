@@ -82,6 +82,8 @@ add_executable(${PROJECT_NAME}
         src/systems/bg.cpp
         src/systems/debug.h
         src/systems/debug.cpp
+        src/states/state_shared.h
+        src/states/state_shared.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

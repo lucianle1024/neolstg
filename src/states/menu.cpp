@@ -2,44 +2,18 @@
 // Created by lucianle1024 on 2/9/26.
 //
 
-#include "menu.hpp"
 #include <raylib.h>
+#include "menu.hpp"
+#include "state_shared.h"
+
+using namespace StateShared;
 
 void Menu::Enter() {
     assets.PlayBGM("menu");
 }
 
 void Menu::Update(float dt, StateManager& sm) {
-    if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_DOWN)) {
-        assets.PlaySFX("select");
-    }
-
-    if (IsKeyPressed(KEY_Z)) {
-        assets.PlaySFX("ok");
-    }
-
-    if (IsKeyPressed(KEY_ESCAPE)) {
-        assets.PlaySFX("cancel");
-    }
-
-
-    if (IsKeyPressed(KEY_DOWN)) {
-        selectedIndex++;
-
-        // Warp to top if bottom is pushed
-        if (selectedIndex >= options.size()) {
-            selectedIndex = 0;
-        }
-    }
-
-    if (IsKeyPressed(KEY_UP)) {
-        selectedIndex--;
-
-        // Warp to bottom if top is pushed
-        if (selectedIndex < 0) {
-            selectedIndex = static_cast<int>(options.size()) - 1;
-        }
-    }
+    UpdateSelection(selectedIndex, options.size(), assets);
 
     if (IsKeyPressed(KEY_Z)) {
         if (selectedIndex == 0) {
@@ -55,27 +29,30 @@ void Menu::Update(float dt, StateManager& sm) {
 
 void Menu::Draw() {
     Font customFont = assets.GetFont("custom_font_0");
+    std::string title = "Neo L-STG";
+    auto titleColor = WHITE;
+    float centerX = -1.0f;
+    float columnX = -1.0f;
+    float titleX = -1.0f;
+    float titleY = 100.0f;
+    float optionStartY = 200.0f;
+    float itemSpacing = 32.0f;
+    float titleFontSize = 32.0f;
+    float optionFontSize = 16.0f;
 
-    Vector2 titleSize = MeasureTextEx(customFont, "Neo L-STG", 30 ,1);
-    float titleX = (640.0f / 2.0f) - (titleSize.x / 2.0f);
-    DrawTextEx(customFont, "Neo L-STG", {titleX, 150}, 30, 1, WHITE);
-
-    // Loop through all options and draw them
-    for (int i = 0; i < options.size(); i++) {
-        std::string text = "> " + options[i] + " <";
-        Vector2 size = MeasureTextEx(customFont, text.c_str(), 20 ,1);
-        Vector2 selectSize = MeasureTextEx(customFont, "> ", 20, 1);
-        float xPos = (640.0f / 2.0f) - (size.x / 2.0f);
-        int yPos = 250 + (i * 40);
-
-        if (i == selectedIndex) {
-            DrawTextEx(customFont, text.c_str(),
-  {xPos, static_cast<float>(yPos)}, 20, 1, YELLOW);
-        }
-        else {
-            // Self-reminder: remove + selectSize.x for "better" effect
-            DrawTextEx(customFont, options[i].c_str(),
-  {xPos + selectSize.x, static_cast<float>(yPos)}, 20, 1, GRAY);
-        }
-    }
+    DrawOption(
+        customFont,
+        title,
+        titleColor,
+        options,
+        selectedIndex,
+        centerX,
+        columnX,
+        titleX,
+        titleY,
+        optionStartY,
+        itemSpacing,
+        titleFontSize,
+        optionFontSize
+    );
 }

@@ -6,6 +6,9 @@
 #include "playing.hpp"
 #include <raylib.h>
 #include "../systems/config.h"
+#include "state_shared.h"
+
+using namespace StateShared;
 
 void GameOver::Enter() {
     selectedIndex = 0;
@@ -13,27 +16,7 @@ void GameOver::Enter() {
 }
 
 void GameOver::Update(float dt, StateManager& sm) {
-    if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_DOWN)) {
-        assets.PlaySFX("select");
-    }
-
-    if (IsKeyPressed(KEY_Z)) {
-        assets.PlaySFX("ok");
-    }
-
-    if (IsKeyPressed(KEY_ESCAPE)) {
-        assets.PlaySFX("cancel");
-    }
-
-    if (IsKeyPressed(KEY_DOWN)) {
-        selectedIndex++;
-        if (selectedIndex >= options.size()) selectedIndex = 0;
-    }
-
-    if (IsKeyPressed(KEY_UP)) {
-        selectedIndex--;
-        if (selectedIndex < 0) selectedIndex = static_cast<int>(options.size()) - 1;
-    }
+    UpdateSelection(selectedIndex, options.size(), assets);
 
     if (IsKeyPressed(KEY_Z)) {
         if (selectedIndex == 0) {
@@ -48,23 +31,30 @@ void GameOver::Update(float dt, StateManager& sm) {
 
 void GameOver::Draw() {
     Font customFont = assets.GetFont("custom_font_0");
+    std::string title = "Game Over";
+    auto titleColor = RED;
+    float centerX = -1.0f;
+    float columnX = 100.0f;
+    float titleX = 100.0f;
+    float titleY = 100.0f;
+    float optionStartY = 200.0f;
+    float itemSpacing = 32.0f;
+    float titleFontSize = 32.0f;
+    float optionFontSize = 16.0f;
 
-    Vector2 titleSize = MeasureTextEx(customFont, "GAME OVER", 30, 1);
-    float titleX = (Config::CANVAS_W / 2.0f) - (titleSize.x / 2.0f);
-    DrawTextEx(customFont, "GAME OVER", {titleX, 150}, 30, 1, RED);
-
-    for (int i = 0; i < options.size(); i++) {
-        std::string text = "> " + options[i] + " <";
-        Vector2 size = MeasureTextEx(customFont, text.c_str(), 20, 1);
-        Vector2 selectSize = MeasureTextEx(customFont, "> ", 20, 1);
-        float xPos = (Config::CANVAS_W / 2.0f) - (size.x / 2.0f);
-        int yPos = 250 + (i * 40);
-
-        if (i == selectedIndex) {
-            DrawTextEx(customFont, text.c_str(), {xPos, static_cast<float>(yPos)}, 20, 1, YELLOW);
-        }
-        else {
-            DrawTextEx(customFont, options[i].c_str(), {xPos + selectSize.x, static_cast<float>(yPos)}, 20, 1, GRAY);
-        }
-    }
+    DrawOption(
+        customFont,
+        title,
+        titleColor,
+        options,
+        selectedIndex,
+        centerX,
+        columnX,
+        titleX,
+        titleY,
+        optionStartY,
+        itemSpacing,
+        titleFontSize,
+        optionFontSize
+    );
 }
