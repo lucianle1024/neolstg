@@ -4,8 +4,8 @@
 
 #ifndef NEOLSTG_MENU_HPP
 #define NEOLSTG_MENU_HPP
-#include "game_state.hpp"
-#include "../systems/assets.h"
+#include "../core/game_state.hpp"
+#include "../../systems/assets.h"
 #include <vector>
 #include <string>
 

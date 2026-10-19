@@ -4,15 +4,15 @@
 #include <string>
 #include <algorithm>
 
-#include "states/game_over.hpp"
+#include "states/instances/game_over.hpp"
 #include "systems/config.h"
 #include "systems/assets.h"
 #include "systems/hud.h"
 #include "systems/debug.h"
-#include "states/game_state.hpp"
-#include "states/playing.hpp"
-#include "states/menu.hpp"
-#include "states/pause.hpp"
+#include "states/core/game_state.hpp"
+#include "states/instances/playing.hpp"
+#include "states/instances/menu.hpp"
+#include "states/instances/pause.hpp"
 
 int main() {
     constexpr int gameW = Config::CANVAS_W * 2;

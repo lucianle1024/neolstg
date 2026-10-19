@@ -4,8 +4,8 @@
 
 #include "pause.hpp"
 #include "playing.hpp"
-#include "../systems/config.h"
-#include "state_shared.h"
+#include "../../systems/config.h"
+#include "../core/state_shared.h"
 
 using namespace StateShared;
 

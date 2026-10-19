@@ -8,7 +8,7 @@
 #include <raylib.h>
 #include <string>
 #include <vector>
-#include "../systems/assets.h"
+#include "../../systems/assets.h"
 
 namespace StateShared {
     bool UpdateSelection(int& selectedIndex, size_t optionCount, Assets& assets);

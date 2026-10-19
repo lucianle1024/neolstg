@@ -2,8 +2,8 @@
 // Created by lucianle1024 on 17/10/26.
 //
 
-#include "state_shared.h"
-#include "../systems/config.h"
+#include "../core/state_shared.h"
+#include "../../systems/config.h"
 
 namespace StateShared {
     bool UpdateSelection(int& selectedIndex, size_t optionCount, Assets& assets) {

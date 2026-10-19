@@ -57,16 +57,16 @@ add_executable(${PROJECT_NAME}
         src/entity_data/shot_data.h
         src/entity_data/vfx_data.h
         src/main.cpp
-        src/states/game_over.cpp
-        src/states/game_over.hpp
-        src/states/pause.cpp
-        src/states/pause.hpp
-        src/states/playing.cpp
-        src/states/playing.hpp
-        src/states/game_state.cpp
-        src/states/game_state.hpp
-        src/states/menu.cpp
-        src/states/menu.hpp
+        src/states/instances/game_over.cpp
+        src/states/instances/game_over.hpp
+        src/states/instances/pause.cpp
+        src/states/instances/pause.hpp
+        src/states/instances/playing.cpp
+        src/states/instances/playing.hpp
+        src/states/core/game_state.cpp
+        src/states/core/game_state.hpp
+        src/states/instances/menu.cpp
+        src/states/instances/menu.hpp
         src/systems/assets.cpp
         src/systems/assets.h
         src/systems/collision.cpp
@@ -82,8 +82,8 @@ add_executable(${PROJECT_NAME}
         src/systems/bg.cpp
         src/systems/debug.h
         src/systems/debug.cpp
-        src/states/state_shared.h
-        src/states/state_shared.cpp
+        src/states/core/state_shared.h
+        src/states/core/state_shared.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

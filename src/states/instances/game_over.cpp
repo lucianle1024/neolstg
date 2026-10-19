@@ -1,39 +1,41 @@
 //
-// Created by lucianle1024 on 2/9/26.
+// Created by lucianle1024 on 14/9/26.
 //
 
+#include "game_over.hpp"
+#include "playing.hpp"
 #include <raylib.h>
-#include "menu.hpp"
-#include "state_shared.h"
+#include "../../systems/config.h"
+#include "../core/state_shared.h"
 
 using namespace StateShared;
 
-void Menu::Enter() {
-    assets.PlayBGM("menu");
+void GameOver::Enter() {
+    selectedIndex = 0;
+    assets.StopBGM();
 }
 
-void Menu::Update(float dt, StateManager& sm) {
+void GameOver::Update(float dt, StateManager& sm) {
     UpdateSelection(selectedIndex, options.size(), assets);
 
     if (IsKeyPressed(KEY_Z)) {
         if (selectedIndex == 0) {
-            // Start Game
+            sm.playing->Reset();
             sm.SwitchState(sm.playing);
         }
         else if (selectedIndex == options.size() - 1) {
-            // Final option: Quit
-            sm.quit = true;
+            sm.SwitchState(sm.menu);
         }
     }
 }
 
-void Menu::Draw() {
+void GameOver::Draw() {
     Font customFont = assets.GetFont("custom_font_0");
-    std::string title = "Neo L-STG";
-    auto titleColor = WHITE;
+    std::string title = "Game Over";
+    auto titleColor = RED;
     float centerX = -1.0f;
-    float columnX = -1.0f;
-    float titleX = -1.0f;
+    float columnX = 100.0f;
+    float titleX = 100.0f;
     float titleY = 100.0f;
     float optionStartY = 200.0f;
     float itemSpacing = 32.0f;

@@ -6,19 +6,19 @@
 #define NEOLSTG_PLAYING_HPP
 
 #include "raylib.h"
-#include "game_state.hpp"
-#include "../systems/assets.h"
-#include "../systems/script.h"
-#include "../entities/player.h"
-#include "../entities/bullets.h"
-#include "../entities/enemy.h"
-#include "../entities/vfx.h"
-#include "../entities/item.h"
-#include "../entities/bomb.h"
-#include "../systems/config.h"
-#include "../systems/score.h"
-#include "../systems/bg.h"
-#include "../systems/debug.h"
+#include "../core/game_state.hpp"
+#include "../../systems/assets.h"
+#include "../../systems/script.h"
+#include "../../entities/player.h"
+#include "../../entities/bullets.h"
+#include "../../entities/enemy.h"
+#include "../../entities/vfx.h"
+#include "../../entities/item.h"
+#include "../../entities/bomb.h"
+#include "../../systems/config.h"
+#include "../../systems/score.h"
+#include "../../systems/bg.h"
+#include "../../systems/debug.h"
 
 class Playing : public GameState {
 private:

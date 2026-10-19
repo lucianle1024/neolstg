@@ -3,9 +3,9 @@
 //
 
 #include "playing.hpp"
-#include "../systems/collision.h"
-#include "../systems/hud.h"
-#include "../entities/shot.h"
+#include "../../systems/collision.h"
+#include "../../systems/hud.h"
+#include "../../entities/shot.h"
 #include <string>
 
 void Playing::ClearAllPools() {
@@ -48,7 +48,7 @@ void Playing::Reset() {
     player.type = PlayerType::Player1;
     player.x = Config::AREA_W / 2.0f;
     player.y = Config::PLAYER_SPAWN_Y;
-    player.lives = 5;
+    player.lives = 0;
     player.power = 29;
     player.bombs = 3;
     player.shotType = ShotType::Forward;

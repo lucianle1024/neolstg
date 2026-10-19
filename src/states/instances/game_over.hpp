@@ -5,8 +5,8 @@
 #ifndef NEOLSTG_GAME_OVER_HPP
 #define NEOLSTG_GAME_OVER_HPP
 
-#include "game_state.hpp"
-#include "../systems/assets.h"
+#include "../core/game_state.hpp"
+#include "../../systems/assets.h"
 #include <vector>
 #include <string>
 
