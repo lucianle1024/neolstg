@@ -9,12 +9,17 @@
 #include "../entity_data/enemy_data.h"
 
 const EnemyTemplateInfo& GetEnemyTemplate(int index);
-int SpawnEnemy(EnemyPool& pool, EnemyType type,
-               int hpOverride,
-               float x, float y, float vx, float vy);
+int SpawnEnemy(
+    EnemyPool& pool,
+    EnemyType type,
+    int hpOverride,
+    float x, float y,
+    float vx, float vy
+);
 void RemoveEnemy(EnemyPool& pool, int i);
 void UpdateEnemy(EnemyPool& pool, float dt, float areaW, float areaH);
-void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash, bool showHitbox);
+void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash);
+void DrawEnemyHitbox(const EnemyPool& pool);
 void ResetEnemyID();
 inline void ClearEnemy(EnemyPool& pool) {pool.count = 0;}
 

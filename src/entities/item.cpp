@@ -68,7 +68,7 @@ void UpdateItem(ItemPool& pool, float dt, float areaH) {
     }
 }
 
-void DrawItem(const ItemPool& pool, Texture2D& sheet, bool showHitbox = false) {
+void DrawItem(const ItemPool& pool, Texture2D& sheet) {
     // Loop forwards based on the active count
     for (int i = 0; i < pool.count; i++) {
         const auto& item = pool.items[i];
@@ -89,9 +89,19 @@ void DrawItem(const ItemPool& pool, Texture2D& sheet, bool showHitbox = false) {
         };
 
         DrawTexturePro(sheet, src, dst, {0, 0}, 0.0f, WHITE);
+    }
+}
 
-        if (showHitbox) {
-            DrawCircleLines(static_cast<int>(item.x), static_cast<int>(item.y), itemProps.hitboxR, BLUE);
-        }
+void DrawItemHitbox(const ItemPool& pool) {
+    for (int i = 0; i < pool.count; i++) {
+        const auto& item = pool.items[i];
+        const auto& itemProps = GetItemTemplate(static_cast<int>(item.type));
+
+        DrawCircleLines(
+            static_cast<int>(item.x),
+            static_cast<int>(item.y),
+            itemProps.hitboxR,
+            BLUE
+        );
     }
 }

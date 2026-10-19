@@ -4,8 +4,6 @@
 
 #include "bullets.h"
 
-#include "sol/types.hpp"
-
 static const BulletSpriteInfo playerBulletTable[] = {
     // 0. Player shot
     {
@@ -47,9 +45,13 @@ const BulletSpriteInfo& GetEnemyBulletSprite(int type) {
     return enemyBulletTable[type];
 }
 
-void SpawnBullets(BulletPool& pool,
-                  float x, float y, float vx, float vy,
-                  int frame, int type) {
+void SpawnBullets(
+    BulletPool& pool,
+    float x, float y,
+    float vx, float vy,
+    int frame,
+    int type
+) {
     if (pool.count >= BulletPool::MAX) return;
 
     const auto& bulletProps = (pool.owner == BulletOwner::Enemy)
@@ -89,7 +91,7 @@ void UpdateBullets(BulletPool& pool, float dt, float areaW, float areaH) {
     }
 }
 
-void DrawBullets(const BulletPool& pool, Texture2D& sheet, BulletOwner owner, bool showHitbox = false) {
+void DrawBullets(const BulletPool& pool, Texture2D& sheet, BulletOwner owner) {
     for (int i = 0; i < pool.count; i++) {
         const auto& bulletProps = (owner == BulletOwner::Player)
             ? GetPlayerBulletSprite(pool.type[i])
@@ -109,11 +111,19 @@ void DrawBullets(const BulletPool& pool, Texture2D& sheet, BulletOwner owner, bo
             .height = bulletProps.frameH
         };
 
-        DrawTexturePro(
-            sheet, src, dst, {0, 0}, 0.0f, WHITE);
+        DrawTexturePro(sheet, src, dst, {0, 0}, 0.0f, WHITE);
+    }
+}
 
-        if (showHitbox) {
-            DrawCircleLines(static_cast<int>(pool.x[i]), static_cast<int>(pool.y[i]), pool.radius[i], GREEN);
-        }
+void DrawBulletsHitbox(const BulletPool& pool) {
+    //Color color = (pool.owner == BulletOwner::Enemy) ? GREEN : RED;
+
+    for (int i = 0; i < pool.count; i++) {
+        DrawCircleLines(
+            static_cast<int>(pool.x[i]),
+            static_cast<int>(pool.y[i]),
+            pool.radius[i],
+            GREEN
+        );
     }
 }

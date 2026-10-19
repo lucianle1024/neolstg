@@ -138,21 +138,26 @@ void Playing::DrawOffscreen() {
 
         DrawBG(bg);
 
-        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, debug.active);
-        DrawPlayer(player, playerSheet, debug.active);
-
-        DrawEnemy(enemyPool, enemySheet, flash, debug.active);
-        DrawBullets(enemyBulletPool, objectsSheet, BulletOwner::Enemy, debug.active);
-
         DrawVFX(vfxPool, objectsSheet, playerSheet);
+
+        DrawEnemy(enemyPool, enemySheet, flash);
+        DrawBullets(enemyBulletPool, objectsSheet, BulletOwner::Enemy);
 
         DrawBomb(bomb);
 
-        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player, debug.active);
-        DrawPlayer(player, playerSheet, debug.active);
+        DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player);
+        DrawPlayer(player, playerSheet);
         DrawShot(player, objectsSheet);
 
-        DrawItem(itemPool, objectsSheet, debug.active);
+        DrawItem(itemPool, objectsSheet);
+
+        if (debug.active) {
+            DrawEnemyHitbox(enemyPool);                                 
+            DrawPlayerHitbox(player);
+            DrawBulletsHitbox(enemyBulletPool);
+            DrawBulletsHitbox(playerBulletPool);
+            DrawItemHitbox(itemPool);
+        }
     EndTextureMode();
 }
 

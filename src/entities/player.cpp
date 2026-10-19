@@ -43,9 +43,14 @@ void RespawnPlayer(Player& p, float canvasW, float canvasH) {
     p.respawning = true;
 }
 
-void UpdatePlayer(Player& p, BulletPool& playerBulletPool, 
-                  float dt, float canvasW, float canvasH,
-                  Assets& assets) {
+void UpdatePlayer(
+    Player& p,
+    BulletPool& playerBulletPool,
+    float dt,
+    float canvasW,
+    float canvasH,
+    Assets& assets
+) {
     const auto& info = GetPlayerTemplate(static_cast<int>(p.type));
 
     if (p.deathTimer > 0.0f) {
@@ -123,7 +128,7 @@ void UpdatePlayer(Player& p, BulletPool& playerBulletPool,
     p.y = std::clamp(p.y, info.frameH / 2.0f, canvasH - info.frameH / 2.0f);
 }
 
-void DrawPlayer(const Player& p, Texture2D& sheet, bool showHitbox = false) {
+void DrawPlayer(const Player& p, Texture2D& sheet) {
     if (p.deathTimer > 0.0f) return;
     const auto& playerProps = GetPlayerTemplate(static_cast<int>(p.type));
     
@@ -142,9 +147,22 @@ void DrawPlayer(const Player& p, Texture2D& sheet, bool showHitbox = false) {
     };
     
     DrawTexturePro(sheet, src, dst, {0, 0}, 0.0f, WHITE);
-    
-    if (showHitbox) {
-        DrawCircleLines(static_cast<int>(p.x), static_cast<int>(p.y), playerProps.hitboxR, GREEN);
-        DrawCircleLines(static_cast<int>(p.x), static_cast<int>(p.y), playerProps.collectR, BLUE);
-    }
+}
+
+void DrawPlayerHitbox(const Player &p) {
+    const auto& playerProps = GetPlayerTemplate(static_cast<int>(p.type));
+
+    DrawCircleLines(
+        static_cast<int>(p.x),
+        static_cast<int>(p.y),
+        playerProps.hitboxR,
+        GREEN
+    );
+
+    DrawCircleLines(
+        static_cast<int>(p.x),
+        static_cast<int>(p.y),
+        playerProps.collectR,
+        BLUE
+    );
 }

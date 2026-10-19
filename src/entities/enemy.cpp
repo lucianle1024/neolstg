@@ -32,9 +32,13 @@ static int nextEnemyID = 1;
 void ResetEnemyID() {
     nextEnemyID = 1;
 }
-int SpawnEnemy(EnemyPool& pool, EnemyType type, 
-               int hpOverride, 
-               float x, float y, float vx, float vy) {
+int SpawnEnemy(
+    EnemyPool& pool,
+    EnemyType type,
+    int hpOverride, 
+    float x, float y,
+    float vx, float vy
+) {
     if (pool.count >= EnemyPool::MAX) return - 1;
 
     pool.enemies[pool.count] = Enemy();
@@ -96,7 +100,7 @@ void UpdateEnemy(EnemyPool& pool, float dt, float areaW, float areaH) {
     }
 }
 
-void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash, bool showHitbox = false) {
+void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash) {
     for (int i = 0; i < pool.count; i++) {
 
         // Grab the static stats for this specific enemy type
@@ -126,9 +130,19 @@ void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash, bool showHit
         else {
             DrawTexturePro(sheet, src, dst, {0, 0}, 0.0f, WHITE);
         }
+    }
+}
 
-        if (showHitbox) {
-            DrawCircleLines(static_cast<int>(e.x), static_cast<int>(e.y), enemyProps.hitboxR, GREEN);
-        }
+void DrawEnemyHitbox(const EnemyPool& pool) {
+    for (int i = 0; i < pool.count; i++) {
+        const auto& e = pool.enemies[i];
+        const auto& enemyProps = GetEnemyTemplate(static_cast<int>(e.type));
+
+        DrawCircleLines(
+            static_cast<int>(e.x),
+            static_cast<int>(e.y),
+            enemyProps.hitboxR,
+            GREEN
+        );
     }
 }

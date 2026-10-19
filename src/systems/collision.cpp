@@ -126,8 +126,7 @@ namespace Collision {
                         if (player.lives >= 0) {
                             SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
 
-                            // Clear enemy bullets when player dies
-                            enemyBulletPool.count = 0;
+                            ClearBullets(enemyBulletPool);
 
                             player.deathTimer = 1.0f;
                             player.invincible = true;
