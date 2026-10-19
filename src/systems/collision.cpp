@@ -2,151 +2,167 @@
 // Created by lucianle1024 on 4/9/26.
 //
 
+#include <raylib.h>
 #include "collision.h"
 #include "../entities/vfx.h"
 #include "../entities/bullets.h"
 #include "../entities/item.h"
 
-bool CheckCircleCollision(float x1, float y1, float r1, float x2, float y2, float r2) {
-    float dx = x2 - x1;
-    float dy = y2 - y1;
-    float distSq = dx * dx + dy * dy;
-    float radSum = r1 + r2;
+namespace Collision {
+    void CheckCollision(
+        Player& player,
+        EnemyPool& enemyPool,
+        BulletPool& playerBulletPool,
+        BulletPool& enemyBulletPool,
+        VFXPool& vfxPool,
+        ItemPool& itemPool,
+        Script& script,
+        Assets& assets,
+        Debug& debug
+    ) {
+        // Player Bullets vs Enemies
+        for (int b = playerBulletPool.count - 1; b >= 0; b--) {
+            bool bulletHit = false;
 
-    return distSq < radSum * radSum;
-}
+            for (int i = 0; i < enemyPool.count; i++) {
+                auto& e = enemyPool.enemies[i];
 
-void CheckCollision(Player& player, EnemyPool& enemyPool,
-                    BulletPool& playerBulletPool, BulletPool& enemyBulletPool,
-                    VFXPool& vfxPool, ItemPool& itemPool,
-                    Script& script, Assets& assets,
-                    Debug& debug) {
-    // Player Bullets vs Enemies
-    for (int b = playerBulletPool.count - 1; b >= 0; b--) {
-        bool bulletHit = false;
+                if (!e.alive) continue;
 
-        for (int i = 0; i < enemyPool.count; i++) {
-            auto& e = enemyPool.enemies[i];
+                // Look up the hitbox radius for this enemy type
+                const auto& enemyInTable = GetEnemyTemplate(static_cast<int>(e.type));
+                float enemyR = enemyInTable.hitboxR;
 
-            if (!e.alive) continue;
+                if (CheckCollisionCircles(
+                    Vector2{playerBulletPool.x[b], playerBulletPool.y[b]},
+                    playerBulletPool.radius[b],
+                    Vector2{e.x, e.y},
+                    enemyR
+                )) {
+                    // Enemy takes damage
+                    const auto& bullet_stats = GetPlayerBulletSprite(playerBulletPool.type[b]);
+                    e.currentHP -= bullet_stats.damage;
+                    e.flashTimer = 0.05f;
+                    SpawnVFX(vfxPool, VFXType::EnemyHit, playerBulletPool.x[b], playerBulletPool.y[b]);
+                    assets.PlaySFX("enemy_hit");
 
-            // Look up the hitbox radius for this enemy type
-            const auto& enemyInTable = GetEnemyTemplate(static_cast<int>(e.type));
-            float enemyR = enemyInTable.hitboxR;
-
-            if (CheckCircleCollision(playerBulletPool.x[b], playerBulletPool.y[b], playerBulletPool.radius[b],
-                                     e.x, e.y, enemyR)) {
-                // Enemy takes damage
-                const auto& bullet_stats = GetPlayerBulletSprite(playerBulletPool.type[b]);
-                e.currentHP -= bullet_stats.damage;
-                e.flashTimer = 0.05f;
-                SpawnVFX(vfxPool, VFXType::EnemyHit, playerBulletPool.x[b], playerBulletPool.y[b]);
-                assets.PlaySFX("enemy_hit");
-
-                if (e.currentHP <= 0) {
-                    e.alive = false;
-                    SpawnVFX(vfxPool, VFXType::EnemyDead, e.x, e.y);
-                    script.OnEnemyDeath(e.id, static_cast<int>(e.type), e.x, e.y);
-                    assets.PlaySFX("enemy_dead");
-                }
-
-                bulletHit = true;
-                break; // Bullet is destroyed, stop checking it against other enemies
-            }
-        }
-
-        if (bulletHit) {
-            RemoveBullets(playerBulletPool, b); // Swap-and-pop the bullet
-        }
-    }
-
-    // Enemy Bullets vs Player
-    if (!player.invincible) {
-        for (int b = enemyBulletPool.count - 1; b >= 0; b--) {
-            const auto& playerInTable= GetPlayerTemplate(static_cast<int>(player.type));
-            float playerR = playerInTable.hitboxR;
-
-            if (CheckCircleCollision(enemyBulletPool.x[b], enemyBulletPool.y[b], enemyBulletPool.radius[b],
-                                     player.x, player.y, playerR)) {
-                debug.hit = true;
-                if (!player.invincible && !debug.invincible) {
-                    player.lives -= 1;
-                    RemoveBullets(enemyBulletPool, b);
-                    assets.PlaySFX("player_dead");
-
-                    if (player.lives >= 0) {
-                        SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
-
-                        ClearBullets(enemyBulletPool);
-
-                        player.deathTimer = 0.5f;
-                        player.invincible = true;
+                    if (e.currentHP <= 0) {
+                        e.alive = false;
+                        SpawnVFX(vfxPool, VFXType::EnemyDead, e.x, e.y);
+                        script.OnEnemyDeath(e.id, static_cast<int>(e.type), e.x, e.y);
+                        assets.PlaySFX("enemy_dead");
                     }
-                    break; // Stop checking when player is invincible
+
+                    bulletHit = true;
+                    break; // Bullet is destroyed, stop checking it against other enemies
+                }
+            }
+
+            if (bulletHit) {
+                RemoveBullets(playerBulletPool, b); // Swap-and-pop the bullet
+            }
+        }
+
+        // Enemy Bullets vs Player
+        if (!player.invincible) {
+            for (int b = enemyBulletPool.count - 1; b >= 0; b--) {
+                const auto& playerInTable= GetPlayerTemplate(static_cast<int>(player.type));
+                float playerR = playerInTable.hitboxR;
+
+                if (CheckCollisionCircles(
+                    Vector2{enemyBulletPool.x[b], enemyBulletPool.y[b]},
+                    enemyBulletPool.radius[b],
+                    Vector2{player.x, player.y},
+                    playerR
+                )) {
+                    debug.hit = true;
+                    if (!player.invincible && !debug.invincible) {
+                        player.lives -= 1;
+                        RemoveBullets(enemyBulletPool, b);
+                        assets.PlaySFX("player_dead");
+
+                        if (player.lives >= 0) {
+                            SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
+
+                            ClearBullets(enemyBulletPool);
+
+                            player.deathTimer = 0.5f;
+                            player.invincible = true;
+                        }
+                        break; // Stop checking when player is invincible
+                    }
                 }
             }
         }
-    }
 
-    // Player vs Enemy
-    if (!player.invincible) {
-        for (int i = 0; i < enemyPool.count; i++) {
-            auto& e = enemyPool.enemies[i];
+        // Player vs Enemy
+        if (!player.invincible) {
+            for (int i = 0; i < enemyPool.count; i++) {
+                auto& e = enemyPool.enemies[i];
 
-            if (!e.alive) continue;
+                if (!e.alive) continue;
 
-            const auto& enemyInTable = GetEnemyTemplate(static_cast<int>(e.type));
-            float enemyR = enemyInTable.hitboxR;
+                const auto& enemyInTable = GetEnemyTemplate(static_cast<int>(e.type));
+                float enemyR = enemyInTable.hitboxR;
+
+                const auto& playerInTable = GetPlayerTemplate(static_cast<int>(player.type));
+                float playerR = playerInTable.hitboxR;
+
+                if (CheckCollisionCircles(
+                    Vector2{e.x, e.y},
+                    enemyR,
+                    Vector2{player.x, player.y},
+                    playerR
+                )) {
+                    debug.hit = true;
+                    if (!player.invincible && !debug.invincible) {
+                        player.lives -= 1;
+                        assets.PlaySFX("player_dead");
+
+                        for (int b = playerBulletPool.count - 1; b >= 0; b--) {
+                            RemoveBullets(enemyBulletPool, b);
+                        }
+
+                        if (player.lives >= 0) {
+                            SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
+
+                            // Clear enemy bullets when player dies
+                            enemyBulletPool.count = 0;
+
+                            player.deathTimer = 1.0f;
+                            player.invincible = true;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Player vs Items (Collection)
+        for (int i = itemPool.count - 1; i >= 0; i--) {
+            auto& item = itemPool.items[i];
+
+            const auto& itemInTable = GetItemTemplate(static_cast<int>(item.type));
+            float itemR = itemInTable.hitboxR;
 
             const auto& playerInTable = GetPlayerTemplate(static_cast<int>(player.type));
-            float playerR = playerInTable.hitboxR;
+            float playerR = playerInTable.collectR;
 
-            if (CheckCircleCollision(e.x, e.y, enemyR,
-                                     player.x, player.y, playerR)) {
-                debug.hit = true;
-                if (!player.invincible && !debug.invincible) {
-                    player.lives -= 1;
-                    assets.PlaySFX("player_dead");
-
-                    for (int b = playerBulletPool.count - 1; b >= 0; b--) {
-                        RemoveBullets(enemyBulletPool, b);
-                    }
-
-                    if (player.lives >= 0) {
-                        SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
-
-                        // Clear enemy bullets when player dies
-                        enemyBulletPool.count = 0;
-
-                        player.deathTimer = 1.0f;
-                        player.invincible = true;
-                    }
-                    break;
+            if (CheckCollisionCircles(
+                Vector2{player.x, player.y},
+                playerR,
+                Vector2{item.x, item.y},
+                itemR
+            )) {
+                if (item.type == ItemType::Power) {
+                    player.power = std::min(player.power + 1, 60);
                 }
+                else if (item.type == ItemType::Score) {
+                    player.score += 100;
+                }
+                assets.PlaySFX("item_collect");
+                RemoveItem(itemPool, i);
             }
-        }
-    }
-
-    // Player vs Items (Collection)
-    for (int i = itemPool.count - 1; i >= 0; i--) {
-        auto& item = itemPool.items[i];
-
-        const auto& itemInTable = GetItemTemplate(static_cast<int>(item.type));
-        float itemR = itemInTable.hitboxR;
-
-        const auto& playerInTable = GetPlayerTemplate(static_cast<int>(player.type));
-        float playerR = playerInTable.collectR;
-
-        if (CheckCircleCollision(player.x, player.y, playerR,
-                                 item.x, item.y, itemR)) {
-            if (item.type == ItemType::Power) {
-                player.power = std::min(player.power + 1, 60);
-            }
-            else if (item.type == ItemType::Score) {
-                player.score += 100;
-            }
-            assets.PlaySFX("item_collect");
-            RemoveItem(itemPool, i);
         }
     }
 }

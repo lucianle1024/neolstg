@@ -8,6 +8,8 @@
 #include "../../entities/shot.h"
 #include <string>
 
+using namespace Collision;
+
 void Playing::ClearAllPools() {
     enemyPool.count = 0;
     playerBulletPool.count = 0;
