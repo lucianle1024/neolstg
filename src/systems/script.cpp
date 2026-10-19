@@ -5,12 +5,23 @@
 #include <iostream>
 #include "script.h"
 
-void Script::Init(Player& player, EnemyPool& enemyPool,
-                  BulletPool& enemyBulletPool, ItemPool& itemPool,
-                  Assets& assets, BG& bg) {
+void Script::Init(
+    Player& player,
+    EnemyPool& enemyPool,
+    BulletPool& enemyBulletPool,
+    ItemPool& itemPool,
+    Assets& assets,
+    BG& bg
+) {
     stageRunner = sol::coroutine{};
     lua = sol::state{};
-    lua.open_libraries(sol::lib::base, sol::lib::math, sol::lib::string, sol::lib::coroutine, sol::lib::table);
+    lua.open_libraries(
+        sol::lib::base,
+        sol::lib::math,
+        sol::lib::string, 
+        sol::lib::coroutine,
+        sol::lib::table
+    );
     
     lua.set_function("spawn_enemy", [&enemyPool]
     (int type, int hp, float x, float y, float vx, float vy) -> int {

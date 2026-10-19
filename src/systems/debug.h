@@ -22,13 +22,15 @@ struct Debug {
 
 void HandleDebugInput(Debug& debug);
 void DrawDebugHUD(const Debug& debug, Assets& assets, const std::string& currentState);
-void DrawDebugHUDPlaying(Assets& assets,
-                         const Debug& debug,
-                         int stageIndex,
-                         int stageFrames,
-                         const BG& bg,
-                         const EnemyPool& enemyPool,
-                         const BulletPool& enemyBulletPool,
-                         const Player& player);
+void DrawDebugHUDPlaying(
+    Assets& assets,
+    const Debug& debug,
+    int stageIndex,
+    int stageFrames,
+    const BG& bg,
+    const EnemyPool& enemyPool,
+    const BulletPool& enemyBulletPool,
+    const Player& player
+);
 
 #endif //NEOLSTG_DEBUG_H

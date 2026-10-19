@@ -57,14 +57,16 @@ void DrawDebugHUD(const Debug& debug, Assets& assets, const std::string& current
     DebugLine(customFont, row, "CurrentBGM: " + assets.GetCurrentBGM(), WHITE);
 }
 
-void DrawDebugHUDPlaying(Assets& assets,
-                        const Debug& debug,
-                        int stageIndex,
-                        int stageFrames,
-                        const BG& bg,
-                        const EnemyPool& enemyPool,
-                        const BulletPool& enemyBulletPool,
-                        const Player& player) {
+void DrawDebugHUDPlaying(
+    Assets& assets,
+    const Debug& debug,
+    int stageIndex,
+    int stageFrames,
+    const BG& bg,
+    const EnemyPool& enemyPool,
+    const BulletPool& enemyBulletPool,
+    const Player& player
+) {
     if (!debug.allow) return;
     if (!debug.active) return;
 

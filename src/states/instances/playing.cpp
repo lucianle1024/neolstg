@@ -73,9 +73,17 @@ void Playing::Update(float dt, StateManager& sm) {
     UpdatePlayer(player, playerBulletPool, dt, Config::AREA_W, Config::AREA_H, assets);
     UpdateShot(player, dt);
 
-    CheckCollision(player, enemyPool, playerBulletPool,
-                   enemyBulletPool, vfxPool, itemPool,
-                   script, assets, debug);
+    CheckCollision(
+        player,
+        enemyPool,
+        playerBulletPool,
+        enemyBulletPool,
+        vfxPool,
+        itemPool,
+        script,
+        assets,
+        debug
+    );
 
     if (debug.pause) return;
 
@@ -152,7 +160,7 @@ void Playing::DrawOffscreen() {
         DrawItem(itemPool, objectsSheet);
 
         if (debug.active) {
-            DrawEnemyHitbox(enemyPool);                                 
+            DrawEnemyHitbox(enemyPool);
             DrawPlayerHitbox(player);
             DrawBulletsHitbox(enemyBulletPool);
             DrawBulletsHitbox(playerBulletPool);

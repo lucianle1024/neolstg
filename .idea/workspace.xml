@@ -63,16 +63,14 @@
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/bullets.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bullets.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/bullets.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bullets.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/enemy.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/enemy.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/enemy.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/enemy.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/item.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/item.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/item.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/item.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/player.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/player.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/player.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/player.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/bomb.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bomb.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/bomb.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bomb.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/states/core/game_state.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/core/game_state.hpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/states/instances/playing.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/playing.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/collision.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/collision.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/systems/debug.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/debug.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/systems/debug.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/debug.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/systems/script.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/script.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/systems/script.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/script.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

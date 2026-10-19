@@ -12,11 +12,19 @@
 #include "../systems/script.h"
 
 const BombTemplateInfo& GetBombTemplate(int index);
-void ActivateBomb(Bomb& bomb, BombType type,
-                  Player& player, BulletPool& enemyBulletPool);
-void UpdateBomb(Bomb& bomb, EnemyPool& enemyPool,
-                VFXPool& vfxPool, Script& script,
-                float dt);
+void ActivateBomb(
+    Bomb& bomb,
+    BombType type,
+    Player& player,
+    BulletPool& enemyBulletPool
+);
+void UpdateBomb(
+    Bomb& bomb,
+    EnemyPool& enemyPool,
+    VFXPool& vfxPool,
+    Script& script,
+    float dt
+);
 void DrawBomb(const Bomb& bomb);
 
 #endif //NEOLSTG_BOMB_H

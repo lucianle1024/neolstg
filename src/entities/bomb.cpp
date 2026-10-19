@@ -21,8 +21,12 @@ const BombTemplateInfo& GetBombTemplate(int index) {
     return bombTable[index];
 }
 
-void ActivateBomb(Bomb& bomb, BombType type, 
-                  Player& player, BulletPool& enemyBulletPool) {
+void ActivateBomb(
+    Bomb& bomb,
+    BombType type,
+    Player& player,
+    BulletPool& enemyBulletPool
+) {
     const auto& bombProps = GetBombTemplate(static_cast<int>(type));
     bomb.type = type;
     bomb.active = true;
@@ -37,8 +41,13 @@ void ActivateBomb(Bomb& bomb, BombType type,
     player.invTimer = bombProps.duration;
 }
 
-void UpdateBomb(Bomb& bomb, EnemyPool& enemyPool, VFXPool& vfxPool,
-                Script& script, float dt) {
+void UpdateBomb(
+    Bomb& bomb,
+    EnemyPool& enemyPool,
+    VFXPool& vfxPool,
+    Script& script,
+    float dt
+) {
     if (!bomb.active) return;
 
     const auto& bombProps = GetBombTemplate(static_cast<int>(bomb.type));
@@ -91,7 +100,11 @@ void DrawBomb(const Bomb& bomb) {
     auto alpha = static_cast<unsigned char>(alphaFactor * 255);
 
     BeginBlendMode(BLEND_ADDITIVE);
-        DrawRectangle(0, 0, Config::CANVAS_W, Config::CANVAS_H, {255, 255, 255, alpha});
+        DrawRectangle(
+            0, 0,
+            Config::CANVAS_W, Config::CANVAS_H,
+            {255, 255, 255, alpha}
+        );
     EndBlendMode();
 }
 

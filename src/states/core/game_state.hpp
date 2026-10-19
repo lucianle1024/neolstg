@@ -42,7 +42,7 @@ public:
     void DrawOffscreen() const;
     void Draw() const;
 
-    std::string GetCurrentState() const;
+    [[nodiscard]] std::string GetCurrentState() const;
 };
 
 #endif //NEOLSTG_GAME_STATE_HPP
