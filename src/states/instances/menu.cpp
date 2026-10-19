@@ -5,6 +5,7 @@
 #include <raylib.h>
 #include "menu.hpp"
 #include "../core/state_shared.h"
+#include "../../systems/config.h"
 
 using namespace StateShared;
 
@@ -54,5 +55,25 @@ void Menu::Draw() {
         itemSpacing,
         titleFontSize,
         optionFontSize
+    );
+
+    std::string ver = "(Prototype ver.)";
+    DrawTextEx(
+        customFont,
+        ver.c_str(),
+        {10, Config::CANVAS_H - 40},
+        16.0f,
+        1.0f,
+        WHITE
+    );
+
+    std::string copyright = "(C) 2026 LucianTL";
+    DrawTextEx(
+        customFont,
+        copyright.c_str(),
+        {10, Config::CANVAS_H - 20},
+        16.0f,
+        1.0f,
+        WHITE
     );
 }

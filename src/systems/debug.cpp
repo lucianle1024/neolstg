@@ -32,6 +32,7 @@ static void DebugLine(Font customFont, int& row, const std::string& text, Color 
     constexpr int OFFSET_X = 10;
     constexpr int SPACING_Y = 14;
     constexpr int SPACING = 1;
+    constexpr float ALPHA = 0.5;
 
     DrawTextEx(
         customFont,
@@ -39,7 +40,7 @@ static void DebugLine(Font customFont, int& row, const std::string& text, Color 
         {OFFSET_X, static_cast<float>(SPACING_Y * row++)},
         FONT_SIZE,
         SPACING,
-        color
+        Fade(color, ALPHA)
     );
 }
 
