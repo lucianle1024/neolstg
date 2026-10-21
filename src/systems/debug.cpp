@@ -53,6 +53,19 @@ void DrawDebugHUD(const Debug& debug, Assets& assets, const std::string& current
 
     DebugLine(customFont, row, "LucianTL's STGDebugger v0.01b", YELLOW);
 
+    std::string winInfo = std::to_string(GetScreenWidth()) + "x" + std::to_string(GetScreenHeight());
+    if (IsWindowState(FLAG_BORDERLESS_WINDOWED_MODE)) {
+        winInfo = " (BorderlessFS)";
+    }
+    else if (IsWindowFullscreen()) {
+        winInfo = " (Fullscreen)";
+    }
+    // else {
+    //     winInfo += " (Windowed)";
+    // }
+
+    DebugLine(customFont, row, "Window: " + winInfo, WHITE);
+
     DebugLine(customFont, row, "CurrentState: " + currentState, WHITE);
 
     DebugLine(customFont, row, "CurrentBGM: " + assets.GetCurrentBGM(), WHITE);
@@ -72,7 +85,7 @@ void DrawDebugHUDPlaying(
     if (!debug.active) return;
 
     Font customFont = assets.GetFont("custom_font_0");
-    int row = 3;
+    int row = 4;
 
     std::string currentStage = std::to_string(stageIndex);
     DebugLine(customFont, row, "Stage: " + currentStage, WHITE);

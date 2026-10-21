@@ -136,10 +136,10 @@ void Settings::Draw() {
     float centerX = 100.0f;
     float columnX = 100.0f;
     float titleX = 100.0f;
-    float titleY = 100.0f;
+    float titleY = 150.0f;
     float optionStartY = 200.0f;
     float itemSpacing = 16.0f;
-    float titleFontSize = 32.0f;
+    float titleFontSize = 16.0f;
     float optionFontSize = 16.0f;
 
     DrawOption(
