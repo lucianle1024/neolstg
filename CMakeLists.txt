@@ -84,6 +84,10 @@ add_executable(${PROJECT_NAME}
         src/systems/debug.cpp
         src/states/core/state_shared.h
         src/states/core/state_shared.cpp
+        src/systems/game_settings.h
+        src/systems/game_settings.cpp
+        src/states/instances/settings.hpp
+        src/states/instances/settings.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

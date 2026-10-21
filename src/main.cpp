@@ -4,19 +4,21 @@
 #include <string>
 #include <algorithm>
 
-#include "states/instances/game_over.hpp"
 #include "systems/config.h"
 #include "systems/assets.h"
 #include "systems/hud.h"
 #include "systems/debug.h"
+#include "systems/game_settings.h"
 #include "states/core/game_state.hpp"
 #include "states/instances/playing.hpp"
 #include "states/instances/menu.hpp"
 #include "states/instances/pause.hpp"
+#include "states/instances/game_over.hpp"
+#include "states/instances/settings.hpp"
 
 int main() {
-    constexpr int gameW = Config::CANVAS_W * 2;
-    constexpr int gameH = Config::CANVAS_H * 2;
+    constexpr int gameW = Config::CANVAS_W;
+    constexpr int gameH = Config::CANVAS_H;
     
     const std::string title = "Neo L-STG";
 
@@ -25,6 +27,10 @@ int main() {
     SetExitKey(KEY_NULL);
 
     SetTargetFPS(60);
+
+    GameSettings gameSettings;
+    LoadSettings(gameSettings);
+    ApplyWindow(gameSettings);
 
     // Create virtual canvas
     RenderTexture2D canvas = LoadRenderTexture(
@@ -43,14 +49,16 @@ int main() {
 
     Debug debug;
 
-    Playing playing(assets, scoreSystem, debug);
+    Playing playing(assets, scoreSystem, debug, gameSettings);
     Menu menu(assets);
     Pause pause(assets);
     GameOver gameOver(assets);
+    Settings settings(assets, gameSettings);
 
     StateManager sm;
     sm.playing = &playing;
     sm.menu = &menu;
+    sm.settings = &settings;
     sm.pause = &pause;
     sm.game_over = &gameOver;
 
@@ -77,8 +85,8 @@ int main() {
         EndTextureMode();
 
         // Scale canvas to fit the window
-        auto screenW = static_cast<float>(GetScreenWidth());
-        auto screenH = static_cast<float>(GetScreenHeight());
+        auto screenW = static_cast<float>(GetRenderWidth());
+        auto screenH = static_cast<float>(GetRenderHeight());
         float scale = std::min(screenW / Config::CANVAS_W, screenH / Config::CANVAS_H);
         float offsetX = (screenW - Config::CANVAS_W * scale) / 2.0f;
         float offsetY = (screenH - Config::CANVAS_H * scale) / 2.0f;

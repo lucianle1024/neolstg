@@ -7,12 +7,15 @@
 
 #include <sol/sol.hpp>
 #include <string>
+
+#include "game_settings.h"
 #include "../entities/player.h"
 #include "../entities/enemy.h"
 #include "../entities/bullets.h"
 #include "../entities/item.h"
 #include "../systems/assets.h"
 #include "../systems/bg.h"
+#include "../systems/game_settings.h"
 
 class Script {
 private:
@@ -27,7 +30,8 @@ public:
         BulletPool& enemyBulletPool,
         ItemPool& itemPool,
         Assets& assets,
-        BG& bg
+        BG& bg,
+        const GameSettings& gameSettings
     );
     void OnEnemyDeath(int id, int enemyType, float x, float y);
     void LoadStage(const std::string& scriptName);

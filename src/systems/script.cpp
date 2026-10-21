@@ -11,7 +11,8 @@ void Script::Init(
     BulletPool& enemyBulletPool,
     ItemPool& itemPool,
     Assets& assets,
-    BG& bg
+    BG& bg,
+    const GameSettings& gameSettings
 ) {
     stageRunner = sol::coroutine{};
     lua = sol::state{};
@@ -110,6 +111,17 @@ void Script::Init(
 
     lua.set_function("clear_enemy_bullets", [&enemyBulletPool]() {
         ClearBullets(enemyBulletPool);
+    });
+
+    lua.new_enum("Difficulty",
+        "Easy", Difficulty::Easy,
+        "Normal", Difficulty::Normal,
+        "Hard", Difficulty::Hard,
+        "Lunatic", Difficulty::Lunatic
+    );
+    
+    lua.set_function("get_difficulty", [&gameSettings]() {
+        return gameSettings.difficulty;
     });
 }
 

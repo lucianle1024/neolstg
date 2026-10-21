@@ -13,7 +13,11 @@ class Menu : public GameState {
 private:
     Assets& assets;
 
-    std::vector<std::string> options = {"Start", "Quit"};
+    std::vector<std::string> options = {
+        "Start",
+        "Settings",
+        "Quit"
+    };
     int selectedIndex = 0;
 
 public:

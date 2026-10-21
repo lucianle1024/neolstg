@@ -21,6 +21,9 @@ void Menu::Update(float dt, StateManager& sm) {
             // Start Game
             sm.SwitchState(sm.playing);
         }
+        else if (selectedIndex == 1) {
+            sm.PushState(sm.settings);
+        }
         else if (selectedIndex == options.size() - 1) {
             // Final option: Quit
             sm.quit = true;

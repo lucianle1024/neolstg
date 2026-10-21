@@ -36,7 +36,7 @@ void Playing::LoadCurrentStage() {
     script.~Script();
     new (&script) Script();
 
-    script.Init(player, enemyPool, enemyBulletPool, itemPool, assets, bg);
+    script.Init(player, enemyPool, enemyBulletPool, itemPool, assets, bg, gameSettings);
     script.LoadStage(scriptPath);
 }
 
@@ -50,9 +50,9 @@ void Playing::Reset() {
     player.type = PlayerType::Player1;
     player.x = Config::AREA_W / 2.0f;
     player.y = Config::PLAYER_SPAWN_Y;
-    player.lives = 0;
+    player.lives = gameSettings.liveStock;
     player.power = 29;
-    player.bombs = 3;
+    player.bombs = gameSettings.bombStock;
     player.shotType = ShotType::Forward;
 
     assets.StopBGM();

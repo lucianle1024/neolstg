@@ -19,12 +19,14 @@
 #include "../../systems/score.h"
 #include "../../systems/bg.h"
 #include "../../systems/debug.h"
+#include "../../systems/game_settings.h"
 
 class Playing : public GameState {
 private:
     Assets& assets;
     ScoreSystem& scoreSystem;
     Debug& debug;
+    const GameSettings& gameSettings;
 
     Script script;
 
@@ -50,7 +52,8 @@ private:
     void ClearAllPools();
 
 public:
-    Playing(Assets& a, ScoreSystem& s, Debug& d) : assets(a), scoreSystem(s), debug(d) {
+    Playing(Assets& a, ScoreSystem& s, Debug& d, const GameSettings& gs)
+        : assets(a), scoreSystem(s), debug(d), gameSettings(gs) {
         areaCanvas = LoadRenderTexture(
             static_cast<int>(Config::AREA_W),
             static_cast<int>(Config::AREA_H)
