@@ -44,9 +44,9 @@ end
 
 local test_entity = event.spawn({
     type = 1,
-    hp = 1,
-    x = 100,
-    y = 100,
+    hp = 10,
+    x = 200,
+    y = 150,
     vx = 0,
     vy = 0,
     script_func = test_attack
