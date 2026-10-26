@@ -28,6 +28,7 @@ public:
     bool quit = false;
 
     GameState* menu = nullptr;
+    GameState* scoreboard = nullptr;
     GameState* settings = nullptr;
     GameState* playing = nullptr;
     GameState* pause = nullptr;

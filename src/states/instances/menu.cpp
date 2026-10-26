@@ -22,6 +22,10 @@ void Menu::Update(float dt, StateManager& sm) {
             sm.SwitchState(sm.playing);
         }
         else if (selectedIndex == 1) {
+            assets.PlaySFX("ok");
+            sm.PushState(sm.scoreboard);
+        }
+        else if (selectedIndex == 2) {
             sm.PushState(sm.settings);
         }
         else if (selectedIndex == options.size() - 1) {

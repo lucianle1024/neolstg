@@ -15,6 +15,7 @@
 #include "states/instances/pause.hpp"
 #include "states/instances/game_over.hpp"
 #include "states/instances/settings.hpp"
+#include "states/instances/scoreboard.hpp"
 
 int main() {
     constexpr int gameW = Config::CANVAS_W;
@@ -54,6 +55,7 @@ int main() {
     Pause pause(assets);
     GameOver gameOver(assets);
     Settings settings(assets, gameSettings);
+    Scoreboard scoreboard(assets, scoreSystem);
 
     StateManager sm;
     sm.playing = &playing;
@@ -61,6 +63,7 @@ int main() {
     sm.settings = &settings;
     sm.pause = &pause;
     sm.game_over = &gameOver;
+    sm.scoreboard = &scoreboard;
 
     sm.SwitchState(sm.menu);
 
@@ -91,13 +94,31 @@ int main() {
         float offsetX = (screenW - Config::CANVAS_W * scale) / 2.0f;
         float offsetY = (screenH - Config::CANVAS_H * scale) / 2.0f;
 
-        Rectangle canvasSrc = { 0, 0, static_cast<float>(Config::CANVAS_W), -static_cast<float>(Config::CANVAS_H) }; // negative flips Y
-        Rectangle canvasDst = { offsetX, offsetY, Config::CANVAS_W * scale, Config::CANVAS_H * scale };
+        Rectangle canvasSrc = {
+            0,
+            0,
+            static_cast<float>(Config::CANVAS_W),
+            -static_cast<float>(Config::CANVAS_H)
+        };
+
+        Rectangle canvasDst = {
+            offsetX,
+            offsetY,
+            Config::CANVAS_W * scale,
+            Config::CANVAS_H * scale
+        };
 
         // Draw the canvas to the screen
         BeginDrawing();
             ClearBackground(BLACK);
-            DrawTexturePro(canvas.texture, canvasSrc, canvasDst, {0, 0}, 0.0f, WHITE);
+            DrawTexturePro(
+                canvas.texture,
+                canvasSrc,
+                canvasDst,
+                {0, 0},
+                0.0f,
+                WHITE
+            );
         EndDrawing();
     }
 

@@ -88,6 +88,8 @@ add_executable(${PROJECT_NAME}
         src/systems/game_settings.cpp
         src/states/instances/settings.hpp
         src/states/instances/settings.cpp
+        src/states/instances/scoreboard.hpp
+        src/states/instances/scoreboard.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

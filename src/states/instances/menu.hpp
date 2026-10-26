@@ -15,9 +15,11 @@ private:
 
     std::vector<std::string> options = {
         "Start",
+        "Scoreboard",
         "Settings",
         "Quit"
     };
+
     int selectedIndex = 0;
 
 public:
