@@ -25,7 +25,6 @@ void Scoreboard::Draw() {
 
     // Title
     const std::string title = "Scoreboard";
-
     Vector2 titleSize = MeasureTextEx(customFont, title.c_str(), fontSize, spacing);
     float titleX = (Config::CANVAS_W - titleSize.x) / 2.0f;
     DrawTextEx(customFont, title.c_str(), { titleX, 60.0f }, fontSize, spacing, WHITE);
@@ -57,8 +56,10 @@ void Scoreboard::Draw() {
 
     for (int i = 0; i < scoreSystem.leaderboard.size(); i++) {
         const ScoreEntry& entry = scoreSystem.leaderboard[i];
-        float rowY = rowStartY + static_cast<float>(i) * rowSpacing;
-        Color rowColor = (i == 0) ? YELLOW : WHITE;  // Highlight top score
+        float rowY = rowStartY + static_cast<float>(i) * rowSpacing;\
+        auto rowColor = WHITE;
+        //Color rowColor = (i == 0) ? YELLOW : WHITE;  // Highlight top score
+
 
         // Rank
         DrawTextEx(

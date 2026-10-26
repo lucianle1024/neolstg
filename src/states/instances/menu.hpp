@@ -15,7 +15,7 @@ private:
 
     std::vector<std::string> options = {
         "Start",
-        "Scoreboard",
+        "Score",
         "Settings",
         "Quit"
     };
@@ -29,4 +29,5 @@ public:
     void Update(float dt, StateManager& sm) override;
     void Draw() override;
 };
+
 #endif //NEOLSTG_MENU_HPP

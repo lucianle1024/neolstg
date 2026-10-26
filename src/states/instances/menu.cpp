@@ -44,7 +44,7 @@ void Menu::Draw() {
     float titleX = -1.0f;
     float titleY = 150.0f;
     float optionStartY = 200.0f;
-    float itemSpacing = 32.0f;
+    float itemSpacing = 24.0f;
     float titleFontSize = 16.0f;
     float optionFontSize = 16.0f;
 
