@@ -30,11 +30,11 @@ void Scoreboard::Draw() {
     DrawTextEx(customFont, title.c_str(), { titleX, 60.0f }, fontSize, spacing, WHITE);
 
     // Column header
-    const float colRank  = 40.0f;
-    const float colName  = 100.0f;
+    const float colRank = 40.0f;
+    const float colName = 100.0f;
     const float colScore = 200.0f;
     const float colStage = 360.0f;
-    const float headerY  = 100.0f;
+    const float headerY = 100.0f;
     const Color headerColor = YELLOW;
 
     DrawTextEx(customFont, "RANK", { colRank,  headerY }, fontSize, spacing, headerColor);

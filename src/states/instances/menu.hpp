@@ -16,7 +16,7 @@ private:
     std::vector<std::string> options = {
         "Start",
         "Score",
-        "Settings",
+        "Options",
         "Quit"
     };
 

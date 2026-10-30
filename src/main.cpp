@@ -68,6 +68,7 @@ int main() {
     sm.SwitchState(sm.menu);
 
     // Game loop
+    Font customFont = assets.GetFont("custom_font_0");
     while (!WindowShouldClose() && !sm.quit) {
         float dt = GetFrameTime();
 
@@ -82,7 +83,7 @@ int main() {
         BeginTextureMode(canvas);
             ClearBackground(BLACK);
             sm.Draw();
-            Font customFont = assets.GetFont("custom_font_0");
+
             AlwaysDrawHUD(customFont);
             DrawDebugHUD(debug, assets, sm.GetCurrentState());
         EndTextureMode();
