@@ -4,34 +4,21 @@
 --- DateTime: 30/8/26 13:29
 ---
 
+local lume = dofile("scripts/libraries/lume.lua")
+
 local attack = {}
 
 function attack.aim(args) -- x, y, speed, frame, type
     local px, py = get_player_pos()
-
-    -- find the distance between player and enemy
-    local dx = px - args.x
-    local dy = py - args.y
-
-    -- use math.atan2 to calculate the angle in radians towards the player
-    local angle = math.atan2(dy, dx)
-
-    -- Convert that angle into directional velocity (vx, vy)
-    -- math.cos handles Left/Right movement, math.sin handles Up/Down movement
-    local vx = math.cos(angle) * args.speed
-    local vy = math.sin(angle) * args.speed
-
+    local angle = lume.angle(args.x, args.y, px, py)
+    local vx, vy = lume.vector(angle, args.speed)
     spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
 end
 
 function attack.ring(args) -- x, y, count, speed, frame, type
     local step = (2 * math.pi) / args.count
-
     for i = 0, args.count - 1 do
-        local angle = i * step
-        local vx = math.cos(angle) * args.speed
-        local vy = math.sin(angle) * args.speed
-
+        local vx, vy = lume.vector(i * step, args.speed)
         spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
     end
 end

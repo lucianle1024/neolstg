@@ -3,6 +3,7 @@
 //
 
 #include "shot.h"
+#include <cmath>
 
 static const ShotTemplateInfo shotTable[] = {
     // 0. Placeholder
@@ -27,14 +28,14 @@ void UpdateShot(Player& p, float dt) {
     // Left option [0]
     float targetX0 = p.x - 30.0f;
     float targetY0 = p.y;
-    p.option[0].x += (targetX0 - p.option[0].x) * lerpSpeed * dt;
-    p.option[0].y += (targetY0 - p.option[0].y) * lerpSpeed * dt;
+    p.option[0].x = std::lerp(p.option[0].x, targetX0, lerpSpeed * dt);
+    p.option[0].y = std::lerp(p.option[0].y, targetY0, lerpSpeed * dt);
 
     // Left option [1]
     float targetX1 = p.x + 30.0f;
     float targetY1 = p.y;
-    p.option[1].x += (targetX1 - p.option[1].x) * lerpSpeed * dt;
-    p.option[1].y += (targetY1 - p.option[1].y) * lerpSpeed * dt;
+    p.option[1].x = std::lerp(p.option[1].x, targetX1, lerpSpeed * dt);
+    p.option[1].y = std::lerp(p.option[1].y, targetY1, lerpSpeed * dt);
 
     if (p.power < 20) {
         p.activeOption = 0;

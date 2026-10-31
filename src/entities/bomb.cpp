@@ -5,6 +5,7 @@
 #include "bomb.h"
 #include "../systems/config.h"
 #include <cmath>
+#include "raymath.h"
 
 static const BombTemplateInfo bombTable[] {
     {},
@@ -85,14 +86,21 @@ void DrawBomb(const Bomb& bomb) {
     const auto& bombProps = GetBombTemplate(static_cast<int>(bomb.type));
     float progress = bomb.timer / bombProps.duration; // Goes from 1.0 down to 0.0
 
-    float alphaFactor = 0.0f;
-
     // Fade in for the first half, fade out for the second half
-    if (progress > 0.5f) {
-        alphaFactor = (1.0f - progress) * 2.0f;  // Fade in
-    } else {
-        alphaFactor = progress * 2.0f;           // Fade out
-    }
+    float alphaFactor = (progress > 0.5f)
+        // Fade in
+        ? Remap(
+            progress,
+            1.0f, 0.5f, // Progress factor
+            0.0f, 1.0f // Alpha factor
+        ) 
+        // Fade out
+        : Remap(
+            progress,
+            0.5f, 0.0f,
+            1.0f, 0.0f
+        );
+
 
     float steps = 30.0f;
     alphaFactor = std::floor(alphaFactor * steps + 0.5f) / steps;

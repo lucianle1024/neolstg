@@ -4,6 +4,8 @@
 --- DateTime: 1/9/26 23:39
 ---
 
+local lume = dofile("scripts/libraries/lume.lua")
+
 local move = {}
 
 function move.to_pos(args) -- id, frame_time, smooth, target_x, target_y
@@ -21,14 +23,12 @@ function move.to_pos(args) -- id, frame_time, smooth, target_x, target_y
         local percent = t
 
         if args.smooth then
-            percent = t * t * (3 - 2 * t)
+            percent = lume.smooth(0.0, 1.0, t)
         end
 
-        -- Calculate the exact pixel for this frame (lerp)
-        local new_x = start_x + (args.target_x - start_x) * percent
-        local new_y = start_y + (args.target_y - start_y) * percent
+        local new_x = lume.lerp(start_x, args.target_x, percent)
+        local new_y = lume.lerp(start_y, args.target_y, percent)
 
-        -- Tell C++ to move the sprite here
         set_enemy_pos(args.id, new_x, new_y)
 
         -- wait for the next frame
@@ -44,8 +44,7 @@ function move.steer(args) -- frame_time, id, angle, turn_speed, speed
         -- Turn
         args.angle = args.angle + args.turn_speed
 
-        local vx = math.cos(args.angle) * args.speed
-        local vy = math.sin(args.angle) * args.speed
+        local vx, vy = lume.vector(args.angle, args.speed)
 
         local new_x = ex + vx
         local new_y = ey + vy
@@ -56,7 +55,8 @@ function move.steer(args) -- frame_time, id, angle, turn_speed, speed
     end
 end
 
-function move.curve(id, cx, cy, target_x, target_y, frames)
+
+function move.curve(id, cx, cy, target_x, target_y, frames) -- wip
     local start_x, start_y = get_enemy_pos(id)
     if start_x < -100 then return end
 
