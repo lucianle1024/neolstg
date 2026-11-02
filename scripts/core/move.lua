@@ -4,7 +4,7 @@
 --- DateTime: 1/9/26 23:39
 ---
 
-local lume = dofile("scripts/libraries/lume.lua")
+local lume = require("scripts.libraries.lume")
 
 local move = {}
 

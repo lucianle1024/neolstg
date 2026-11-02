@@ -1,7 +1,7 @@
-local event = dofile("scripts/core/event.lua")
-local attack = dofile("scripts/core/attack.lua")
-local move = dofile("scripts/core/move.lua")
-local drop = dofile("scripts/core/drop.lua")
+local event = require("scripts.core.event")
+local attack = require("scripts.core.attack")
+local move = require("scripts.core.move")
+local drop = require("scripts.core.drop")
 
 --print("Executing Stage")
 
@@ -15,7 +15,7 @@ local function test_attack(id)
     --    move.steer(enemy_id, math.rad(0), 4, 0, 180)
     --end)
 
-    for _ = 1, 3 do
+    for _ = 1, 15 do
         local ex, ey = get_enemy_pos(id)
         if ex < -100 then break end
 

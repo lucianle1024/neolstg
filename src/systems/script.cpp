@@ -18,6 +18,7 @@ void Script::Init(
     lua = sol::state{};
     lua.open_libraries(
         sol::lib::base,
+        sol::lib::package,
         sol::lib::math,
         sol::lib::string, 
         sol::lib::coroutine,

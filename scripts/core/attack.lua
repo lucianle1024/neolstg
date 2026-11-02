@@ -4,7 +4,7 @@
 --- DateTime: 30/8/26 13:29
 ---
 
-local lume = dofile("scripts/libraries/lume.lua")
+local lume = require("scripts.libraries.lume")
 
 local attack = {}
 

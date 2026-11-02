@@ -1,0 +1,5 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Exclude third-party libraries from GitHub language stats
+scripts/libraries/** linguist-vendored

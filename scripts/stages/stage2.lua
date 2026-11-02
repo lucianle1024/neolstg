@@ -4,10 +4,10 @@
 --- DateTime: 3/10/26 22:23
 ---
 
-local event = dofile("scripts/core/event.lua")
-local attack = dofile("scripts/core/attack.lua")
-local move = dofile("scripts/core/move.lua")
-local drop = dofile("scripts/core/drop.lua")
+local event = require("scripts.core.event")
+local attack = require("scripts.core.attack")
+local move = require("scripts.core.move")
+local drop = require("scripts.core.drop")
 
 play_bgm("stage2")
 
