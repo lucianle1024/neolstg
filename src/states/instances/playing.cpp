@@ -29,7 +29,6 @@ void Playing::LoadCurrentStage() {
     stageFrames = 0;
 
     UnloadBG(bg);
-    //LoadBG(bg, assets.GetTexture("stage1_bg"), 60.0f, true);
 
     std::string scriptPath = "scripts/stages/stage" + std::to_string(currentStageIndex) + ".lua";
 
@@ -38,6 +37,10 @@ void Playing::LoadCurrentStage() {
 
     script.Init(player, enemyPool, enemyBulletPool, itemPool, assets, bg, gameSettings);
     script.LoadStage(scriptPath);
+
+#ifndef NDEBUG
+    hotloader.Watch(scriptPath);
+#endif
 }
 
 void Playing::Reset() {
@@ -69,6 +72,12 @@ void Playing::Enter() {
 void Playing::Update(float dt, StateManager& sm) {
     // Stuff happens
     debug.hit = false;
+
+#ifndef NDEBUG
+    if (IsKeyPressed(KEY_F5) || hotloader.HasChanged(dt)) {
+        LoadCurrentStage();
+    }
+#endif
 
     UpdatePlayer(player, playerBulletPool, dt, Config::AREA_W, Config::AREA_H, assets);
     UpdateShot(player, dt);

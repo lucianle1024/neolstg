@@ -90,6 +90,8 @@ add_executable(${PROJECT_NAME}
         src/states/instances/settings.cpp
         src/states/instances/scoreboard.hpp
         src/states/instances/scoreboard.cpp
+        src/systems/hotloader.h
+        src/systems/hotloader.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

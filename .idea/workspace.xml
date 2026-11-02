@@ -62,12 +62,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/systems/hotloader.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/systems/hotloader.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/core/attack.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/core/attack.lua" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/core/move.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/core/move.lua" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/bomb.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bomb.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/shot.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/shot.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/stages/stage1.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage1.lua" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/states/instances/playing.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/playing.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/states/instances/playing.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/playing.hpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -108,61 +109,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000004349274" />
-      <entry key="S5" value="1.0006839277498658" />
-      <entry key="S10" value="1.038264743100937" />
-      <entry key="S30" value="1.949933612230893" />
-      <entry key="S60" value="4.562915679716812" />
-      <entry key="M2" value="10.321834389604543" />
-      <entry key="M5" value="20.144618611637274" />
-      <entry key="M10" value="28.95725734165203" />
-      <entry key="M15" value="37.34550700540771" />
-      <entry key="M30" value="57.715146745099084" />
-      <entry key="H1" value="78.58956232215984" />
-      <entry key="H2" value="93.93151433013567" />
-      <entry key="H4" value="103.28803455836213" />
-      <entry key="D1" value="112.11208517945374" />
-      <entry key="W1" value="113.72766705436149" />
+      <entry key="MS100" value="1.5783440919526437" />
+      <entry key="MS500" value="1.896266699569592" />
+      <entry key="S2" value="1.9736499312455917" />
+      <entry key="S5" value="2.0424717964283072" />
+      <entry key="S10" value="2.225990315870284" />
+      <entry key="S30" value="2.855780873565902" />
+      <entry key="S60" value="4.762860423208492" />
+      <entry key="M2" value="12.163578037533417" />
+      <entry key="M5" value="50.48056763905322" />
+      <entry key="M10" value="104.86419118988107" />
+      <entry key="M15" value="140.40574882173655" />
+      <entry key="M30" value="199.71797468237426" />
+      <entry key="H1" value="249.48353015541295" />
+      <entry key="H2" value="284.1632746401297" />
+      <entry key="H4" value="305.0791973607649" />
+      <entry key="D1" value="324.7808324518661" />
+      <entry key="W1" value="328.39123125612844" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS500" value="8.899984460772823E-114" />
+      <entry key="S2" value="5.461944867584927E-29" />
+      <entry key="S5" value="4.953805201675245E-12" />
+      <entry key="S10" value="2.225714537328462E-6" />
+      <entry key="S30" value="0.013056455986635903" />
+      <entry key="S60" value="0.11451909551834939" />
+      <entry key="M2" value="0.3539843822609741" />
+      <entry key="M5" value="0.8390610614874946" />
+      <entry key="M10" value="1.2420840910501825" />
+      <entry key="M15" value="1.4413015232335757" />
+      <entry key="M30" value="1.6891560470968567" />
+      <entry key="H1" value="1.835647136538844" />
+      <entry key="H2" value="1.9154424601818667" />
+      <entry key="H4" value="1.957106282541929" />
+      <entry key="D1" value="1.9927639131275239" />
+      <entry key="W1" value="1.9989641165423717" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.6551967019291817" />
-      <entry key="MS500" value="0.9189128834790499" />
-      <entry key="S2" value="0.979080919017817" />
-      <entry key="S5" value="0.9922277068453108" />
-      <entry key="S10" value="1.0329909266161454" />
-      <entry key="S30" value="1.936951850982798" />
-      <entry key="S60" value="4.539431980775021" />
-      <entry key="M2" value="10.292068422347693" />
-      <entry key="M5" value="20.120603317997364" />
-      <entry key="M10" value="28.94110403438804" />
-      <entry key="M15" value="37.33302972056443" />
-      <entry key="M30" value="57.70714687971109" />
-      <entry key="H1" value="78.58464872639325" />
-      <entry key="H2" value="93.9287052333797" />
-      <entry key="H4" value="103.286518955432" />
-      <entry key="D1" value="112.11181471358287" />
-      <entry key="W1" value="113.7276279430856" />
+      <entry key="MS100" value="0.9767554032076882" />
+      <entry key="MS500" value="1.3275638749464027" />
+      <entry key="S2" value="1.758967948242198" />
+      <entry key="S5" value="1.9485851807304415" />
+      <entry key="S10" value="2.177404922366094" />
+      <entry key="S30" value="2.846047793015958" />
+      <entry key="S60" value="4.8437232354830915" />
+      <entry key="M2" value="12.460790999183109" />
+      <entry key="M5" value="51.23166160594757" />
+      <entry key="M10" value="106.02136522728345" />
+      <entry key="M15" value="141.77416286853062" />
+      <entry key="M30" value="201.35880958482505" />
+      <entry key="H1" value="251.29074672675205" />
+      <entry key="H2" value="286.06314175077813" />
+      <entry key="H4" value="307.0281231220691" />
+      <entry key="D1" value="326.77217276363433" />
+      <entry key="W1" value="330.3899904444749" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -225,6 +226,11 @@
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.neolstg">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Continuous" type="CMakeRunConfiguration" factoryName="Application" folderName="CTestDashboardTargets" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="neolstg" TARGET_NAME="Continuous" CONFIG_NAME="Debug">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -361,11 +367,6 @@
       </method>
     </configuration>
     <configuration name="NightlyUpdate" type="CMakeRunConfiguration" factoryName="Application" folderName="CTestDashboardTargets" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="neolstg" TARGET_NAME="NightlyUpdate" CONFIG_NAME="Debug">
-      <method v="2">
-        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>

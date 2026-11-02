@@ -5,6 +5,10 @@
 #ifndef NEOLSTG_PLAYING_HPP
 #define NEOLSTG_PLAYING_HPP
 
+#ifndef NDEBUG
+#include "../../systems/hotloader.h"
+#endif
+
 #include "raylib.h"
 #include "../core/game_state.hpp"
 #include "../../systems/assets.h"
@@ -46,6 +50,10 @@ private:
     int stageFrames = 0;
     float stageTransitionTimer = 0.0f;
     bool transitioning = false;
+
+#ifndef NDEBUG
+    Hotloader hotloader;
+#endif
 
     void ClearStageEntities();
     void LoadCurrentStage();
