@@ -66,9 +66,9 @@ void DrawDebugHUD(const Debug& debug, Assets& assets, const std::string& current
 
     DebugLine(customFont, row, "Window: " + winInfo, WHITE);
 
-    DebugLine(customFont, row, "CurrentState: " + currentState, WHITE);
+    DebugLine(customFont, row, "State: " + currentState, WHITE);
 
-    DebugLine(customFont, row, "CurrentBGM: " + assets.GetCurrentBGM(), WHITE);
+    DebugLine(customFont, row, "BGM: " + assets.GetCurrentBGM(), WHITE);
 }
 
 void DrawDebugHUDPlaying(
@@ -92,19 +92,19 @@ void DrawDebugHUDPlaying(
 
     float seconds = static_cast<float>(stageFrames) / static_cast<float>(GetFPS());
     std::string currentFrames = std::to_string(stageFrames) + TextFormat(" (%.1fs)", seconds);
-    DebugLine(customFont, row, "StageFrames: " + currentFrames, WHITE);
+    DebugLine(customFont, row, "Frames: " + currentFrames, WHITE);
 
-    DebugLine(customFont, row, "CurrentBG: " + GetBGName(bg), WHITE);
+    DebugLine(customFont, row, "BG: " + GetBGName(bg), WHITE);
 
     // Self-reminder: static_cast<int>(bg.scrollSpeed) for cleaner numbers (optional)
     std::string currentBGSpeed = bg.loaded ? std::to_string(bg.scrollSpeed) : "none";
-    DebugLine(customFont, row, "CurrentBGSpeed: " + currentBGSpeed, WHITE);
+    DebugLine(customFont, row, "BGSpeed: " + currentBGSpeed, WHITE);
 
     std::string enemyInRAM = std::to_string(enemyPool.count);
-    DebugLine(customFont, row, "EnemyInRAM: " + enemyInRAM, WHITE);
+    DebugLine(customFont, row, "Enemy: " + enemyInRAM, WHITE);
 
     std::string bulletInRAM = std::to_string(enemyBulletPool.count);
-    DebugLine(customFont, row, "BulletInRAM: " + bulletInRAM, WHITE);
+    DebugLine(customFont, row, "Bullet: " + bulletInRAM, WHITE);
 
     if (debug.invincible || player.invincible) {
         DebugLine(customFont, row, "Invincibility Active", GREEN);

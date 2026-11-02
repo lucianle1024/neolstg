@@ -131,7 +131,7 @@ void Settings::Draw() {
         "Back"
     };
 
-    std::string title = "Option";
+    std::string title = "Options";
     auto titleColor = WHITE;
     float centerX = 100.0f;
     float columnX = 100.0f;

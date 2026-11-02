@@ -62,7 +62,7 @@ std::string StateManager::GetCurrentState() const {
     GameState* currentState = states.top();
     if (currentState == menu) return "menu";
     if (currentState == scoreboard) return "scoreboard";
-    if (currentState == settings) return "settings";
+    if (currentState == settings) return "options";
     if (currentState == playing) return "playing";
     if (currentState == pause) return "pause";
     if (currentState == game_over) return "game_over";
