@@ -2,15 +2,16 @@
 // Created by lucianle1024 on 14/9/26.
 //
 
-#ifndef NEOLSTG_GAME_OVER_HPP
-#define NEOLSTG_GAME_OVER_HPP
+#ifndef NEOLSTG_GAME_OVER_H
+#define NEOLSTG_GAME_OVER_H
 
-#include "../core/game_state.hpp"
 #include "../../systems/assets.h"
 #include <vector>
 #include <string>
 
-class GameOver : public GameState {
+class GameManager;
+
+class GameOver{
 private:
     Assets& assets;
 
@@ -20,9 +21,9 @@ private:
 public:
     GameOver(Assets& a) : assets(a) {}
 
-    void Enter() override;
-    void Update(float dt, StateManager& sm) override;
-    void Draw() override;
+    void Enter();
+    void Update(float dt, GameManager& gm);
+    void Draw();
 };
 
-#endif //NEOLSTG_GAME_OVER_HPP
+#endif //NEOLSTG_GAME_OVER_H

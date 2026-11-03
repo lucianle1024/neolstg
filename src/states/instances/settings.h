@@ -2,14 +2,15 @@
 // Created by lucianle1024 on 20/10/26.
 //
 
-#ifndef NEOLSTG_SETTINGS_HPP
-#define NEOLSTG_SETTINGS_HPP
+#ifndef NEOLSTG_SETTINGS_H
+#define NEOLSTG_SETTINGS_H
 
-#include "../core/game_state.hpp"
 #include "../../systems/assets.h"
 #include "../../systems/game_settings.h"
 
-class Settings : public GameState {
+class GameManager;
+
+class Settings{
 private:
     Assets& assets;
     GameSettings& gameSettings;
@@ -31,9 +32,9 @@ private:
 public:
     Settings(Assets& a, GameSettings& gs) : assets(a), gameSettings(gs) {}
 
-    void Enter() override;
-    void Update(float dt, StateManager& sm) override;
-    void Draw() override;
+    void Enter();
+    void Update(float dt, GameManager& sm);
+    void Draw();
 };
 
-#endif //NEOLSTG_SETTINGS_HPP
+#endif //NEOLSTG_SETTINGS_H

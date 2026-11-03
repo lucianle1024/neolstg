@@ -2,8 +2,9 @@
 // Created by lucianle1024 on 20/10/26.
 //
 
-#include "settings.hpp"
+#include "settings.h"
 #include "../core/state_shared.h"
+#include "../core/game_manager.h"
 #include <raylib.h>
 
 using namespace StateShared;
@@ -13,7 +14,7 @@ void Settings::Enter() {
     tempSettings = gameSettings;
 }
 
-void Settings::Update(float dt, StateManager& sm) {
+void Settings::Update(float dt, GameManager& gm) {
     const auto& windowList = GetWindow();
 
     // Vertical selection
@@ -55,7 +56,8 @@ void Settings::Update(float dt, StateManager& sm) {
                     static_cast<int>(windowList.size());
                 changedValue = true;
                 break;
-            default: break;
+            default:
+                break;
         }
     }
 
@@ -107,13 +109,13 @@ void Settings::Update(float dt, StateManager& sm) {
         else if (selectedIndex == ItemBack) {
             SaveSettings(gameSettings);
             assets.PlaySFX("cancel");
-            sm.PopState();
+            gm.RequestMode(GameMode::Menu);
         }
     }
 
     if (IsKeyPressed(KEY_ESCAPE) || IsKeyPressed(KEY_X)) {
         assets.PlaySFX("cancel");
-        sm.PopState();
+        gm.RequestMode(GameMode::Menu);
     }
 }
 

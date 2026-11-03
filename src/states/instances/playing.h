@@ -9,8 +9,9 @@
 #include "../../systems/hotloader.h"
 #endif
 
+#include <vector>
+#include <string>
 #include "raylib.h"
-#include "../core/game_state.hpp"
 #include "../../systems/assets.h"
 #include "../../systems/script.h"
 #include "../../entities/player.h"
@@ -25,8 +26,19 @@
 #include "../../systems/debug.h"
 #include "../../systems/game_settings.h"
 
-class Playing : public GameState {
+class GameManager;
+
+enum class PlaySubState {
+    Active,
+    Paused
+};
+
+class Playing {
 private:
+#ifndef NDEBUG
+    Hotloader hotloader;
+#endif
+
     Assets& assets;
     ScoreSystem& scoreSystem;
     Debug& debug;
@@ -51,9 +63,16 @@ private:
     float stageTransitionTimer = 0.0f;
     bool transitioning = false;
 
-#ifndef NDEBUG
-    Hotloader hotloader;
-#endif
+    PlaySubState subState = PlaySubState::Active;
+    std::vector<std::string> pauseOptions = {
+        "Resume",
+        "Restart",
+        "Quit to Menu"
+    };
+    int pauseSelectedIndex = 0;
+
+    void UpdatePause(GameManager& gm);
+    void DrawPause();
 
     void ClearStageEntities();
     void LoadCurrentStage();
@@ -71,16 +90,16 @@ public:
         enemyBulletPool.owner = BulletOwner::Enemy;
     }
 
-    ~Playing() override {
+    ~Playing() {
         UnloadRenderTexture(areaCanvas);
     }
 
-    void Enter() override;
-    void Update(float dt, StateManager& sm) override;
-    void DrawOffscreen() override;
-    void Draw() override;
-    void Exit() override;
-    void Reset() override;
+    void Enter();
+    void Update(float dt, GameManager& gm);
+    void DrawOffscreen();
+    void Draw();
+    void Exit();
+    void Reset();
 
     [[nodiscard]] int GetCurrentStage() const { return currentStageIndex; }
     [[nodiscard]] int GetStageFrames() const { return stageFrames; }

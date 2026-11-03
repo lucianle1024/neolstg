@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+    cmake_minimum_required(VERSION 3.20)
 project(neolstg C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -58,15 +58,11 @@ add_executable(${PROJECT_NAME}
         src/entity_data/vfx_data.h
         src/main.cpp
         src/states/instances/game_over.cpp
-        src/states/instances/game_over.hpp
-        src/states/instances/pause.cpp
-        src/states/instances/pause.hpp
+        src/states/instances/game_over.h
         src/states/instances/playing.cpp
-        src/states/instances/playing.hpp
-        src/states/core/game_state.cpp
-        src/states/core/game_state.hpp
+        src/states/instances/playing.h
         src/states/instances/menu.cpp
-        src/states/instances/menu.hpp
+        src/states/instances/menu.h
         src/systems/assets.cpp
         src/systems/assets.h
         src/systems/collision.cpp
@@ -86,12 +82,15 @@ add_executable(${PROJECT_NAME}
         src/states/core/state_shared.cpp
         src/systems/game_settings.h
         src/systems/game_settings.cpp
-        src/states/instances/settings.hpp
+        src/states/instances/settings.h
         src/states/instances/settings.cpp
-        src/states/instances/scoreboard.hpp
+        src/states/instances/scoreboard.h
         src/states/instances/scoreboard.cpp
         src/systems/hotloader.h
         src/systems/hotloader.cpp
+        src/states/core/game_mode.h
+        src/states/core/game_manager.h
+        src/states/core/game_manager.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

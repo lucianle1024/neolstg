@@ -9,13 +9,7 @@
 #include "systems/hud.h"
 #include "systems/debug.h"
 #include "systems/game_settings.h"
-#include "states/core/game_state.hpp"
-#include "states/instances/playing.hpp"
-#include "states/instances/menu.hpp"
-#include "states/instances/pause.hpp"
-#include "states/instances/game_over.hpp"
-#include "states/instances/settings.hpp"
-#include "states/instances/scoreboard.hpp"
+#include "states/core/game_manager.h"
 
 int main() {
     constexpr int gameW = Config::CANVAS_W;
@@ -50,42 +44,27 @@ int main() {
 
     Debug debug;
 
-    Playing playing(assets, scoreSystem, debug, gameSettings);
-    Menu menu(assets);
-    Pause pause(assets);
-    GameOver gameOver(assets);
-    Settings settings(assets, gameSettings);
-    Scoreboard scoreboard(assets, scoreSystem);
-
-    StateManager sm;
-    sm.playing = &playing;
-    sm.menu = &menu;
-    sm.settings = &settings;
-    sm.pause = &pause;
-    sm.game_over = &gameOver;
-    sm.scoreboard = &scoreboard;
-
-    sm.SwitchState(sm.menu);
+    GameManager gm(assets, scoreSystem, debug, gameSettings);
 
     // Game loop
     Font customFont = assets.GetFont("custom_font_0");
-    while (!WindowShouldClose() && !sm.quit) {
+    while (!WindowShouldClose() && !gm.quit) {
         float dt = GetFrameTime();
 
         HandleDebugInput(debug);
 
         assets.UpdateBGM();
-        sm.Update(dt);
+        gm.Update(dt);
 
-        sm.DrawOffscreen();
+        gm.DrawOffscreen();
 
         // Draw into the canvas
         BeginTextureMode(canvas);
             ClearBackground(BLACK);
-            sm.Draw();
+            gm.Draw();
 
             AlwaysDrawHUD(customFont);
-            DrawDebugHUD(debug, assets, sm.GetCurrentState());
+            DrawDebugHUD(debug, assets, gm.GetCurrentModeName());
         EndTextureMode();
 
         // Scale canvas to fit the window

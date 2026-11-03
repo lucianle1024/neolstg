@@ -4,12 +4,14 @@
 
 #ifndef NEOLSTG_MENU_HPP
 #define NEOLSTG_MENU_HPP
-#include "../core/game_state.hpp"
+
 #include "../../systems/assets.h"
 #include <vector>
 #include <string>
 
-class Menu : public GameState {
+class GameManager;
+
+class Menu {
 private:
     Assets& assets;
 
@@ -25,9 +27,9 @@ private:
 public:
     Menu(Assets& a) : assets(a) {}
 
-    void Enter() override;
-    void Update(float dt, StateManager& sm) override;
-    void Draw() override;
+    void Enter();
+    void Update(float dt, GameManager& gm);
+    void Draw();
 };
 
 #endif //NEOLSTG_MENU_HPP

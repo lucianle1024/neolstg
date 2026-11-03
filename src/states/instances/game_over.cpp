@@ -2,11 +2,11 @@
 // Created by lucianle1024 on 14/9/26.
 //
 
-#include "game_over.hpp"
-#include "playing.hpp"
+#include "game_over.h"
+#include "playing.h"
 #include <raylib.h>
-#include "../../systems/config.h"
 #include "../core/state_shared.h"
+#include "../core/game_manager.h"
 
 using namespace StateShared;
 
@@ -15,16 +15,15 @@ void GameOver::Enter() {
     assets.StopBGM();
 }
 
-void GameOver::Update(float dt, StateManager& sm) {
+void GameOver::Update(float dt, GameManager& gm) {
     UpdateSelection(selectedIndex, options.size(), assets);
 
     if (IsKeyPressed(KEY_Z)) {
         if (selectedIndex == 0) {
-            sm.playing->Reset();
-            sm.SwitchState(sm.playing);
+            gm.RequestMode(GameMode::Playing);
         }
         else if (selectedIndex == options.size() - 1) {
-            sm.SwitchState(sm.menu);
+            gm.RequestMode(GameMode::Menu);
         }
     }
 }
@@ -39,7 +38,7 @@ void GameOver::Draw() {
     float titleY = 150.0f;
     float optionStartY = 200.0f;
     float itemSpacing = 32.0f;
-    float titleFontSize = 32.0f;
+    float titleFontSize = 16.0f;
     float optionFontSize = 16.0f;
 
     DrawOption(

@@ -2,13 +2,16 @@
 // Created by lucianle1024 on 3/9/26.
 //
 
-#include "playing.hpp"
+#include "playing.h"
+#include "../core/game_manager.h"
+#include "../core/state_shared.h"
 #include "../../systems/collision.h"
 #include "../../systems/hud.h"
 #include "../../entities/shot.h"
 #include <string>
 
 using namespace Collision;
+using namespace StateShared;
 
 void Playing::ClearAllPools() {
     enemyPool.count = 0;
@@ -69,8 +72,25 @@ void Playing::Enter() {
     //assets.PlayBGM("stage1");
 }
 
-void Playing::Update(float dt, StateManager& sm) {
+void Playing::Update(float dt, GameManager& gm) {
     // Stuff happens
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        if (subState == PlaySubState::Active) {
+            subState = PlaySubState::Paused;
+            pauseSelectedIndex = 0;
+            return;
+        }
+        else {
+            subState = PlaySubState::Active;
+            return;
+        }
+    }
+
+    if (subState == PlaySubState::Paused) {
+        UpdatePause(gm);
+        return;
+    }
+
     debug.hit = false;
 
 #ifndef NDEBUG
@@ -104,12 +124,7 @@ void Playing::Update(float dt, StateManager& sm) {
             player.score,
             "Stage " + std::to_string(currentStageIndex)
         );
-        sm.SwitchState(sm.game_over);
-        return;
-    }
-
-    if (IsKeyPressed(KEY_ESCAPE)) {
-        sm.PushState(sm.pause);
+        gm.RequestMode(GameMode::GameOver);
         return;
     }
 
@@ -142,6 +157,27 @@ void Playing::Update(float dt, StateManager& sm) {
     scoreSystem.CheckHighScore(player.score);
 
     script.Update();
+}
+
+void Playing::UpdatePause(GameManager &gm) {
+    UpdateSelection(pauseSelectedIndex, pauseOptions.size(), assets);
+
+    if (IsKeyPressed(KEY_Z)) {
+        if (pauseSelectedIndex == 0) {
+            // Resume
+            subState = PlaySubState::Active;
+        }
+        else if (pauseSelectedIndex == 1) {
+            // Restart
+            Reset();
+            subState = PlaySubState::Active;
+        }
+        else if (pauseSelectedIndex == 2) {
+            // Quit to Menu
+            subState = PlaySubState::Active;
+            gm.RequestMode(GameMode::Menu);
+        }
+    }
 }
 
 void Playing::DrawOffscreen() {
@@ -211,10 +247,45 @@ void Playing::Draw() {
         enemyBulletPool,
         player
     );
+
+    if (subState == PlaySubState::Paused) {
+        DrawPause();
+    }
+}
+
+void Playing::DrawPause() {
+    Font customFont = assets.GetFont("custom_font_0");
+    std::string title = "PAUSE";
+    auto titleColor = WHITE;
+    float centerX = Config::AREA_OFFSET_X + (Config::AREA_W / 2.0f);
+    float columnX = -1.0f;
+    float titleX = -1.0f;
+    float titleY = 150.0f;
+    float optionStartY = 200.0f;
+    float itemSpacing = 32.0f;
+    float titleFontSize = 16.0f;
+    float optionFontSize = 16.0f;
+
+    DrawOption(
+        customFont,
+        title,
+        titleColor,
+        pauseOptions,
+        pauseSelectedIndex,
+        centerX,
+        columnX,
+        titleX,
+        titleY,
+        optionStartY,
+        itemSpacing,
+        titleFontSize,
+        optionFontSize
+    );
 }
 
 void Playing::Exit() {
     // Unload stuff to free memory
     UnloadBG(bg);
     ClearAllPools();
+    assets.StopBGM();
 }

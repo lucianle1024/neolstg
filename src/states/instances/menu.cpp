@@ -3,7 +3,8 @@
 //
 
 #include <raylib.h>
-#include "menu.hpp"
+#include "menu.h"
+#include "../core/game_manager.h"
 #include "../core/state_shared.h"
 #include "../../systems/config.h"
 
@@ -13,24 +14,24 @@ void Menu::Enter() {
     assets.PlayBGM("menu");
 }
 
-void Menu::Update(float dt, StateManager& sm) {
+void Menu::Update(float dt, GameManager& gm) {
     UpdateSelection(selectedIndex, options.size(), assets);
 
     if (IsKeyPressed(KEY_Z)) {
         if (selectedIndex == 0) {
             // Start Game
-            sm.SwitchState(sm.playing);
+            gm.RequestMode(GameMode::Playing);
         }
         else if (selectedIndex == 1) {
             assets.PlaySFX("ok");
-            sm.PushState(sm.scoreboard);
+            gm.RequestMode(GameMode::Scoreboard);
         }
         else if (selectedIndex == 2) {
-            sm.PushState(sm.settings);
+            gm.RequestMode(GameMode::Settings);
         }
         else if (selectedIndex == options.size() - 1) {
             // Final option: Quit
-            sm.quit = true;
+            gm.RequestMode(GameMode::Quit);
         }
     }
 }

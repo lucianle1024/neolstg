@@ -4,17 +4,18 @@
 
 #include <raylib.h>
 #include <string>
-#include "scoreboard.hpp"
+#include "scoreboard.h"
+#include "../core/game_manager.h"
 #include "../../systems/config.h"
 
 void Scoreboard::Enter() {
     scoreSystem.Load();
 }
 
-void Scoreboard::Update(float dt, StateManager& sm) {
+void Scoreboard::Update(float dt, GameManager& gm) {
     if (IsKeyPressed(KEY_Z) || IsKeyPressed(KEY_X) || IsKeyPressed(KEY_ESCAPE)) {
         assets.PlaySFX("cancel");
-        sm.PopState();
+        gm.RequestMode(GameMode::Menu);
     }
 }
 

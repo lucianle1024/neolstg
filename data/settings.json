@@ -1,6 +1,6 @@
 {
-    "bombStock": 5,
+    "bombStock": 3,
     "difficulty": 1,
-    "liveStock": 5,
+    "liveStock": 1,
     "windowIndex": 2
 }
