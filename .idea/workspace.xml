@@ -7,7 +7,8 @@
     <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="3" type="long" />
     <option name="/Default/Environment/UserInterface/HierarchyView/ViewStyle/@EntryValue" value="SuperTypes" type="string" />
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
-    <option name="/Default/Housekeeping/RefactoringsMru/RenameRefactoring/DoRenameType/@EntryValue" value="false" type="bool" />
+    <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
   </component>
   <component name="CMakePresetLoader">{
   &quot;useNewFormat&quot;: true
@@ -20,39 +21,9 @@
   </component>
   <component name="CMakeRunConfigurationManager">
     <generated>
-      <config projectName="neolstg" targetName="Continuous" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ExperimentalUpdate" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ContinuousTest" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ExperimentalMemCheck" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ContinuousConfigure" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="NightlyMemCheck" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="NightlyMemoryCheck" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ContinuousMemCheck" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="Experimental" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="update_mappings" folderName="GLFW3" />
-      <config projectName="neolstg" targetName="NightlyConfigure" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="NightlyCoverage" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ExperimentalConfigure" folderName="CTestDashboardTargets" />
       <config projectName="neolstg" targetName="uninstall" />
       <config projectName="neolstg" targetName="raylib" />
-      <config projectName="neolstg" targetName="NightlyUpdate" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ContinuousCoverage" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="glfw" folderName="GLFW3" />
-      <config projectName="neolstg" targetName="ExperimentalTest" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ContinuousUpdate" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ExperimentalCoverage" folderName="CTestDashboardTargets" />
       <config projectName="neolstg" targetName="neolstg" />
-      <config projectName="neolstg" targetName="NightlyStart" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ContinuousSubmit" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ExperimentalStart" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="NightlyBuild" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ExperimentalBuild" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="Nightly" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="NightlyTest" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ExperimentalSubmit" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="NightlySubmit" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ContinuousBuild" folderName="CTestDashboardTargets" />
-      <config projectName="neolstg" targetName="ContinuousStart" folderName="CTestDashboardTargets" />
     </generated>
   </component>
   <component name="CMakeSettings">
@@ -62,27 +33,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/states/core/game_manager.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/states/core/game_manager.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/states/core/game_mode.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/score.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/score.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/settings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/core/game_state.cpp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/core/game_state.hpp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/game_over.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/game_over.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/game_over.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/game_over.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/menu.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/menu.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/menu.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/menu.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/pause.cpp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/pause.hpp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/playing.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/playing.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/playing.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/playing.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/scoreboard.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/scoreboard.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/scoreboard.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/scoreboard.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/settings.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/settings.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/settings.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/settings.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,7 +66,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/lucianle1024/neolstg.git&quot;,
-    &quot;accountId&quot;: &quot;7439e888-6a2f-48b2-9df5-84006770b5f9&quot;
+    &quot;accountId&quot;: &quot;59797c71-d712-482b-a2d8-724753ad742b&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -217,6 +171,7 @@
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/home/lucianle1024/CLionProjects/neolstg/CMakeLists.txt&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
@@ -240,11 +195,6 @@
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.neolstg">
-    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
-      <method v="2">
-        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="Continuous" type="CMakeRunConfiguration" factoryName="Application" folderName="CTestDashboardTargets" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="neolstg" TARGET_NAME="Continuous" CONFIG_NAME="Debug">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -442,8 +392,8 @@
       <item itemvalue="CMake Application.glfw" />
       <item itemvalue="CMake Application.update_mappings" />
       <item itemvalue="CMake Application.neolstg" />
-      <item itemvalue="CMake Application.raylib" />
       <item itemvalue="CMake Application.uninstall" />
+      <item itemvalue="CMake Application.raylib" />
     </list>
   </component>
   <component name="SelectedDebugProfileService">{
@@ -453,10 +403,10 @@
         &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.neolstg&quot;,
         &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      &quot;second&quot;: &quot;0748a255-8566-43eb-9298-da43cc8678c4&quot;
+      &quot;second&quot;: &quot;cb9f50e8-ac71-4a8e-9291-16a9116d4ac1&quot;
     }
   ],
-  &quot;modificationCount&quot;: 11
+  &quot;modificationCount&quot;: 17
 }</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">

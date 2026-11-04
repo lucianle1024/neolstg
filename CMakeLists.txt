@@ -1,4 +1,4 @@
-    cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 project(neolstg C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -15,8 +15,46 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(raylib)
 
 # LuaJIT
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(LUAJIT REQUIRED luajit)
+find_package(PkgConfig QUIET)
+if (PKG_CONFIG_FOUND)
+    pkg_check_modules(LUAJIT luajit)
+endif()
+
+if (NOT LUAJIT_FOUND)
+    find_path(LUAJIT_INCLUDE_DIRS
+        NAMES lua.hpp lua.h
+        PATHS
+            "$ENV{LUAJIT_DIR}"
+            "$ENV{USERPROFILE}/scoop/apps/luajit/current"
+            "C:/msys64/mingw64"
+        PATH_SUFFIXES
+            include/luajit-2.1
+            include/luajit-2.0
+            include/lua5.1
+            include/lua
+            include
+    )
+
+    find_library(LUAJIT_LIBRARIES
+        NAMES luajit-5.1 luajit lua51 libluajit-5.1
+        PATHS
+            "$ENV{LUAJIT_DIR}"
+            "$ENV{USERPROFILE}/scoop/apps/luajit/current"
+            "C:/msys64/mingw64"
+        PATH_SUFFIXES
+            lib
+            bin
+    )
+
+    if (LUAJIT_INCLUDE_DIRS AND LUAJIT_LIBRARIES)
+        set(LUAJIT_FOUND TRUE)
+        message(STATUS "Found LuaJIT: ${LUAJIT_LIBRARIES} (includes: ${LUAJIT_INCLUDE_DIRS})")
+    endif()
+endif()
+
+if (NOT LUAJIT_FOUND)
+    message(FATAL_ERROR "Could NOT find LuaJIT. Please install LuaJIT or set LUAJIT_DIR.")
+endif()
 
 # sol2
 FetchContent_Declare(
@@ -28,9 +66,9 @@ FetchContent_MakeAvailable(sol2)
 
 # nlohmann_json
 FetchContent_Declare(
-        nlohmann_json
-        GIT_REPOSITORY https://github.com/nlohmann/json.git
-        GIT_TAG v3.11.3
+    nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.11.3
 )
 FetchContent_MakeAvailable(nlohmann_json)
 
@@ -101,3 +139,24 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
         nlohmann_json::nlohmann_json
         ${LUAJIT_LIBRARIES}
 )
+
+if (WIN32)
+    find_file(LUAJIT_DLL
+        NAMES lua51.dll luajit.dll
+        PATHS
+            "$ENV{LUAJIT_DIR}"
+            "$ENV{USERPROFILE}/scoop/apps/luajit/current"
+            "C:/msys64/mingw64"
+        PATH_SUFFIXES
+            bin
+            lib
+    )
+    if (LUAJIT_DLL)
+        add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${LUAJIT_DLL}"
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
+            COMMENT "Copying LuaJIT DLL to build directory"
+        )
+    endif()
+endif()
