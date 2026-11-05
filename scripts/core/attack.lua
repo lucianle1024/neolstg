@@ -8,17 +8,58 @@ local lume = require("scripts.libraries.lume")
 
 local attack = {}
 
-function attack.aim(args) -- x, y, speed, frame, type
+function attack.aim(args) -- x, y, speed, frame, type, offset
     local px, py = get_player_pos()
-    local angle = lume.angle(args.x, args.y, px, py)
+
+    local base_angle = lume.angle(args.x, args.y, px, py)
+    local angle = base_angle + (args.offset or 0)
+
     local vx, vy = lume.vector(angle, args.speed)
     spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
 end
 
-function attack.ring(args) -- x, y, count, speed, frame, type
+function attack.ring(args) -- x, y, count, speed, frame, type, offset
     local step = (2 * math.pi) / args.count
+    local offset = args.offset or 0
+
     for i = 0, args.count - 1 do
-        local vx, vy = lume.vector(i * step, args.speed)
+        local angle = offset + (i * step)
+        local vx, vy = lume.vector(angle, args.speed)
+        spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
+    end
+end
+
+function attack.fan(args) -- x, y, count, spread, speed, angle, frame, type, offset
+    local px, py = get_player_pos()
+
+    local base_angle = args.angle or lume.angle(args.x, args.y, px, py)
+    local center_angle = base_angle + (args.offset or 0)
+
+    if args.count <= 1 then
+        local vx, vy = lume.vector(center_angle, args.speed)
+        spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
+        return
+    end
+
+    local step = args.spread / (args.count - 1)
+    local start_angle = center_angle - (args.spread / 2)
+
+    for i = 0, args.count - 1 do
+        local angle = start_angle + (i * step)
+        local vx, vy = lume.vector(angle, args.speed)
+        spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
+    end
+end
+
+function attack.line(args) -- x, y, count, base_speed, speed_step, angle, frame, type, offset
+    local px, py = get_player_pos()
+
+    local base_angle = args.angle or lume.angle(args.x, args.y, px, py)
+    local angle = base_angle + (args.offset or 0)
+
+    for i = 0, args.count - 1 do
+        local speed = args.base_speed + (i * args.speed_step)
+        local vx, vy = lume.vector(angle, speed)
         spawn_bullet(args.x, args.y, vx, vy, args.frame, args.type)
     end
 end

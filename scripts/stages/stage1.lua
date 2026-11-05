@@ -2,63 +2,87 @@ local event = require("scripts.core.event")
 local attack = require("scripts.core.attack")
 local move = require("scripts.core.move")
 local drop = require("scripts.core.drop")
+local lume = require("scripts.libraries.lume")
 
---print("Executing Stage")
-
-play_bgm("stage1")
+--play_bgm("stage1")
 event.set_bg("stage1_bg", 60.0, {loop = true})
 
-local function test_attack(id)
-    --event.async(id, function(enemy_id)
-    --    move.steer(enemy_id, math.rad(90), 4, 0, 20)
-    --    move.steer(enemy_id, math.rad(90), 4, math.rad(-1.5), 45)
-    --    move.steer(enemy_id, math.rad(0), 4, 0, 180)
-    --end)
+local function test_pattern(id)
+    local home_x, home_y = get_enemy_pos(id)
+    local leash_x = 60
+    local leash_y = 10
 
-    for _ = 1, 15 do
-        local ex, ey = get_enemy_pos(id)
-        if ex < -100 then break end
+    while is_enemy_alive(id) do
+        local target_x = home_x + lume.random(-leash_x, leash_x)
+        local target_y = home_y + lume.random(-leash_y, leash_y)
 
-        play_sfx("enemy_shoot_test")
-        attack.aim({
-            x = ex,
-            y = ey,
-            speed = 200,
-            frame = 0,
-            type = 0
+        if target_x < -100 then break end
+
+        local angle = 0
+        local spin_speed = 0.2
+
+        move.to_pos({
+            id = id,
+            frame_time = 30,
+            smooth = false,
+            target_x = target_x,
+            target_y = target_y
         })
 
-        event.wait(20)
+        for _ = 1, 2 do
+            for _ = 1, 10 do
+                play_sfx("enemy_shoot_test")
+                attack.ring({
+                    x = target_x,
+                    y = target_y,
+                    speed = 200,
+                    frame = 0,
+                    type = 0,
+                    offset = angle,
+                    count = 8
+                })
+
+                angle = angle + spin_speed
+                event.wait(4)
+            end
+
+            event.wait(0.1)
+            spin_speed = -spin_speed
+        end
+
+        event.wait(10)
+        for _ = 1, 10 do
+            play_sfx("enemy_shoot_test")
+            attack.ring({
+                x = target_x,
+                y = target_y,
+                speed = 300,
+                frame = 0,
+                type = 0,
+                offset = lume.random(0, 100),
+                count = 16
+            })
+
+            event.wait(10)
+        end
+
+        event.wait(60)
     end
-
-    event.wait(0)
-
-    --move.to_pos(id, -50, -50, 120)
 end
-
---for i = 1, 3 do
---    local x = 100
---    local y = -50 - i * 15
---    event.spawn(1, 1, x, y, 0, 0, test_attack)
---end
 
 local test_entity = event.spawn({
     type = 1,
     hp = 10,
     x = 200,
-    y = 150,
+    y = 50,
     vx = 0,
     vy = 0,
-    script_func = test_attack
+    script_func = test_pattern
 })
-
---print("Spawned enemy ID: " .. tostring(test_entity))
 
 drop.assign(test_entity, {item_type = 2})
 
 event.wait_ex(60 * 2)
-
---set_bg_speed(0)
 
 event.wait_until_clear(test_entity)
 
