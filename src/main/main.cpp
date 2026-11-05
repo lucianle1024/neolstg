@@ -4,12 +4,12 @@
 #include <string>
 #include <algorithm>
 
-#include "systems/config.h"
-#include "systems/assets.h"
-#include "systems/hud.h"
-#include "systems/debug.h"
-#include "systems/game_settings.h"
-#include "states/core/game_manager.h"
+#include "../systems/config.h"
+#include "../systems/assets.h"
+#include "../systems/hud.h"
+#include "../systems/debug.h"
+#include "../systems/game_settings.h"
+#include "../states/core/game_manager.h"
 
 int main() {
     constexpr int gameW = Config::CANVAS_W;

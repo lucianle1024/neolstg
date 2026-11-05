@@ -94,7 +94,7 @@ add_executable(${PROJECT_NAME}
         src/entity_data/player_data.h
         src/entity_data/shot_data.h
         src/entity_data/vfx_data.h
-        src/main.cpp
+        src/main/main.cpp
         src/states/instances/game_over.cpp
         src/states/instances/game_over.h
         src/states/instances/playing.cpp
