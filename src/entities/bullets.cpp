@@ -29,7 +29,7 @@ static const BulletSpriteInfo playerBulletTable[] = {
 static const BulletSpriteInfo enemyBulletTable[] = {
     {
         .srcX = 0,
-        .srcY = 23,
+        .srcY = 96,
         .frameW = 16, 
         .frameH = 16,
         .hitboxR = 4.0f,

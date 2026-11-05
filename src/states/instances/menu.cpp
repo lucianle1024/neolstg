@@ -11,7 +11,7 @@
 using namespace StateShared;
 
 void Menu::Enter() {
-    assets.PlayBGM("menu");
+    //assets.PlayBGM("menu");
 }
 
 void Menu::Update(float dt, GameManager& gm) {

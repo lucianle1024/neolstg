@@ -191,15 +191,16 @@ void Playing::DrawOffscreen() {
 
         DrawBG(bg);
 
-        DrawEnemy(enemyPool, enemySheet, flash);
-        DrawBullets(enemyBulletPool, objectsSheet, BulletOwner::Enemy);
-        DrawVFX(vfxPool, objectsSheet, playerSheet);
-
         DrawBomb(bomb);
 
         DrawBullets(playerBulletPool, objectsSheet, BulletOwner::Player);
         DrawPlayer(player, playerSheet);
         DrawShot(player, objectsSheet);
+
+
+        DrawEnemy(enemyPool, enemySheet, flash);
+        DrawBullets(enemyBulletPool, objectsSheet, BulletOwner::Enemy);
+        DrawVFX(vfxPool, objectsSheet, playerSheet);
 
         DrawItem(itemPool, objectsSheet);
 
