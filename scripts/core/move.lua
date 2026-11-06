@@ -9,42 +9,41 @@ local lume = require("scripts.libraries.lume")
 local move = {}
 
 function move.to_pos(args) -- id, frame_time, smooth, target_x, target_y
+    if not is_enemy_alive(args.id) then return end
+
     local start_x, start_y = get_enemy_pos(args.id)
-    if start_x < -100 then return end -- Cancel if enemy is dead
 
     for i = 1, args.frame_time do
-        -- Check if enemy died during movement
-        local current_x = get_enemy_pos(args.id)
-        if current_x < -100 then return end
+        if not is_enemy_alive(args.id) then return end
 
         -- "t" goes from 0.0 to 1.0 over the duration of the movement
         local t = i / args.frame_time
-
-        local percent = t
-
         if args.smooth then
-            percent = lume.smooth(0.0, 1.0, t)
+            t = lume.smooth(0.0, 1.0, t)
         end
 
-        local new_x = lume.lerp(start_x, args.target_x, percent)
-        local new_y = lume.lerp(start_y, args.target_y, percent)
+        local new_x = lume.lerp(start_x, args.target_x, t)
+        local new_y = lume.lerp(start_y, args.target_y, t)
 
         set_enemy_pos(args.id, new_x, new_y)
 
-        -- wait for the next frame
         coroutine.yield()
     end
 end
 
 function move.steer(args) -- frame_time, id, angle, turn_speed, speed
+    if not is_enemy_alive(args.id) then return args.angle end
+
+    local current_angle = args.angle
+
     for _ = 1, args.frame_time do
-        local ex, ey = get_enemy_pos(args.id)
-        if ex < -100 then return end
+        if not is_enemy_alive(args.id) then return current_angle end
 
         -- Turn
-        args.angle = args.angle + args.turn_speed
+        current_angle = current_angle + args.turn_speed
 
-        local vx, vy = lume.vector(args.angle, args.speed)
+        local ex, ey = get_enemy_pos(args.id)
+        local vx, vy = lume.vector(current_angle, args.speed)
 
         local new_x = ex + vx
         local new_y = ey + vy
@@ -53,34 +52,46 @@ function move.steer(args) -- frame_time, id, angle, turn_speed, speed
 
         coroutine.yield()
     end
+
+    return current_angle
 end
 
+function move.fly_dir(args) -- id, frame_time, angle, speed
+    if not is_enemy_alive(args.id) then return end
 
-function move.curve(id, cx, cy, target_x, target_y, frames) -- wip
-    local start_x, start_y = get_enemy_pos(id)
-    if start_x < -100 then return end
+    local vx, vy = lume.vector(args.angle, args.speed)
 
-    for i = 1, frames do
-        local current_x = get_enemy_pos(id)
-        if current_x < -100 then return end
+    for _ = 1, args.frame_time do
+        if not is_enemy_alive(args.id) then return end
 
-        local t = i / frames
-
-        -- Calculate the inverse of t
-        local u = 1.0 - t
-
-        -- Pre-calculate the squared parts of the formula
-        local uu = u * u
-        local tt = t * t
-
-        -- The Quadratic Bezier Curve Formula
-        local new_x = (uu * start_x) + (2 * u * t * cx) + (tt * target_x)
-        local new_y = (uu * start_y) + (2 * u * t * cy) + (tt * target_y)
-
-        set_enemy_pos(id, new_x, new_y)
+        local ex, ey = get_enemy_pos(args.id)
+        set_enemy_pos(args.id, ex + vx, ey + vy)
 
         coroutine.yield()
     end
+end
+
+function move.hover(args) -- id, frame_time, amplitude, speed
+    if not is_enemy_alive(args.id) then return end
+
+    local anchor_x, anchor_y = get_enemy_pos(args.id)
+    local amplitude = args.amplitude or 6   -- How many pixels to bob up and down
+    local wave_speed = args.speed or 0.08   -- How fast it bobs
+
+    for frame = 1, args.frame_time do
+        if not is_enemy_alive(args.id) then return end
+
+        -- math.sin produces a smooth wave between -1.0 and 1.0
+        local offset_y = math.sin(frame * wave_speed) * amplitude
+
+        -- Bob vertically around the anchor point
+        set_enemy_pos(args.id, anchor_x, anchor_y + offset_y)
+
+        coroutine.yield()
+    end
+
+    -- Snap back to exact anchor position when hovering finishes
+    set_enemy_pos(args.id, anchor_x, anchor_y)
 end
 
 return move
