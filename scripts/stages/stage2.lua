@@ -9,7 +9,7 @@ local attack = require("scripts.core.attack")
 local move = require("scripts.core.move")
 local drop = require("scripts.core.drop")
 
-play_bgm("stage2")
+--play_bgm("stage2")
 
 local test_entity = event.spawn({
     type = 1,

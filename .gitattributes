@@ -3,3 +3,4 @@
 
 scripts/libraries/** linguist-vendored
 scripts/stages/** linguist-vendored
+scripts/patterns/** linguist-vendored

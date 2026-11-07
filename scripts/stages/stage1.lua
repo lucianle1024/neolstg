@@ -3,6 +3,7 @@ local attack = require("scripts.core.attack")
 local move = require("scripts.core.move")
 local drop = require("scripts.core.drop")
 local lume = require("scripts.libraries.lume")
+local deploy = require("scripts.patterns.sample")
 
 --play_bgm("stage1")
 event.set_bg("stage1_bg", 60.0, {loop = true})
@@ -18,9 +19,6 @@ local function test_pattern(id)
 
         if target_x < -100 then break end
 
-        local angle = 0
-        local spin_speed = 0.2
-
         move.to_pos({
             id = id,
             frame_time = 30,
@@ -29,44 +27,13 @@ local function test_pattern(id)
             target_y = target_y
         })
 
-        for _ = 1, 2 do
-            for _ = 1, 10 do
-                play_sfx("enemy_shoot_test")
-                attack.ring({
-                    x = target_x,
-                    y = target_y,
-                    speed = 200,
-                    frame = 0,
-                    type = 0,
-                    offset = angle,
-                    count = 8
-                })
-
-                angle = angle + spin_speed
-                event.wait(4)
-            end
-
-            event.wait(0.1)
-            spin_speed = -spin_speed
-        end
-
-        event.wait(10)
-        for _ = 1, 10 do
-            play_sfx("enemy_shoot_test")
-            attack.ring({
-                x = target_x,
-                y = target_y,
-                speed = 300,
-                frame = 0,
-                type = 0,
-                offset = lume.random(0, 100),
-                count = 16
-            })
-
-            event.wait(10)
-        end
-
-        event.wait(60)
+        deploy.test_attack00({
+            id = id,
+            waves = 40,
+            arms = 4,
+            speed = 180,
+            rot_speed = 0.15
+        })
     end
 end
 
@@ -86,4 +53,4 @@ event.wait_ex(60 * 2)
 
 event.wait_until_clear(test_entity)
 
-finish_stage()
+--finish_stage()

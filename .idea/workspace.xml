@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="BackendCodeEditorMiscSettings">
-    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="3" type="long" />
+    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="5" type="long" />
     <option name="/Default/Environment/UserInterface/HierarchyView/ViewStyle/@EntryValue" value="SuperTypes" type="string" />
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
     <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
@@ -33,9 +33,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/scripts/patterns/draft.lua" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/patterns/sample.lua" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/.gitattributes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/settings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/core/attack.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/core/attack.lua" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/stages/stage1.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage1.lua" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/stages/stage2.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage2.lua" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -78,60 +82,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000006696915034" />
-      <entry key="S2" value="1.028606826479453" />
-      <entry key="S5" value="1.2451301683971994" />
-      <entry key="S10" value="1.6580753968559612" />
-      <entry key="S30" value="3.9667074075018998" />
-      <entry key="S60" value="6.056336359272227" />
-      <entry key="M2" value="7.7499192942652035" />
-      <entry key="M5" value="10.286975268307467" />
-      <entry key="M10" value="15.44159467898015" />
-      <entry key="M15" value="20.946805635521525" />
-      <entry key="M30" value="33.727428040121545" />
-      <entry key="H1" value="51.332491419735504" />
-      <entry key="H2" value="96.6475709510456" />
-      <entry key="H4" value="241.45599416607826" />
-      <entry key="D1" value="996.9666919773988" />
-      <entry key="W1" value="1350.7323451901666" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000000002" />
+      <entry key="S10" value="1.0000000266038376" />
+      <entry key="S30" value="1.0100048405516948" />
+      <entry key="S60" value="1.304158522169467" />
+      <entry key="M2" value="2.7367694891263157" />
+      <entry key="M5" value="6.655430844821907" />
+      <entry key="M10" value="12.449358360825604" />
+      <entry key="M15" value="18.15973077395755" />
+      <entry key="M30" value="31.526678847784286" />
+      <entry key="H1" value="49.836047776562786" />
+      <entry key="H2" value="95.26815922770852" />
+      <entry key="H4" value="239.4652125995796" />
+      <entry key="D1" value="995.8978430957127" />
+      <entry key="W1" value="1351.3315652805031" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="3.625636393430806E-108" />
-      <entry key="MS500" value="3.249951272456664E-22" />
-      <entry key="S2" value="4.245894632574403E-6" />
-      <entry key="S5" value="0.00709884485767802" />
-      <entry key="S10" value="0.08425464294433878" />
-      <entry key="S30" value="0.43839401269032063" />
-      <entry key="S60" value="0.6621194362394327" />
-      <entry key="M2" value="0.8161844474485145" />
-      <entry key="M5" value="1.017241017119308" />
-      <entry key="M10" value="1.3361678838626705" />
-      <entry key="M15" value="1.6006436543882063" />
-      <entry key="M30" value="2.0801888887729714" />
-      <entry key="H1" value="2.4977094918848017" />
-      <entry key="H2" value="3.044792634339886" />
-      <entry key="H4" value="4.606048067783686" />
-      <entry key="D1" value="12.63606940106503" />
-      <entry key="W1" value="16.26656307534354" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.1560150826354826E-178" />
+      <entry key="S2" value="4.5151198080917897E-45" />
+      <entry key="S5" value="1.8275434515081012E-18" />
+      <entry key="S10" value="1.3518666544848647E-9" />
+      <entry key="S30" value="0.0011057186087104294" />
+      <entry key="S60" value="0.03325265594239004" />
+      <entry key="M2" value="0.18290825904173513" />
+      <entry key="M5" value="0.5592446831828618" />
+      <entry key="M10" value="0.9907179440083647" />
+      <entry key="M15" value="1.3112555036920464" />
+      <entry key="M30" value="1.8827779596701475" />
+      <entry key="H1" value="2.376238844132242" />
+      <entry key="H2" value="2.9698314613069043" />
+      <entry key="H4" value="4.548995503389451" />
+      <entry key="D1" value="12.609847744654974" />
+      <entry key="W1" value="16.26173657385116" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.391162835905581E-4" />
-      <entry key="MS500" value="0.18867835485135354" />
-      <entry key="S2" value="0.6772319069591256" />
-      <entry key="S5" value="1.056581279444086" />
-      <entry key="S10" value="1.6001301914328858" />
-      <entry key="S30" value="4.292009248311167" />
-      <entry key="S60" value="6.634880143046157" />
-      <entry key="M2" value="8.51343445506213" />
-      <entry key="M5" value="11.274511674506776" />
-      <entry key="M10" value="16.75426933502303" />
-      <entry key="M15" value="22.526386719100827" />
-      <entry key="M30" value="35.79142847019347" />
-      <entry key="H1" value="53.818868362930786" />
-      <entry key="H2" value="99.68343031698234" />
-      <entry key="H4" value="246.0524740415568" />
-      <entry key="D1" value="1009.5968068269833" />
-      <entry key="W1" value="1366.9977727993137" />
+      <entry key="MS100" value="0.24655817612333977" />
+      <entry key="MS500" value="0.7557599641581133" />
+      <entry key="S2" value="0.9323864864368325" />
+      <entry key="S5" value="0.9723853075802483" />
+      <entry key="S10" value="0.9860960187600977" />
+      <entry key="S30" value="1.0061690011631983" />
+      <entry key="S60" value="1.3308830055762855" />
+      <entry key="M2" value="2.906708358256346" />
+      <entry key="M5" value="7.1978783280539576" />
+      <entry key="M10" value="13.422423632735676" />
+      <entry key="M15" value="19.45357615051795" />
+      <entry key="M30" value="33.39472685780238" />
+      <entry key="H1" value="52.201466313265925" />
+      <entry key="H2" value="98.22925790648246" />
+      <entry key="H4" value="244.00474870329123" />
+      <entry key="D1" value="1008.5017470248844" />
+      <entry key="W1" value="1367.5921664935581" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -159,6 +163,7 @@
   &quot;keyToString&quot;: {
     &quot;CMake Application.neolstg.executor&quot;: &quot;Run&quot;,
     &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
@@ -406,12 +411,12 @@
     {
       &quot;first&quot;: {
         &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.neolstg&quot;,
-        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
+        &quot;cmake&quot;: null
       },
-      &quot;second&quot;: &quot;cb9f50e8-ac71-4a8e-9291-16a9116d4ac1&quot;
+      &quot;second&quot;: &quot;0748a255-8566-43eb-9298-da43cc8678c4&quot;
     }
   ],
-  &quot;modificationCount&quot;: 17
+  &quot;modificationCount&quot;: 21
 }</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
