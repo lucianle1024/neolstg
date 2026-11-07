@@ -10,21 +10,22 @@ local event = require("scripts.core.event")
 
 local sample = {}
 
-function sample.test_attack00(args) --id, waves, arms, speed, rot_speed
+function sample.test_attack00(args) --id, waves, arms, speed, frame, type, rot_speed
     local angle = 0
 
     for _ = 1, args.waves do
         local ex, ey = get_enemy_pos(args.id)
         if ex < -100 then break end
 
+        play_sfx("enemy_shoot_test")
         attack.ring({
             x = ex,
             y = ey,
             count = args.arms,
             speed = args.speed,
             offset = angle,
-            frame = 0,
-            type = 0
+            frame = args.frame,
+            type = args.type
         })
 
         angle = angle + args.rot_speed

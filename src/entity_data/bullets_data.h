@@ -20,8 +20,8 @@ struct BulletPool {
     float vx[MAX] = {};
     float vy[MAX] = {};
     float radius[MAX] = {};
-    int frame[MAX] = {};
-    int type[MAX] = {};
+    int frame[MAX] = {};    // horizontal sprite index
+    int type[MAX] = {};     // properties
 };
 
 struct BulletSpriteInfo {

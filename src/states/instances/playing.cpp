@@ -57,7 +57,7 @@ void Playing::Reset() {
     player.x = Config::AREA_W / 2.0f;
     player.y = Config::PLAYER_SPAWN_Y;
     player.lives = gameSettings.liveStock;
-    player.power = 29;
+    player.power = 39;
     player.bombs = gameSettings.bombStock;
     player.shotType = ShotType::Forward;
 

@@ -3,6 +3,7 @@
 //
 
 #include "bullets.h"
+#include <cmath>
 
 static const BulletSpriteInfo playerBulletTable[] = {
     // 0. Player shot
@@ -31,6 +32,15 @@ static const BulletSpriteInfo enemyBulletTable[] = {
         .srcX = 0,
         .srcY = 96,
         .frameW = 16, 
+        .frameH = 16,
+        .hitboxR = 4.0f,
+        .damage = 1
+    },
+
+    {
+        .srcX = 0,
+        .srcY = 48,
+        .frameW = 16,
         .frameH = 16,
         .hitboxR = 4.0f,
         .damage = 1
@@ -105,13 +115,23 @@ void DrawBullets(const BulletPool& pool, Texture2D& sheet, BulletOwner owner) {
         };
 
         Rectangle dst = {
-            .x = pool.x[i] - bulletProps.frameW / 2.0f,
-            .y = pool.y[i] - bulletProps.frameH / 2.0f,
+            .x = pool.x[i],
+            .y = pool.y[i],
             .width = bulletProps.frameW,
             .height = bulletProps.frameH
         };
 
-        DrawTexturePro(sheet, src, dst, {0, 0}, 0.0f, WHITE);
+        Vector2 origin = {
+            bulletProps.frameW / 2.0f,
+            bulletProps.frameH / 2.0f
+        };
+
+        float rotation = 0.0f;
+        if (pool.vx[i] != 0.0f || pool.vy[i] != 0.0f) {
+            rotation = std::atan2(pool.vy[i], pool.vx[i]) * RAD2DEG + 90.0f;
+        }
+
+        DrawTexturePro(sheet, src, dst, origin, rotation, WHITE);
     }
 }
 
