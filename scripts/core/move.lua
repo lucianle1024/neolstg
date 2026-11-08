@@ -43,7 +43,8 @@ function move.steer(args) -- frame_time, id, angle, turn_speed, speed
         current_angle = current_angle + args.turn_speed
 
         local ex, ey = get_enemy_pos(args.id)
-        local vx, vy = lume.vector(current_angle, args.speed)
+        local vx = math.cos(current_angle) * args.speed
+        local vy = math.sin(current_angle) * args.speed
 
         local new_x = ex + vx
         local new_y = ey + vy
@@ -59,7 +60,8 @@ end
 function move.fly_dir(args) -- id, frame_time, angle, speed
     if not is_enemy_alive(args.id) then return end
 
-    local vx, vy = lume.vector(args.angle, args.speed)
+    local vx = math.cos(args.angle) * args.speed
+    local vy = math.sin(args.angle) * args.speed
 
     for _ = 1, args.frame_time do
         if not is_enemy_alive(args.id) then return end

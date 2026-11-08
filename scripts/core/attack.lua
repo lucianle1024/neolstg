@@ -4,8 +4,6 @@
 --- DateTime: 30/8/26 13:29
 ---
 
-local lume = require("scripts.libraries.lume")
-
 local attack = {}
 
 local function parse_step(c)
@@ -56,9 +54,10 @@ end
 
 function attack.aim(args) -- x, y, speed, frame, type, offset, angle
     local px, py = get_player_pos()
-    local base_angle = lume.angle(args.x, args.y, px, py)
+    local base_angle = math.atan2(py - args.y, px - args.x)
     local angle = base_angle + (args.offset or 0)
-    local vx, vy = lume.vector(angle, args.speed)
+    local vx = math.cos(angle) * args.speed
+    local vy = math.sin(angle) * args.speed
 
     fire_bullet(args, args.x, args.y, vx, vy)
 end
@@ -70,7 +69,8 @@ function attack.ring(args) -- x, y, count, speed, frame, type, offset, angle
 
     for i = 0, args.count - 1 do
         local angle = offset + (i * step)
-        local vx, vy = lume.vector(angle, args.speed)
+        local vx = math.cos(angle) * args.speed
+        local vy = math.sin(angle) * args.speed
 
         fire_bullet(args, args.x, args.y, vx, vy)
     end
@@ -79,11 +79,12 @@ end
 function attack.fan(args) -- x, y, count, spread, speed, angle, frame, type, offset
     local px, py = get_player_pos()
 
-    local base_angle = args.angle or lume.angle(args.x, args.y, px, py)
+    local base_angle = args.angle or math.atan2(py - args.y, px - args.x)
     local center_angle = base_angle + (args.offset or 0)
 
     if args.count <= 1 then
-        local vx, vy = lume.vector(center_angle, args.speed)
+        local vx = math.cos(center_angle) * args.speed
+        local vy = math.sin(center_angle) * args.speed
 
         fire_bullet(args, args.x, args.y, vx, vy)
         return
@@ -94,7 +95,8 @@ function attack.fan(args) -- x, y, count, spread, speed, angle, frame, type, off
 
     for i = 0, args.count - 1 do
         local angle = start_angle + (i * step)
-        local vx, vy = lume.vector(angle, args.speed)
+        local vx = math.cos(angle) * args.speed
+        local vy = math.sin(angle) * args.speed
 
         fire_bullet(args, args.x, args.y, vx, vy)
     end
@@ -103,12 +105,13 @@ end
 function attack.line(args) -- x, y, count, base_speed, speed_step, angle, frame, type, offset
     local px, py = get_player_pos()
 
-    local base_angle = args.angle or lume.angle(args.x, args.y, px, py)
+    local base_angle = args.angle or math.atan2(py - args.y, px - args.x)
     local angle = base_angle + (args.offset or 0)
 
     for i = 0, args.count - 1 do
         local speed = args.base_speed + (i * args.speed_step)
-        local vx, vy = lume.vector(angle, speed)
+        local vx = math.cos(angle) * speed
+        local vy = math.sin(angle) * speed
 
         fire_bullet(args, args.x, args.y, vx, vy)
     end
