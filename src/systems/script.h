@@ -7,7 +7,6 @@
 
 #include <sol/sol.hpp>
 #include <string>
-
 #include "game_settings.h"
 #include "../entities/player.h"
 #include "../entities/enemy.h"
@@ -15,7 +14,6 @@
 #include "../entities/item.h"
 #include "../systems/assets.h"
 #include "../systems/bg.h"
-#include "../systems/game_settings.h"
 
 class Script {
 private:

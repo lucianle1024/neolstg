@@ -25,8 +25,9 @@ void Script::Init(
         sol::lib::table
     );
     
-    lua.set_function("spawn_enemy", [&enemyPool]
-    (int type, int hp, float x, float y, float vx, float vy) -> int {
+    lua.set_function("spawn_enemy", [&enemyPool](
+        int type, int hp, float x, float y, float vx, float vy
+    ) -> int {
         auto eType = static_cast<EnemyType>(type);
         return SpawnEnemy(enemyPool, eType, hp, x, y, vx, vy);
     });
@@ -61,9 +62,33 @@ void Script::Init(
         return {player.x, player.y};
     });
 
-    lua.set_function("spawn_bullet", [&enemyBulletPool]
-    (float x, float y, float vx, float vy, int frame, int type) {
-        SpawnBullets(enemyBulletPool, x, y, vx, vy, frame, type);
+    lua.set_function("spawn_bullet", [&enemyBulletPool](
+        float x, float y, float vx, float vy, int frame, int type,
+        sol::optional<sol::table> changeTable
+    ) {
+        if (!changeTable.has_value() || changeTable->empty()) {
+            SpawnBullets(enemyBulletPool, x, y, vx, vy, frame, type);
+            return;
+        }
+
+        std::vector<BulletStep> steps;
+        const sol::table& t = changeTable.value();
+
+        for (size_t s = 1; s <= t.size(); ++s) {
+            sol::table sTable = t[s];
+            BulletStep step = {
+                .delay = sTable.get_or("delay", -1.0f),
+                .newSpeed = sTable.get_or("speed", -1.0f),
+                .newAngle = sTable.get_or("angle", 0.0f),
+                .angleMode = static_cast<AngleChangeMode>(sTable.get_or("angle_mode", 0)),
+                .newFrame = sTable.get_or("frame", -1),
+                .newType = sTable.get_or("type", -1),
+                .duration = sTable.get_or("duration", 0.0f)
+            };
+            steps.push_back(step);
+        }
+
+        SpawnBullets(enemyBulletPool, x, y, vx, vy, frame, type, steps);
     });
 
     lua.new_enum("ItemType",
@@ -101,8 +126,9 @@ void Script::Init(
         return false; // Not found or already dead
     });
 
-    lua.set_function("set_bg_script", [&bg, &assets]
-    (const std::string& name, float speed, bool loop) {
+    lua.set_function("set_bg_script", [&bg, &assets](
+        const std::string& name, float speed, bool loop
+    ) {
         LoadBG(bg, name, assets.GetTexture(name), speed, loop);
     });
 

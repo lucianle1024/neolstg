@@ -147,8 +147,8 @@ void Playing::Update(float dt, GameManager& gm) {
     }
 
     UpdateEnemy(enemyPool, dt, Config::AREA_W, Config::AREA_H);
-    UpdateBullets(playerBulletPool, dt, Config::AREA_W, Config::AREA_H);
-    UpdateBullets(enemyBulletPool, dt, Config::AREA_W, Config::AREA_H);
+    UpdateBullets(playerBulletPool, dt, Config::AREA_W, Config::AREA_H, player.x, player.y);
+    UpdateBullets(enemyBulletPool, dt, Config::AREA_W, Config::AREA_H, player.x, player.y);
     UpdateVFX(vfxPool, dt);
     UpdateItem(itemPool, dt, Config::AREA_H);
     UpdateBomb(bomb, enemyPool, vfxPool, script, dt);
