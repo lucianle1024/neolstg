@@ -83,7 +83,9 @@ void Script::Init(
                 .angleMode = static_cast<AngleChangeMode>(sTable.get_or("angle_mode", 0)),
                 .newFrame = sTable.get_or("frame", -1),
                 .newType = sTable.get_or("type", -1),
-                .duration = sTable.get_or("duration", 0.0f)
+                .duration = sTable.get_or("duration", 0.0f),
+                .sfx = sTable.get_or<std::string>("sfx", ""),
+                .sfxCooldown = sTable.get_or("sfx_cooldown", 0.25f)
             };
             steps.push_back(step);
         }
@@ -101,8 +103,10 @@ void Script::Init(
         SpawnItem(itemPool, type, x, y);
     });
 
-    lua.set_function("play_sfx", [&assets](const std::string& name) {
-        assets.PlaySFX(name);
+    lua.set_function("play_sfx", [&assets](
+        const std::string& name, sol::optional<float> cooldown
+    ) {
+        assets.PlaySFX(name, cooldown.value_or(0.0f));
     });
 
     lua.set_function("play_bgm", [&assets](const std::string& name) {

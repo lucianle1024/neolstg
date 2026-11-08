@@ -16,7 +16,9 @@ local function parse_step(c)
         angle = c.angle or 0,
         angle_mode = 0,
         frame = c.frame or -1,
-        type = c.type or -1
+        type = c.type or -1,
+        sfx = c.sfx or "",
+        sfx_cooldown = c.sfx_cooldown or 0.25
     }
 
     if c.aim_player then

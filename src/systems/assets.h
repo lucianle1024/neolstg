@@ -16,6 +16,8 @@ private:
     std::unordered_map<std::string, Sound> sfx;
     std::unordered_map<std::string, Music> bgm;
 
+    std::unordered_map<std::string, float> sfxCooldown;
+
     std::string currentBGM;
 
 public:
@@ -34,7 +36,8 @@ public:
 
     void LoadSFXAsset(const std::string& name, const std::string& path);
     Sound GetSFX(const std::string& name);
-    void PlaySFX(const std::string& name);
+    void PlaySFX(const std::string& name, float cooldown = 0.0f);
+    void UpdateSFX(float dt);
 
     void LoadBGMAsset(const std::string& name, const std::string& path);
     Music GetBGM(const std::string& name);

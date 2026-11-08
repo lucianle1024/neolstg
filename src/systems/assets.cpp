@@ -34,6 +34,9 @@ void Assets::LoadAllAssets() {
     LoadSFXAsset("player_dead", "assets/sfx/pldead00.wav");
     LoadSFXAsset("item_collect", "assets/sfx/item00.wav");
     LoadSFXAsset("enemy_shoot_test", "assets/sfx/tan01.wav");
+    LoadSFXAsset("kira", "assets/sfx/kira00.wav");
+    LoadSFXAsset("power0", "assets/sfx/power0.wav");
+
 
     // BGM
     LoadBGMAsset("menu", "assets/bgm/menu.mp3");
@@ -113,9 +116,23 @@ Sound Assets::GetSFX(const std::string& name) {
     return Sound{0};
 }
 
-void Assets::PlaySFX(const std::string& name) {
-    if (sfx.find(name) != sfx.end()) {
-        PlaySound(sfx[name]);
+void Assets::PlaySFX(const std::string& name, float cooldown) {
+    if (sfx.find(name) == sfx.end()) return;
+
+    if (cooldown > 0.0f) {
+        float& currentCooldown = sfxCooldown[name];
+        if (currentCooldown > 0.0f) {
+            return;
+        }
+        currentCooldown = cooldown;
+    }
+
+    PlaySound(sfx[name]);
+}
+
+void Assets::UpdateSFX(float dt) {
+    for (auto& [name, timer] : sfxCooldown) {
+        if (timer > 0.0f) timer -= dt;
     }
 }
 

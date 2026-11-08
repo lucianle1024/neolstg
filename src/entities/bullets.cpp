@@ -2,6 +2,7 @@
 // Created by lucianle1024 on 3/9/26.
 //
 
+#include "../systems/assets.h"
 #include "bullets.h"
 #include <cmath>
 
@@ -81,6 +82,7 @@ void SpawnBullets(
 
     pool.timer[pool.count] = 0.0f;
     pool.stepIndex[pool.count] = 0;
+    pool.transDuration[pool.count] = 0.0f;
 
     // Clamp stepCount to MAX_STEPS so array never overflow
     uint8_t count = static_cast<uint8_t>(std::min<size_t>(steps.size(), BulletPool::MAX_STEPS));
@@ -109,13 +111,19 @@ void RemoveBullets(BulletPool& pool, int i) {
     pool.stepIndex[i] = pool.stepIndex[pool.count];
     pool.stepCount[i] = pool.stepCount[pool.count];
     pool.steps[i] = pool.steps[pool.count];
+
+    pool.startSpeed[i] = pool.startSpeed[pool.count];
+    pool.targetSpeed[i] = pool.targetSpeed[pool.count];
+    pool.transDuration[i] = pool.transDuration[pool.count];
+    pool.transTimer[i] = pool.transTimer[pool.count];
 }
 
 void UpdateBullets(
     BulletPool& pool,
     float dt,
     float areaW, float areaH,
-    float playerX, float playerY
+    float playerX, float playerY,
+    Assets& assets
 ) {
     for (int i = pool.count - 1; i >= 0; i--) {
         pool.timer[i] += dt;
@@ -125,6 +133,10 @@ void UpdateBullets(
             const auto& step = pool.steps[i][static_cast<int>(pool.stepIndex[i])];
 
             if (pool.timer[i] >= step.delay) {
+                if (!step.sfx.empty()) {
+                    assets.PlaySFX(step.sfx, step.sfxCooldown);
+                }
+
                 // Calculate current speed & angle
                 float currentSpeed = std::hypot(pool.vx[i], pool.vy[i]);
                 float currentAngle = (currentSpeed > 0.001f)

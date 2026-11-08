@@ -7,6 +7,7 @@
 
 #include <array>
 #include <cstdint>
+#include <string>
 
 enum class BulletOwner {
     Player,
@@ -29,6 +30,8 @@ struct BulletStep {
     int newFrame = -1;
     int newType = -1;
     float duration = 0.0f;
+    std::string sfx;
+    float sfxCooldown = 0.25f;
 };
 
 struct BulletPool {
