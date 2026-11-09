@@ -31,6 +31,9 @@ void GameManager::ApplyModeTransition() {
         case GameMode::GameOver:
             gameOver.Enter();
             break;
+        case GameMode::GameClear:
+            gameClear.Enter();
+            break;
         case GameMode::Quit:
             quit = true;
             break;
@@ -59,6 +62,9 @@ void GameManager::Update(float dt) {
             break;
         case GameMode::GameOver:
             gameOver.Update(dt, *this);
+            break;
+        case GameMode::GameClear:
+            gameClear.Update(dt, *this);
             break;
         case GameMode::Quit:
             quit = true;
@@ -89,6 +95,9 @@ void GameManager::Draw() {
         case GameMode::GameOver:
             gameOver.Draw();
             break;
+        case GameMode::GameClear:
+            gameClear.Draw();
+            break;
         default:
             break;
     }
@@ -106,6 +115,8 @@ std::string GameManager::GetCurrentModeName() const {
             return "scoreboard";
         case GameMode::GameOver:
             return "game_over";
+        case GameMode::GameClear:
+            return "game_clear";
         default:
             return "unknown";
     }

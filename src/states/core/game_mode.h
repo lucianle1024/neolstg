@@ -11,6 +11,7 @@ enum class GameMode {
     Settings,
     Scoreboard,
     GameOver,
+    GameClear,
     Quit
 };
 

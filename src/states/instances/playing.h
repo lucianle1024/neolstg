@@ -30,7 +30,8 @@ class GameManager;
 
 enum class PlaySubState {
     Active,
-    Paused
+    Paused,
+    StageClear
 };
 
 class Playing {
@@ -60,8 +61,6 @@ private:
 
     int currentStageIndex = 1;
     int stageFrames = 0;
-    float stageTransitionTimer = 0.0f;
-    bool transitioning = false;
 
     PlaySubState subState = PlaySubState::Active;
     std::vector<std::string> pauseOptions = {
@@ -70,6 +69,23 @@ private:
         "Quit to Menu"
     };
     int pauseSelectedIndex = 0;
+
+    static constexpr int MAX_STAGES = 2;
+    struct StageBonus {
+        int stageClearBonus = 0;
+        int lifeBonus = 0;
+        int bombBonus = 0;
+        int totalBonus = 0;
+    };
+    StageBonus stageBonus;
+    float stageClearTimer = 0.0f;
+    float stageClearDelay = 0.0f;
+    float stageTransTimer = 0.0f;
+    bool isTrans = false;
+
+    void StartStageClear();
+    void UpdateStageClear(float dt, GameManager& gm);
+    void DrawStageClear();
 
     void UpdatePause(GameManager& gm);
     void DrawPause();
@@ -95,6 +111,7 @@ public:
     }
 
     void Enter();
+    void UpdateEntities(float dt);
     void Update(float dt, GameManager& gm);
     void DrawOffscreen();
     void Draw();

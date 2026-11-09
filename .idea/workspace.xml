@@ -33,17 +33,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/states/instances/game_clear.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/states/instances/game_clear.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/score.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/score.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/settings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/core/attack.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/core/attack.lua" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/stages/stage1.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage1.lua" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/bullets.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bullets.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entities/bullets.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/bullets.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entity_data/bullets_data.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity_data/bullets_data.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/stages/stage2.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage2.lua" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/states/core/game_manager.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/core/game_manager.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/states/core/game_manager.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/core/game_manager.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/states/core/game_mode.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/core/game_mode.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/states/instances/playing.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/playing.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/assets.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/assets.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/assets.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/assets.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/systems/script.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/systems/script.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/states/instances/playing.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/playing.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,61 +86,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000000118" />
-      <entry key="S10" value="1.0000001087941464" />
-      <entry key="S30" value="1.0080830098305078" />
-      <entry key="S60" value="1.3319262800451654" />
-      <entry key="M2" value="3.9239407375843607" />
-      <entry key="M5" value="16.565858374167945" />
-      <entry key="M10" value="37.333716360760114" />
-      <entry key="M15" value="54.39375163687197" />
-      <entry key="M30" value="94.69374027623185" />
-      <entry key="H1" value="155.03166445475836" />
-      <entry key="H2" value="254.11495454032354" />
-      <entry key="H4" value="459.59788952163314" />
-      <entry key="D1" value="1604.8437691248537" />
-      <entry key="W1" value="2306.4706957201283" />
+      <entry key="MS100" value="2.124211559100514" />
+      <entry key="MS500" value="5.991634762133845" />
+      <entry key="S2" value="13.857342640745648" />
+      <entry key="S5" value="20.00252557160751" />
+      <entry key="S10" value="23.405391835982083" />
+      <entry key="S30" value="26.306838402781803" />
+      <entry key="S60" value="27.169227289006084" />
+      <entry key="M2" value="28.081762858005508" />
+      <entry key="M5" value="31.26172416949341" />
+      <entry key="M10" value="39.90500223353061" />
+      <entry key="M15" value="50.719279468708415" />
+      <entry key="M30" value="84.36058674675289" />
+      <entry key="H1" value="136.22211571263838" />
+      <entry key="H2" value="197.89960507931613" />
+      <entry key="H4" value="301.7156911505522" />
+      <entry key="D1" value="1465.2741110238564" />
+      <entry key="W1" value="2601.919688938193" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.0164005570943647E-211" />
-      <entry key="S2" value="2.343539366154433E-53" />
-      <entry key="S5" value="8.87051636058399E-22" />
-      <entry key="S10" value="2.978341209563469E-11" />
-      <entry key="S30" value="3.0997367829108195E-4" />
-      <entry key="S60" value="0.01760606935948742" />
-      <entry key="M2" value="0.13268786443409336" />
-      <entry key="M5" value="0.4458578739217579" />
-      <entry key="M10" value="0.6777225607323047" />
-      <entry key="M15" value="0.825772284579898" />
-      <entry key="M30" value="1.3193460299188942" />
-      <entry key="H1" value="2.231607778482491" />
-      <entry key="H2" value="3.3378024129969264" />
-      <entry key="H4" value="4.916965098046944" />
-      <entry key="D1" value="14.909553042834224" />
-      <entry key="W1" value="21.513521128677333" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="3.785572090163422E-246" />
+      <entry key="S30" value="1.5585132792385635E-82" />
+      <entry key="S60" value="1.2484042931833263E-41" />
+      <entry key="M2" value="3.533276515054165E-21" />
+      <entry key="M5" value="6.595854254872519E-9" />
+      <entry key="M10" value="8.121486474083756E-5" />
+      <entry key="M15" value="0.0018753846208181917" />
+      <entry key="M30" value="0.043305719134744194" />
+      <entry key="H1" value="0.20827352279019828" />
+      <entry key="H2" value="0.4855921205574559" />
+      <entry key="H4" value="1.1369725226269187" />
+      <entry key="D1" value="10.987936432465528" />
+      <entry key="W1" value="21.325878131796628" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9794202975869268" />
-      <entry key="MS500" value="0.9958497530944581" />
-      <entry key="S2" value="0.998960819551523" />
-      <entry key="S5" value="0.9995841981612307" />
-      <entry key="S10" value="0.99979218625272" />
-      <entry key="S30" value="1.0083023842161796" />
-      <entry key="S60" value="1.3488914053967689" />
-      <entry key="M2" value="4.054050074006268" />
-      <entry key="M5" value="17.004812772028142" />
-      <entry key="M10" value="38.00109414376386" />
-      <entry key="M15" value="55.207825013734634" />
-      <entry key="M30" value="95.99922678956632" />
-      <entry key="H1" value="157.2491995090607" />
-      <entry key="H2" value="257.44060929746166" />
-      <entry key="H4" value="464.5041016339068" />
-      <entry key="D1" value="1619.7461999611871" />
-      <entry key="W1" value="2327.982689689839" />
+      <entry key="MS100" value="2.015505090510832" />
+      <entry key="MS500" value="5.931635976346356" />
+      <entry key="S2" value="13.825276543332558" />
+      <entry key="S5" value="19.984507167774677" />
+      <entry key="S10" value="23.394960517696486" />
+      <entry key="S30" value="26.302957721498988" />
+      <entry key="S60" value="27.167075005740372" />
+      <entry key="M2" value="28.079674963342566" />
+      <entry key="M5" value="31.258100522042376" />
+      <entry key="M10" value="39.898729862880195" />
+      <entry key="M15" value="50.712764252941135" />
+      <entry key="M30" value="84.3922276586746" />
+      <entry key="H1" value="136.41791535162915" />
+      <entry key="H2" value="198.3749520003879" />
+      <entry key="H4" value="302.8447936025137" />
+      <entry key="D1" value="1476.2556562971968" />
+      <entry key="W1" value="2623.243880193514" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -203,6 +205,11 @@
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.neolstg">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Continuous" type="CMakeRunConfiguration" factoryName="Application" folderName="CTestDashboardTargets" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="neolstg" TARGET_NAME="Continuous" CONFIG_NAME="Debug">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />

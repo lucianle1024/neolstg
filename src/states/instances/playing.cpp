@@ -48,8 +48,9 @@ void Playing::LoadCurrentStage() {
 
 void Playing::Reset() {
     currentStageIndex = 1;
-    transitioning = false;
-    stageTransitionTimer = 0.0f;
+    subState = PlaySubState::Active;
+    isTrans = false;
+    stageTransTimer = 0.0f;
 
     // Reset Player Stats
     player = Player();
@@ -72,33 +73,7 @@ void Playing::Enter() {
     //assets.PlayBGM("stage1");
 }
 
-void Playing::Update(float dt, GameManager& gm) {
-    // Stuff happens
-    if (IsKeyPressed(KEY_ESCAPE)) {
-        if (subState == PlaySubState::Active) {
-            subState = PlaySubState::Paused;
-            pauseSelectedIndex = 0;
-            return;
-        }
-        else {
-            subState = PlaySubState::Active;
-            return;
-        }
-    }
-
-    if (subState == PlaySubState::Paused) {
-        UpdatePause(gm);
-        return;
-    }
-
-    debug.hit = false;
-
-#ifndef NDEBUG
-    if (IsKeyPressed(KEY_F5) || hotloader.HasChanged(dt)) {
-        LoadCurrentStage();
-    }
-#endif
-
+void Playing::UpdateEntities(float dt) {
     UpdatePlayer(player, playerBulletPool, dt, Config::AREA_W, Config::AREA_H, assets);
     UpdateShot(player, dt);
 
@@ -115,36 +90,6 @@ void Playing::Update(float dt, GameManager& gm) {
     );
 
     if (debug.pause) return;
-
-    stageFrames++;
-
-    if (player.lives < 0) {
-        scoreSystem.SubmitRecord(
-            "Player",
-            player.score,
-            "Stage " + std::to_string(currentStageIndex)
-        );
-        gm.RequestMode(GameMode::GameOver);
-        return;
-    }
-
-    if (IsKeyPressed(KEY_X) && player.bombs > 0 && !bomb.active) {
-        player.bombs--;
-        ActivateBomb(bomb, BombType::Bomb1, player, enemyBulletPool);
-    }
-
-    if (transitioning) {
-        stageTransitionTimer -= dt;
-        if (stageTransitionTimer <= 0.0f) {
-            currentStageIndex++;
-            transitioning = false;
-            LoadCurrentStage();
-        }
-    }
-    else if (script.IsStageFinished()) {
-        transitioning = true;
-        stageTransitionTimer = 3.0f;
-    }
 
     UpdateEnemy(enemyPool, dt, Config::AREA_W, Config::AREA_H);
     UpdateBullets(
@@ -165,10 +110,68 @@ void Playing::Update(float dt, GameManager& gm) {
     UpdateBG(bg, dt);
 
     assets.UpdateSFX(dt);
+}
 
+void Playing::Update(float dt, GameManager& gm) {
+    // Stuff happens
+    if (IsKeyPressed(KEY_ESCAPE) && subState != PlaySubState::StageClear) {
+        if (subState == PlaySubState::Active) {
+            subState = PlaySubState::Paused;
+            pauseSelectedIndex = 0;
+            return;
+        }
+        else {
+            subState = PlaySubState::Active;
+            return;
+        }
+    }
+
+    if (subState == PlaySubState::Paused) {
+        UpdatePause(gm);
+        return;
+    }
+
+    if (subState == PlaySubState::StageClear) {
+        UpdateStageClear(dt, gm);
+        return;
+    }
+
+    debug.hit = false;
+
+#ifndef NDEBUG
+    if (IsKeyPressed(KEY_F5) || hotloader.HasChanged(dt)) {
+        LoadCurrentStage();
+    }
+#endif
+
+    stageFrames++;
+
+    if (player.lives < 0) {
+        scoreSystem.SubmitRecord(
+            "Player",
+            player.score,
+            "Stage " + std::to_string(currentStageIndex)
+        );
+        gm.RequestMode(GameMode::GameOver);
+        return;
+    }
+
+    if (IsKeyPressed(KEY_X) && player.bombs > 0 && !bomb.active) {
+        player.bombs--;
+        ActivateBomb(bomb, BombType::Bomb1, player, enemyBulletPool);
+    }
+
+    if (script.IsStageFinished()) {
+        StartStageClear();
+        return;
+    }
+
+    UpdateEntities(dt);
     scoreSystem.CheckHighScore(player.score);
 
-    script.Update();
+    if (!debug.pause) {
+        script.Update();
+    }
 }
 
 void Playing::UpdatePause(GameManager &gm) {
@@ -264,6 +267,9 @@ void Playing::Draw() {
     if (subState == PlaySubState::Paused) {
         DrawPause();
     }
+    else if (subState == PlaySubState::StageClear) {
+        DrawStageClear();
+    }
 }
 
 void Playing::DrawPause() {
@@ -293,6 +299,156 @@ void Playing::DrawPause() {
         itemSpacing,
         titleFontSize,
         optionFontSize
+    );
+}
+
+void Playing::StartStageClear() {
+    subState = PlaySubState::StageClear;
+    stageClearDelay = 2.0f;
+    stageClearTimer = 60.0f; // Auto-advances if Z isn't pressed
+
+    // Clear bullets and protect player
+    ClearBullets(enemyBulletPool);
+    player.invincible = true;
+    player.invTimer = 999.0f;
+
+    // Calculate bonuses
+    stageBonus.stageClearBonus = currentStageIndex * 100000;
+    stageBonus.lifeBonus = std::max(0, player.lives) * 50000;
+    stageBonus.bombBonus = std::max(0, player.bombs) * 25000;
+    stageBonus.totalBonus = stageBonus.stageClearBonus + stageBonus.lifeBonus +
+    stageBonus.bombBonus;
+
+    // Award bonus to player score
+    player.score += stageBonus.totalBonus;
+    scoreSystem.CheckHighScore(player.score);
+}
+
+void Playing::UpdateStageClear(float dt, GameManager& gm) {
+    UpdateEntities(dt);
+
+    if (stageClearDelay > 0.0f) {
+        stageClearDelay -= dt;
+        return;
+    }
+
+    if (isTrans) {
+        stageTransTimer -= dt;
+        if (stageTransTimer <= 0.0f) {
+            isTrans = false;
+
+            if (currentStageIndex >= MAX_STAGES) {
+                scoreSystem.SubmitRecord("Player", player.score, "ALL CLEAR");
+                gm.RequestMode(GameMode::GameClear);
+            }
+            else {
+                currentStageIndex++;
+                subState = PlaySubState::Active;
+                LoadCurrentStage();
+            }
+        }
+        return;
+    }
+
+    stageClearTimer -= dt;
+    if (stageClearTimer <= 0.0f || IsKeyPressed(KEY_Z)) {
+        assets.PlaySFX("ok");
+        isTrans = true;
+        stageTransTimer = 1.0f;
+    }
+}
+
+void Playing::DrawStageClear() {
+    if (stageClearDelay > 0.0f || stageTransTimer > 0.0) return;
+
+    Font font = assets.GetFont("custom_font_0");
+    float centerX = Config::AREA_OFFSET_X + (Config::AREA_W / 2.0f);
+    float startY = 120.0f;
+    float fontSize = 16.0f;
+    float spacing = 1.0f;
+
+    // Title banner
+    std::string title = "Stage Clear";
+    Vector2 titleSize = MeasureTextEx(font, title.c_str(), fontSize, spacing);
+    DrawTextEx(font, title.c_str(), {centerX - titleSize.x / 2.0f, startY}, fontSize,
+    spacing, GOLD);
+
+    const float colLabel = Config::AREA_OFFSET_X + 50.0f;
+    const float colValue = Config::AREA_OFFSET_X + 250.0f;
+
+    const float rowStartY = startY + 42.0f;
+    const float rowSpacing = 24.0f;
+
+    float r0 = rowStartY;
+    DrawTextEx(
+        font,
+        "Stage Clear Bonus",
+        { colLabel, r0 },
+        fontSize,
+        spacing,
+        WHITE
+    );
+    DrawTextEx(
+        font,
+        TextFormat("%d", stageBonus.stageClearBonus),
+        { colValue, r0 },
+        fontSize,
+        spacing,
+        WHITE
+    );
+
+    float r1 = rowStartY + rowSpacing;
+    DrawTextEx(
+        font,
+        "Player Bonus",
+        { colLabel, r1 },
+        fontSize,
+        spacing,
+        WHITE
+    );
+    DrawTextEx(
+        font,
+        TextFormat("%d", stageBonus.lifeBonus),
+        { colValue, r1 },
+        fontSize,
+        spacing,
+        WHITE
+    );
+
+    float r2 = rowStartY + rowSpacing * 2.0f;
+    DrawTextEx(
+        font,
+        "Bomb Bonus",
+        { colLabel, r2 },
+        fontSize,
+        spacing,
+        WHITE
+    );
+    DrawTextEx(
+        font,
+        TextFormat("%d", stageBonus.bombBonus),
+        { colValue, r2 },
+        fontSize,
+        spacing,
+        WHITE
+    );
+
+    float r3 = rowStartY + rowSpacing * 3.0f;
+    DrawTextEx(
+        font,
+        "TOTAL BONUS",
+        { colLabel, r3 },
+        fontSize,
+        spacing,
+        YELLOW
+    );
+    DrawTextEx(
+        font,
+        TextFormat("%d", stageBonus.totalBonus),
+        { colValue, r3 },
+        fontSize,
+        spacing,
+        YELLOW
     );
 }
 
