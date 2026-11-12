@@ -33,7 +33,7 @@ local function parse_step(c)
     return step
 end
 
-local function fire_bullet(args, x, y, vx, vy)
+local function spawn_bullet_ex(args, x, y, vx, vy)
     local steps = {}
 
     if args.change then
@@ -61,7 +61,7 @@ function attack.aim(args) -- x, y, speed, frame, type, offset, angle
     local vx = math.cos(angle) * args.speed
     local vy = math.sin(angle) * args.speed
 
-    fire_bullet(args, args.x, args.y, vx, vy)
+    spawn_bullet_ex(args, args.x, args.y, vx, vy)
 end
 
 function attack.ring(args) -- x, y, count, speed, frame, type, offset, angle
@@ -74,7 +74,7 @@ function attack.ring(args) -- x, y, count, speed, frame, type, offset, angle
         local vx = math.cos(angle) * args.speed
         local vy = math.sin(angle) * args.speed
 
-        fire_bullet(args, args.x, args.y, vx, vy)
+        spawn_bullet_ex(args, args.x, args.y, vx, vy)
     end
 end
 
@@ -88,7 +88,7 @@ function attack.fan(args) -- x, y, count, spread, speed, angle, frame, type, off
         local vx = math.cos(center_angle) * args.speed
         local vy = math.sin(center_angle) * args.speed
 
-        fire_bullet(args, args.x, args.y, vx, vy)
+        spawn_bullet_ex(args, args.x, args.y, vx, vy)
         return
     end
 
@@ -100,7 +100,7 @@ function attack.fan(args) -- x, y, count, spread, speed, angle, frame, type, off
         local vx = math.cos(angle) * args.speed
         local vy = math.sin(angle) * args.speed
 
-        fire_bullet(args, args.x, args.y, vx, vy)
+        spawn_bullet_ex(args, args.x, args.y, vx, vy)
     end
 end
 
@@ -115,7 +115,7 @@ function attack.line(args) -- x, y, count, base_speed, speed_step, angle, frame,
         local vx = math.cos(angle) * speed
         local vy = math.sin(angle) * speed
 
-        fire_bullet(args, args.x, args.y, vx, vy)
+        spawn_bullet_ex(args, args.x, args.y, vx, vy)
     end
 end
 

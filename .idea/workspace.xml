@@ -33,18 +33,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e55e7387-9923-4bd5-934b-143c3ddd03bc" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/score.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/score.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/settings.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/stages/stage1.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage1.lua" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/stages/stage2.lua" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stages/stage2.lua" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/core/game_manager.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/core/game_manager.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/core/game_manager.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/core/game_manager.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/core/game_mode.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/core/game_mode.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/game_clear.cpp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/game_clear.h" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/states/instances/playing.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/states/instances/playing.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
