@@ -11,7 +11,6 @@
 #include "../instances/settings.h"
 #include "../instances/scoreboard.h"
 #include "../instances/game_over.h"
-#include "../instances/game_clear.h"
 #include <string>
 
 class GameManager {
@@ -25,7 +24,6 @@ public:
     Settings settings;
     Scoreboard scoreboard;
     GameOver gameOver;
-    GameClear gameClear;
 
     GameManager(
         Assets& assets,
@@ -36,8 +34,7 @@ public:
         playing(assets, scoreSystem, debug, gameSettings),
         settings(assets, gameSettings),
         scoreboard(assets, scoreSystem),
-        gameOver(assets),
-        gameClear(assets)
+        gameOver(assets)
     {
         menu.Enter();
     }

@@ -313,11 +313,19 @@ void Playing::StartStageClear() {
     player.invTimer = 999.0f;
 
     // Calculate bonuses
-    stageBonus.stageClearBonus = currentStageIndex * 100000;
-    stageBonus.lifeBonus = std::max(0, player.lives) * 50000;
-    stageBonus.bombBonus = std::max(0, player.bombs) * 25000;
-    stageBonus.totalBonus = stageBonus.stageClearBonus + stageBonus.lifeBonus +
-    stageBonus.bombBonus;
+    if (currentStageIndex >= MAX_STAGES) {
+        // All clear bonus
+        stageBonus.stageClearBonus = 5000000;
+        stageBonus.lifeBonus = std::max(0, player.lives) * 200000;
+        stageBonus.bombBonus = std::max(0, player.bombs) * 100000;
+    }
+    else {
+        // Per stage bonus
+        stageBonus.stageClearBonus = currentStageIndex * 100000;
+        stageBonus.lifeBonus = std::max(0, player.lives) * 50000;
+        stageBonus.bombBonus = std::max(0, player.bombs) * 25000;
+    }
+    stageBonus.totalBonus = stageBonus.stageClearBonus + stageBonus.lifeBonus + stageBonus.bombBonus;
 
     // Award bonus to player score
     player.score += stageBonus.totalBonus;
@@ -339,7 +347,7 @@ void Playing::UpdateStageClear(float dt, GameManager& gm) {
 
             if (currentStageIndex >= MAX_STAGES) {
                 scoreSystem.SubmitRecord("Player", player.score, "ALL CLEAR");
-                gm.RequestMode(GameMode::GameClear);
+                gm.RequestMode(GameMode::Scoreboard);
             }
             else {
                 currentStageIndex++;
@@ -368,7 +376,7 @@ void Playing::DrawStageClear() {
     float spacing = 1.0f;
 
     // Title banner
-    std::string title = "Stage Clear";
+    std::string title = (currentStageIndex >= MAX_STAGES) ? "All Clear" : "Stage Clear";
     Vector2 titleSize = MeasureTextEx(font, title.c_str(), fontSize, spacing);
     DrawTextEx(font, title.c_str(), {centerX - titleSize.x / 2.0f, startY}, fontSize,
     spacing, GOLD);
