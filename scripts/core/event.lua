@@ -16,7 +16,7 @@ local enemy_scripts = {}
 
 local function add_script(script_func, id)
     local co = coroutine.create(function() script_func(id) end)
-    table.insert(enemy_scripts, co)
+    table.insert(enemy_scripts, {co = co, id = id})
     return co
 end
 
@@ -39,8 +39,12 @@ end
 local function step_frame()
     -- Advance all living enemy scripts by 1 frame
     for i = #enemy_scripts, 1, -1 do
-        local co = enemy_scripts[i]
-        if coroutine.status(co) == "dead" then
+        local entry = enemy_scripts[i]
+        local co = entry.co
+        local id = entry.id
+
+        if coroutine.status(co) == "dead" or
+        (id and not is_enemy_alive(id)) then
             table.remove(enemy_scripts, i)
         else
             local success, err_msg = coroutine.resume(co)
