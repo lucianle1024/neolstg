@@ -45,6 +45,7 @@ namespace Collision {
                     e.flashTimer = 0.05f;
                     SpawnVFX(vfxPool, VFXType::EnemyHit, playerBulletPool.x[b], playerBulletPool.y[b]);
                     assets.PlaySFX("enemy_hit");
+                    player.score += 100;
 
                     if (e.currentHP <= 0) {
                         e.alive = false;

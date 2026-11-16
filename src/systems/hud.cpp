@@ -110,7 +110,7 @@ void DrawHUD(const Player& p, Texture2D& sheet, int highScore) {
     DrawHUDElement(sheet, HUDType::Score, scoreLabelX, lineBreakY, YELLOW);
     lineBreakY += spacingY;
 
-    DrawSpriteScore(sheet, p.score, valueStartX, lineBreakY);
+    DrawSpriteScore(sheet, p.displayedScore, valueStartX, lineBreakY);
     lineBreakY += spacingY + 100.0f;
 
     float bpLabelX = valueStartX;

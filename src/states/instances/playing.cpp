@@ -13,6 +13,29 @@
 using namespace Collision;
 using namespace StateShared;
 
+namespace {
+    constexpr int SCORE_DISPLAY_STEP = 10;
+    constexpr float SCORE_STEP_INTERVAL = 1.0f / (60.0f * 2.0f);
+
+    void UpdateDisplayedScore(Player& player, float dt) {
+        if (player.displayedScore >= player.score) {
+            player.displayedScore = player.score;
+            player.scoreDisplayTimer = 0.0f;
+            return;
+        }
+
+        player.scoreDisplayTimer += dt;
+
+        while (player.scoreDisplayTimer >= SCORE_STEP_INTERVAL &&
+               player.displayedScore < player.score) {
+            int remainingScore = player.score - player.displayedScore;
+
+            player.displayedScore += std::min(SCORE_DISPLAY_STEP, remainingScore);
+            player.scoreDisplayTimer -= SCORE_STEP_INTERVAL;
+        }
+    }
+}
+
 void Playing::ClearAllPools() {
     enemyPool.count = 0;
     playerBulletPool.count = 0;
@@ -90,6 +113,8 @@ void Playing::UpdateEntities(float dt) {
     );
 
     if (debug.pause) return;
+
+    UpdateDisplayedScore(player, dt);
 
     UpdateEnemy(enemyPool, dt, Config::AREA_W, Config::AREA_H);
     UpdateBullets(
