@@ -48,8 +48,8 @@ function drop.cluster(info, x, y)
             item_type,
             x + offset_x,
             y + offset_y,
-            math.cos(angle),
-            math.sin(angle) - launch_speed
+            0,
+            -launch_speed
         )
     end
 end
