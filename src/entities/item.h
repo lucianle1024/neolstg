@@ -9,7 +9,11 @@
 #include "../entity_data/item_data.h"
 
 const ItemTemplateInfo& GetItemTemplate(int index);
-void SpawnItem(ItemPool& pool, ItemType type, float x, float y);
+void SpawnItem(
+    ItemPool& pool, ItemType type,
+    float x, float y,
+    float vx = 0.0f, float vy = -120.0f
+);
 void RemoveItem(ItemPool& pool, int i);
 void UpdateItem(ItemPool& pool, float dt, float areaH);
 void DrawItem(const ItemPool& pool, Texture2D& sheet);

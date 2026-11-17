@@ -99,8 +99,11 @@ void Script::Init(
         "Score", ItemType::Score
     );
 
-    lua.set_function("spawn_item", [&itemPool](ItemType type, float x, float y) {
-        SpawnItem(itemPool, type, x, y);
+    lua.set_function("spawn_item", [&itemPool](
+        ItemType type, float x, float y,
+        sol::optional<float> vx, sol::optional<float> vy
+    ) {
+        SpawnItem(itemPool, type, x, y, vx.value_or(0.0f), vy.value_or(-120.0f));
     });
 
     lua.set_function("play_sfx", [&assets](
@@ -156,13 +159,13 @@ void Script::Init(
     });
 }
 
-void Script::OnEnemyDeath(int id, int enemyType, float x, float y) {
+void Script::OnEnemyDeath(int id, float x, float y) {
     // Safely attempt to get the Lua function
     sol::protected_function on_death= lua["on_enemy_death"];
 
     // Check if the function actually exists in the currently loaded Lua script
     if (on_death.valid()) {
-        on_death(id, enemyType, x, y);
+        on_death(id, x, y);
     }
 }
 

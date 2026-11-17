@@ -34,7 +34,8 @@ const ItemTemplateInfo& GetItemTemplate(int index) {
     return itemTable[index];
 }
 
-void SpawnItem(ItemPool& pool, ItemType type, float x, float y) {
+void SpawnItem(
+    ItemPool& pool, ItemType type, float x, float y, float vx, float vy) {
     if (pool.count >= ItemPool::MAX) return; // Prevent crash if array is full
 
     // Set default value
@@ -43,6 +44,8 @@ void SpawnItem(ItemPool& pool, ItemType type, float x, float y) {
     pool.items[pool.count].type = type;
     pool.items[pool.count].x = x;
     pool.items[pool.count].y = y;
+    pool.items[pool.count].vx = vx;
+    pool.items[pool.count].vy = vy;
 
     pool.count++;
 }

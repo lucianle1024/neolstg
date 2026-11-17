@@ -6,26 +6,52 @@
 
 local drop = {}
 
-local item_power = 1
-local item_score = 2
+local assigned_drops = {}
 
-local special_drops = {}
+local function spawn_drop(info, x, y)
+    if info.pattern == "cluster" then
+        drop.cluster(info, x, y)
+    end
+end
 
 -- called by c++ from lua (c++ callback from lua)
-function on_enemy_death(id, enemy_type, x, y)
-    if special_drops[id] ~= nil then
-        spawn_item(special_drops[id], x, y)
-        special_drops[id] = nil
+function on_enemy_death(id, x, y)
+    if assigned_drops[id] ~= nil then
+        local drop_info = assigned_drops[id]
+        spawn_drop(drop_info, x, y)
+        assigned_drops[id] = nil
         return
-    end
-
-    if enemy_type == 1 then
-        spawn_item(item_power, x, y)
     end
 end
 
 function drop.assign(enemy_id, args)
-    special_drops[enemy_id] = args.item_type
+    assigned_drops[enemy_id] = args
+end
+
+function drop.cluster(info, x, y)
+    local item_types = info.item_types or { info.item_type }
+    local count = info.count
+    local spawn_radius = info.spawn_radius or 0
+    local launch_speed = info.launch_speed
+
+    for i = 1, count do
+        local type_index = ((i - 1) % #item_types) + 1
+        local item_type = item_types[type_index]
+
+        local angle = math.random() * math.pi * 2
+        local distance = math.random() * spawn_radius
+
+        local offset_x = math.cos(angle) * distance
+        local offset_y = math.sin(angle) * distance
+
+        spawn_item(
+            item_type,
+            x + offset_x,
+            y + offset_y,
+            math.cos(angle),
+            math.sin(angle) - launch_speed
+        )
+    end
 end
 
 return drop

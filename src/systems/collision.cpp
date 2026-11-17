@@ -50,7 +50,7 @@ namespace Collision {
                     if (e.currentHP <= 0) {
                         e.alive = false;
                         SpawnVFX(vfxPool, VFXType::EnemyDead, e.x, e.y);
-                        script.OnEnemyDeath(e.id, static_cast<int>(e.type), e.x, e.y);
+                        script.OnEnemyDeath(e.id, e.x, e.y);
                         assets.PlaySFX("enemy_dead");
                     }
 

@@ -31,7 +31,7 @@ public:
         BG& bg,
         const GameSettings& gameSettings
     );
-    void OnEnemyDeath(int id, int enemyType, float x, float y);
+    void OnEnemyDeath(int id, float x, float y);
     void LoadStage(const std::string& scriptName);
     void Update();
     [[nodiscard]] bool IsStageFinished() const { return isStageFinished; }
