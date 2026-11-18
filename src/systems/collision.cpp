@@ -41,14 +41,18 @@ namespace Collision {
                 )) {
                     // Enemy takes damage
                     const auto& bullet_stats = GetPlayerBulletSprite(playerBulletPool.type[b]);
-                    e.currentHP -= bullet_stats.damage;
-                    e.flashTimer = 0.05f;
-                    SpawnVFX(vfxPool, VFXType::EnemyHit, playerBulletPool.x[b], playerBulletPool.y[b]);
-                    assets.PlaySFX("enemy_hit");
-                    player.score += 100;
+                    EnemyDamageResult result = DamageEnemy(e, bullet_stats.damage);
+                    if (result != EnemyDamageResult::Ignored) {
+                        e.flashTimer = 0.05f;
+                        SpawnVFX(vfxPool, VFXType::EnemyHit, playerBulletPool.x[b], playerBulletPool.y[b]);
+                        assets.PlaySFX("enemy_hit");
+                        player.score += 100;
+                    }
 
-                    if (e.currentHP <= 0) {
-                        e.alive = false;
+                    if (result == EnemyDamageResult::PhaseCleared) {
+                        script.OnBossPhaseCleared(e.id, e.boss.phaseIndex + 1);
+                    }
+                    else if (result == EnemyDamageResult::Died) {
                         SpawnVFX(vfxPool, VFXType::EnemyDead, e.x, e.y);
                         script.OnEnemyDeath(e.id, e.x, e.y);
                         assets.PlaySFX("enemy_dead");

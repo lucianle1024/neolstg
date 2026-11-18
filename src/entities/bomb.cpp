@@ -64,11 +64,15 @@ void UpdateBomb(
             auto& e = enemyPool.enemies[i];
             if (!e.alive) continue;
 
-            e.currentHP -= bombProps.damage;
-            e.flashTimer = 0.05f;
+            EnemyDamageResult result = DamageEnemy(e, bombProps.damage);
+            if (result != EnemyDamageResult::Ignored) {
+                e.flashTimer = 0.05f;
+            }
 
-            if (e.currentHP <= 0) {
-                e.alive = false;
+            if (result == EnemyDamageResult::PhaseCleared) {
+                script.OnBossPhaseCleared(e.id, e.boss.phaseIndex + 1);
+            }
+            else if (result == EnemyDamageResult::Died) {
                 SpawnVFX(vfxPool, VFXType::EnemyDead, e.x, e.y);
                 script.OnEnemyDeath(e.id, e.x, e.y);
             }

@@ -31,6 +31,37 @@ function event.spawn(args) -- type, hp, x, y, vx, vy, script_func
     return id
 end
 
+function event.spawn_boss(args)
+    local id = spawn_enemy(
+        args.type,
+        1, -- Replaced by set_boss_phases
+        args.x,
+        args.y,
+        args.vx or 0,
+        args.vy or 0
+    )
+
+    set_boss_phase(id, args.phase_hp)
+
+    if args.script_func then
+        add_script(args.script_func, id)
+    end
+
+    return id
+end
+
+function event.wait_phase(id, phase, frames)
+    for _ = 1, frames do
+        if not is_enemy_alive(id) or get_boss_phase(id) ~= phase then
+            return false
+        end
+
+        coroutine.yield()
+    end
+
+    return true
+end
+
 -- Sub-task
 function event.async(script_func, id)
     add_script(script_func, id)

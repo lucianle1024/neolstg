@@ -12,7 +12,6 @@
 #include "../entities/enemy.h"
 #include "../entities/bullets.h"
 #include "../entities/item.h"
-#include "../systems/assets.h"
 #include "../systems/bg.h"
 
 class Script {
@@ -32,6 +31,7 @@ public:
         const GameSettings& gameSettings
     );
     void OnEnemyDeath(int id, float x, float y);
+    void OnBossPhaseCleared(int id, int newPhase);
     void LoadStage(const std::string& scriptName);
     void Update();
     [[nodiscard]] bool IsStageFinished() const { return isStageFinished; }

@@ -6,6 +6,7 @@
 #define NEOLSTG_ENEMY_H
 
 #include <raylib.h>
+#include <span>
 #include "../entity_data/enemy_data.h"
 
 const EnemyTemplateInfo& GetEnemyTemplate(int index);
@@ -22,5 +23,7 @@ void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash);
 void DrawEnemyHitbox(const EnemyPool& pool);
 void ResetEnemyID();
 inline void ClearEnemy(EnemyPool& pool) {pool.count = 0;}
+bool ConfigureBoss(Enemy& enemy, std::span<const int> phaseHP);
+EnemyDamageResult DamageEnemy(Enemy& enemy, int damage);
 
 #endif //NEOLSTG_ENEMY_H

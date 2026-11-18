@@ -157,6 +157,55 @@ void Script::Init(
     lua.set_function("get_difficulty", [&gameSettings]() {
         return gameSettings.difficulty;
     });
+
+    lua.set_function("set_boss_phase", [&enemyPool](
+        int id, const sol::table& phaseTable
+    ) -> bool {
+        int phaseHP[MAX_BOSS_PHASES] = {};
+        int phaseCount = static_cast<int>(phaseTable.size());
+
+        if (phaseCount <= 0 || phaseCount > MAX_BOSS_PHASES) return false;
+
+        for (int i = 0; i < phaseCount; i++) {
+            phaseHP[i] = phaseTable.get_or(i + 1, 0);
+        }
+
+        for (int i = 0; i < enemyPool.count; i++) {
+            Enemy& enemy = enemyPool.enemies[i];
+
+            if (enemy.id == id && enemy.alive) {
+                return ConfigureBoss(
+                    enemy,
+                    std::span<const int>(phaseHP, phaseCount)
+                );
+            }
+        }
+
+        return false;
+    });
+
+    lua.set_function("get_boss_phase", [&enemyPool](int id) -> int {
+        for (int i = 0; i < enemyPool.count; i++) {
+            const Enemy& enemy = enemyPool.enemies[i];
+
+            if (enemy.id == id && enemy.alive && enemy.boss.active) {
+                return enemy.boss.phaseIndex + 1;
+            }
+        }
+
+        return 0;
+    });
+
+    lua.set_function("finish_boss_transition", [&enemyPool](int id) {
+        for (int i = 0; i < enemyPool.count; i++) {
+            Enemy& enemy = enemyPool.enemies[i];
+
+            if (enemy.id == id && enemy.alive && enemy.boss.active) {
+                enemy.boss.transitioning = false;
+                return;
+            }
+        }
+    });
 }
 
 void Script::OnEnemyDeath(int id, float x, float y) {
@@ -166,6 +215,14 @@ void Script::OnEnemyDeath(int id, float x, float y) {
     // Check if the function actually exists in the currently loaded Lua script
     if (on_death.valid()) {
         on_death(id, x, y);
+    }
+}
+
+void Script::OnBossPhaseCleared(int id, int newPhase) {
+    sol::protected_function on_phase_cleared = lua["on_boss_phase_cleared"];
+
+    if (on_phase_cleared.valid()) {
+        on_phase_cleared(id, newPhase);
     }
 }
 

@@ -100,6 +100,51 @@ void UpdateEnemy(EnemyPool& pool, float dt, float areaW, float areaH) {
     }
 }
 
+bool ConfigureBoss(Enemy& enemy, std::span<const int> phaseHP) {
+    if (phaseHP.empty() || phaseHP.size() > MAX_BOSS_PHASES) return false;
+
+    enemy.boss = {};
+    enemy.boss.active = true;
+    enemy.boss.phaseCount = static_cast<int>(phaseHP.size());
+
+    for (int i = 0; i < enemy.boss.phaseCount; i++) {
+        if (phaseHP[i] <= 0) {
+            enemy.boss = {};
+            return false;
+        }
+
+        enemy.boss.phaseHP[i] = phaseHP[i];
+    }
+
+    enemy.currentHP = enemy.boss.phaseHP[0];
+    return true;
+}
+
+EnemyDamageResult DamageEnemy(Enemy& enemy, int damage) {
+    if (!enemy.alive || damage <= 0 || enemy.boss.transitioning) {
+        return EnemyDamageResult::Ignored;
+    }
+
+    enemy.currentHP -= damage;
+
+    if (enemy.currentHP > 0) {
+        return EnemyDamageResult::Damaged;
+    }
+
+    const bool hasNextPhase = enemy.boss.active &&
+                              enemy.boss.phaseIndex + 1 < enemy.boss.phaseCount;
+
+    if (hasNextPhase) {
+        enemy.boss.phaseIndex++;
+        enemy.currentHP = enemy.boss.phaseHP[enemy.boss.phaseIndex];
+        enemy.boss.transitioning = true;
+        return EnemyDamageResult::PhaseCleared;
+    }
+
+    enemy.alive = false;
+    return EnemyDamageResult::Died;
+}
+
 void DrawEnemy(EnemyPool& pool, Texture2D& sheet, Texture2D& flash) {
     for (int i = 0; i < pool.count; i++) {
 

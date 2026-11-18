@@ -11,6 +11,13 @@ enum class EnemyType {
     Entity1,
 };
 
+enum class EnemyDamageResult {
+    Ignored,
+    Damaged,
+    PhaseCleared,
+    Died
+};
+
 struct EnemyTemplateInfo {
     // Sprite Data
     float srcX, srcY, frameW, frameH, frameGap;
@@ -25,11 +32,23 @@ struct EnemyTemplateInfo {
     int scoreValue;
 };
 
+static constexpr int MAX_BOSS_PHASES = 8;
+
+struct BossState {
+    bool active = false;
+    bool transitioning = false;
+
+    int phaseIndex = 0;
+    int phaseCount = 0;
+    int phaseHP[MAX_BOSS_PHASES] = {};
+};
+
 // Instances (Unique data per enemy)
 struct Enemy {
     int id = 0;
 
     EnemyType type = EnemyType::Placeholder;
+    BossState boss;
 
     float x = 0.0f;
     float y = 0.0f;
