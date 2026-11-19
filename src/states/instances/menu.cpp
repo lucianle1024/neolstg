@@ -38,12 +38,12 @@ void Menu::Update(float dt, GameManager& gm) {
 
 void Menu::Draw() {
     Font customFont = assets.GetFont("custom_font_0");
-    std::string title = "Neo L-STG";
+    std::string title = "Codename PsCl-98";
     auto titleColor = WHITE;
     float centerX = -1.0f;
     float columnX = -1.0f;
     float titleX = -1.0f;
-    float titleY = 150.0f;
+    float titleY = 30.0f;
     float optionStartY = 200.0f;
     float itemSpacing = 24.0f;
     float titleFontSize = 16.0f;
@@ -65,7 +65,7 @@ void Menu::Draw() {
         optionFontSize
     );
 
-    std::string ver = "(Prototype ver.)";
+    std::string ver = "Prototype ver.";
     DrawTextEx(
         customFont,
         ver.c_str(),
@@ -75,7 +75,7 @@ void Menu::Draw() {
         WHITE
     );
 
-    std::string copyright = "(C) 2026 LucianTL";
+    std::string copyright = "(c) 2026 LucianTL";
     DrawTextEx(
         customFont,
         copyright.c_str(),
