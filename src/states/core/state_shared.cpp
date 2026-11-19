@@ -95,14 +95,14 @@ namespace StateShared {
 
             if (static_cast<int>(i) == selectedIndex) {
                 // Selected cursor
-                DrawTextEx(
-                    customFont,
-                    ">",
-                    {itemX - 24.0f, itemY},
-                    optionFontSize,
-                    1.0f,
-                    YELLOW
-                );
+                // DrawTextEx(
+                //     customFont,
+                //     ">",
+                //     {itemX - 24.0f, itemY},
+                //     optionFontSize,
+                //     1.0f,
+                //     YELLOW
+                // );
 
                 // Selected
                 DrawTextEx(

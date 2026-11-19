@@ -38,7 +38,7 @@ void Menu::Update(float dt, GameManager& gm) {
 
 void Menu::Draw() {
     Font customFont = assets.GetFont("custom_font_0");
-    std::string title = "Codename PsCl-98";
+    std::string title = " [ Codename PsCl-98 (Prototype ver.) ]";
     auto titleColor = WHITE;
     float centerX = -1.0f;
     float columnX = -1.0f;
@@ -63,16 +63,6 @@ void Menu::Draw() {
         itemSpacing,
         titleFontSize,
         optionFontSize
-    );
-
-    std::string ver = "Prototype ver.";
-    DrawTextEx(
-        customFont,
-        ver.c_str(),
-        {10, Config::CANVAS_H - 40},
-        16.0f,
-        1.0f,
-        WHITE
     );
 
     std::string copyright = "(c) 2026 LucianTL";
