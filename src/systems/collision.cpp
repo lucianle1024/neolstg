@@ -4,6 +4,7 @@
 
 #include <raylib.h>
 #include "collision.h"
+#include "config.h"
 #include "../entities/vfx.h"
 #include "../entities/bullets.h"
 #include "../entities/item.h"
@@ -159,7 +160,7 @@ namespace Collision {
                 itemR
             )) {
                 if (item.type == ItemType::Power) {
-                    player.power = std::min(player.power + 1, 60);
+                    player.power = std::min(player.power + 1, Config::MAX_POWER);
                 }
                 else if (item.type == ItemType::Score) {
                     player.score += 100;

@@ -136,13 +136,21 @@ void DrawHUD(const Player& p, Texture2D& sheet, int highScore) {
     float powerLabelX = columnCenterX - (powerLabelW / 2.0f);
     DrawHUDElement(sheet, HUDType::Power, powerLabelX, lineBreakY, YELLOW);
 
-    int maxPower = 60; // temporary value
+    // power value (quick debug)
+    DrawText(
+        TextFormat("%d", p.power),
+        static_cast<int>(powerLabelX + powerLabelW + 10.0f),
+        static_cast<int>(lineBreakY),
+        16,
+        YELLOW
+    );
+
     float powerBarW = 128.0f;
     float powerBarH = 8.0f;
     int powerBarStartX = static_cast<int>(valueStartX);
     int powerBarOffsetY = 20;
     float powerFill = std::min(
-        static_cast<float>(p.power) / static_cast<float>(maxPower), 1.0f
+        static_cast<float>(p.power) / static_cast<float>(Config::MAX_POWER), 1.0f
     );
 
     // Power bar outline

@@ -6,7 +6,6 @@
 #define NEOLSTG_COLLISION_H
 
 #include "script.h"
-#include "assets.h"
 #include "debug.h"
 #include "../entities/player.h"
 #include "../entities/enemy.h"

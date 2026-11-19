@@ -4,6 +4,7 @@
 
 #include "shot.h"
 #include <cmath>
+#include "../systems/config.h"
 
 static const ShotTemplateInfo shotTable[] = {
     // 0. Placeholder
@@ -37,7 +38,7 @@ void UpdateShot(Player& p, float dt) {
     p.option[1].x = std::lerp(p.option[1].x, targetX1, lerpSpeed * dt);
     p.option[1].y = std::lerp(p.option[1].y, targetY1, lerpSpeed * dt);
 
-    if (p.power < 20) {
+    if (p.power < 10) {
         p.activeOption = 0;
     } else {
         p.activeOption = 2;
@@ -82,13 +83,18 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
         case ShotType::Placeholder: {
             break;
         }
-        case ShotType::Forward: {
+        case ShotType::Spread: {
             if (p.power < 20) {
                 SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed, frame, type);
             }
-            else {
+            else if (p.power >= 20 && p.power < 40) {
                 SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, 0.0f, speed, frame, type);
                 SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f, 0.0f, speed, frame, type);
+            }
+            else if (p.power >= 40 && p.power <= Config::MAX_POWER) {
+                SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed, frame, type);
+                SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, -30.0f, speed, frame, type);
+                SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f, 30.0f, speed, frame, type);
             }
 
             break;
@@ -105,16 +111,23 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
         case ShotType::Placeholder: {
             break;
         }
-        case ShotType::Forward: {
+        case ShotType::Spread: {
             for (int i = 0; i < p.activeOption; i++) {
-                float spreadVX = (i == 0) ? -100.0f : 100.0f;
+                float spreadVX = (i == 0) ? -50.0f : 50.0f;
+                float innerVX = spreadVX + ((i == 0) ? 50.0f : -50.0f);
+                float outerVX = spreadVX + ((i == 0) ? -20.0f : 20.0f);
 
-                if (p.power >= 20 && p.power < 30) {
+                if (p.power >= 10 && p.power < 30) {
                     SpawnBullets(pool, p.option[i].x, p.option[i].y,0.0f, speed, frame, type);
                 }
-                else if (p.power >= 30 && p.power < 40) {
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX - 50.0f, speed, frame, type);
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX + 50.0f, speed, frame, type);
+                else if (p.power >= 30 && p.power < Config::MAX_POWER) {
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, innerVX, speed, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, outerVX, speed + 100.0f, frame, type);
+                }
+                else if (p.power == Config::MAX_POWER) {
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX - 40.0f, speed + 40.0f, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX, speed, frame, type);
+                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX + 40.0f, speed + 40.0f, frame, type);
                 }
             }
 
