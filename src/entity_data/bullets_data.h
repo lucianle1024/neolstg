@@ -18,7 +18,7 @@ enum class AngleChangeMode : uint8_t {
     Keep = 0,       // do not change angle
     AimPlayer = 1,  // aim at player pos
     Absolute = 2,   // set to exact angle in radians
-    Relative = 3,    // add offset to current angle
+    Relative = 3,   // add offset to current angle
 };
 
 struct BulletStep {
@@ -58,6 +58,12 @@ struct BulletPool {
     float targetSpeed[MAX] = {};
     float transDuration[MAX] = {};
     float transTimer[MAX] = {};
+
+    uint8_t homing[MAX] = {};
+    int homingTarget[MAX] = {};
+    float homingTurnRate[MAX] = {};
+    float homingDelay[MAX] = {};
+    float homingTimer[MAX] = {};
 };
 
 struct BulletSpriteInfo {

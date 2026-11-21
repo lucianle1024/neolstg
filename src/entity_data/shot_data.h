@@ -7,9 +7,9 @@
 
 enum class ShotType {
     Placeholder,
-    // Homing,
-    Spread,
+    Homing,
     // Forward,
+    Spread,
 };
 
 struct ShotTemplateInfo {

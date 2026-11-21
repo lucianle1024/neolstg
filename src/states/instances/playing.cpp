@@ -83,7 +83,7 @@ void Playing::Reset() {
     player.lives = gameSettings.liveStock;
     player.power = 39;
     player.bombs = gameSettings.bombStock;
-    player.shotType = ShotType::Spread;
+    player.shotType = ShotType::Homing;
 
     assets.StopBGM();
 
@@ -121,7 +121,8 @@ void Playing::UpdateEntities(float dt) {
         playerBulletPool, dt,
         Config::AREA_W, Config::AREA_H,
         player.x, player.y,
-        assets
+        assets,
+        &enemyPool
     );
     UpdateBullets(
         enemyBulletPool, dt,

@@ -10,7 +10,17 @@ static const ShotTemplateInfo shotTable[] = {
     // 0. Placeholder
     {},
 
-    // 1. Forward
+    // 1. Homing (temp sprite)
+{
+        .srcX = 144.0f,
+        .srcY = 48.0f,
+        .frameW = 16.0f,
+        .frameH = 16.0f,
+    },
+
+    // 2. Forward (to be implemented)
+
+    // 3. Spread
     {
         .srcX = 144.0f,
         .srcY = 48.0f,
@@ -75,7 +85,6 @@ void DrawShot(const Player& p, Texture2D& sheet) {
 }
 
 void ExecuteMainShoot(const Player& p, BulletPool& pool) {
-    constexpr float speed = -900.0f;
     constexpr int frame = 0;
     constexpr int type = 0;
 
@@ -83,7 +92,26 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
         case ShotType::Placeholder: {
             break;
         }
+        case ShotType::Homing: {
+            // constexpr float speed = -520.0f;
+            // constexpr float turnRate = 6.0f;   // radians/sec
+            // constexpr float delay = 0.10f;     // fly straight briefly, then curve
+            //
+            // SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed,
+            //              frame, type, {}, turnRate, delay);
+            //
+            // if (p.power >= 10) {
+            //     SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, -60.0f, speed,
+            //                  frame, type, {}, turnRate, delay);
+            //     SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f,  60.0f, speed,
+            //                  frame, type, {}, turnRate, delay);
+            // }
+            //
+            // break;
+        }
         case ShotType::Spread: {
+            constexpr float speed = -900.0f;
+
             if (p.power < 20) {
                 SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed, frame, type);
             }
@@ -103,7 +131,6 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
 }
 
 void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
-    constexpr float speed = -600.0f;
     constexpr int frame = 0;
     constexpr int type = 1;
 
@@ -111,7 +138,21 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
         case ShotType::Placeholder: {
             break;
         }
+        case ShotType::Homing: {
+            constexpr float speed = -420.0f;
+            constexpr float turnRate = 8.0f;
+            constexpr float delay = 0.15f;
+
+            for (int i = 0; i < p.activeOption; i++) {
+                SpawnBullets(pool, p.option[i].x, p.option[i].y, 0.0f, speed,
+                             frame, type, {}, turnRate, delay);
+            }
+
+            break;
+        }
         case ShotType::Spread: {
+            constexpr float speed = -600.0f;
+
             for (int i = 0; i < p.activeOption; i++) {
                 float spreadVX = (i == 0) ? -50.0f : 50.0f;
                 float innerVX = spreadVX + ((i == 0) ? 50.0f : -50.0f);
