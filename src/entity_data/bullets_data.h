@@ -69,7 +69,6 @@ struct BulletPool {
 
 struct BulletSpriteInfo {
     float srcX, srcY, frameW, frameH, hitboxR;
-    int damage;
 };
 
 #endif //NEOLSTG_BULLETS_DATA_H

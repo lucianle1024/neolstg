@@ -16,7 +16,6 @@ static const BulletSpriteInfo playerBulletTable[] = {
         .frameW = 12,
         .frameH = 13,
         .hitboxR = 3.0f,
-        .damage = 10
     },
 
     // 1. Temp option shot
@@ -26,7 +25,6 @@ static const BulletSpriteInfo playerBulletTable[] = {
         .frameW = 16,
         .frameH = 16,
         .hitboxR = 4.0f,
-        .damage = 20
     }
 };
 
@@ -37,7 +35,6 @@ static const BulletSpriteInfo enemyBulletTable[] = {
         .frameW = 16, 
         .frameH = 16,
         .hitboxR = 4.0f,
-        .damage = 10
     },
 
     {
@@ -46,7 +43,6 @@ static const BulletSpriteInfo enemyBulletTable[] = {
         .frameW = 16,
         .frameH = 16,
         .hitboxR = 4.0f,
-        .damage = 10
     },
 };
 
@@ -84,7 +80,7 @@ int SpawnBullets(
         : -PI / 2.0f;
     pool.frame[i] = frame;
     pool.type[i] = type;
-    pool.damage[i] = bulletProps.damage;
+    pool.damage[i] = 0;
 
     pool.timer[i] = 0.0f;
     pool.stepIndex[i] = 0;
@@ -249,11 +245,9 @@ void UpdateBullets(
                 }
                 if (step.newType >= 0) {
                     pool.type[i] = step.newType;
-                    const auto& props = (pool.owner == BulletOwner::Enemy)
-                        ? GetEnemyBulletSprite(pool.type[i])
-                        : GetPlayerBulletSprite(pool.type[i]);
-                    pool.radius[i] = props.hitboxR;
-                    pool.damage[i] = props.damage;
+                    pool.radius[i] = (pool.owner == BulletOwner::Enemy)
+                        ? GetEnemyBulletSprite(pool.type[i]).hitboxR
+                        : GetPlayerBulletSprite(pool.type[i]).hitboxR;
                 }
 
                 // Advance to NEXT step and reset timer for relative timing
