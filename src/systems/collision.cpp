@@ -42,7 +42,7 @@ namespace Collision {
                 )) {
                     // Enemy takes damage
                     const auto& bullet_stats = GetPlayerBulletSprite(playerBulletPool.type[b]);
-                    EnemyDamageResult result = DamageEnemy(e, bullet_stats.damage);
+                    EnemyDamageResult result = DamageEnemy(e, playerBulletPool.damage[b]);
                     if (result != EnemyDamageResult::Ignored) {
                         e.flashTimer = 0.05f;
                         SpawnVFX(vfxPool, VFXType::EnemyHit, playerBulletPool.x[b], playerBulletPool.y[b]);

@@ -16,7 +16,7 @@ static const BulletSpriteInfo playerBulletTable[] = {
         .frameW = 12,
         .frameH = 13,
         .hitboxR = 3.0f,
-        .damage = 1
+        .damage = 10
     },
 
     // 1. Forward shot
@@ -26,7 +26,7 @@ static const BulletSpriteInfo playerBulletTable[] = {
         .frameW = 16,
         .frameH = 16,
         .hitboxR = 4.0f,
-        .damage = 2
+        .damage = 20
     }
 };
 
@@ -37,7 +37,7 @@ static const BulletSpriteInfo enemyBulletTable[] = {
         .frameW = 16, 
         .frameH = 16,
         .hitboxR = 4.0f,
-        .damage = 1
+        .damage = 10
     },
 
     {
@@ -46,7 +46,7 @@ static const BulletSpriteInfo enemyBulletTable[] = {
         .frameW = 16,
         .frameH = 16,
         .hitboxR = 4.0f,
-        .damage = 1
+        .damage = 10
     },
 };
 
@@ -68,41 +68,50 @@ int SpawnBullets(
 ) {
     if (pool.count >= BulletPool::MAX) return -1;
 
+    const int i = pool.count;
+
     const auto& bulletProps = (pool.owner == BulletOwner::Enemy)
         ? GetEnemyBulletSprite(type)
         : GetPlayerBulletSprite(type);
 
-    pool.x[pool.count] = x;
-    pool.y[pool.count] = y;
-    pool.vx[pool.count] = vx;
-    pool.vy[pool.count] = vy;
-    pool.radius[pool.count] = bulletProps.hitboxR;
-    pool.angle[pool.count] = (vx != 0.0f || vy != 0.0f)
+    pool.x[i] = x;
+    pool.y[i] = y;
+    pool.vx[i] = vx;
+    pool.vy[i] = vy;
+    pool.radius[i] = bulletProps.hitboxR;
+    pool.angle[i] = (vx != 0.0f || vy != 0.0f)
         ? std::atan2(vy, vx)
         : -PI / 2.0f;
-    pool.frame[pool.count] = frame;
-    pool.type[pool.count] = type;
+    pool.frame[i] = frame;
+    pool.type[i] = type;
+    pool.damage[i] = bulletProps.damage;
 
-    pool.timer[pool.count] = 0.0f;
-    pool.stepIndex[pool.count] = 0;
-    pool.transDuration[pool.count] = 0.0f;
+    pool.timer[i] = 0.0f;
+    pool.stepIndex[i] = 0;
+    pool.transDuration[i] = 0.0f;
 
     // Clamp stepCount to MAX_STEPS so array never overflow
     uint8_t count = static_cast<uint8_t>(std::min<size_t>(steps.size(), BulletPool::MAX_STEPS));
-    pool.stepCount[pool.count] = count;
+    pool.stepCount[i] = count;
 
     for (size_t s = 0; s < count; ++s) {
-        pool.steps[pool.count][s] = steps[s];
+        pool.steps[i][s] = steps[s];
     }
 
-    pool.homing[pool.count] = (homingTurnRate > 0.0f) ? 1 : 0;
-    pool.homingTarget[pool.count] = 0;
-    pool.homingTurnRate[pool.count] = homingTurnRate;
-    pool.homingDelay[pool.count] = homingDelay;
-    pool.homingTimer[pool.count] = 0.0f;
+    pool.homing[i] = (homingTurnRate > 0.0f) ? 1 : 0;
+    pool.homingTarget[i] = 0;
+    pool.homingTurnRate[i] = homingTurnRate;
+    pool.homingDelay[i] = homingDelay;
+    pool.homingTimer[i] = 0.0f;
 
     pool.count++;
-    return pool.count;
+    return i;
+}
+
+void SetBulletDamage(BulletPool& pool, int i, int damage) {
+    if (i >= 0 && i < pool.count) {
+        pool.damage[i] = damage;
+    }
 }
 
 void RemoveBullets(BulletPool& pool, int i) {
@@ -116,6 +125,7 @@ void RemoveBullets(BulletPool& pool, int i) {
     pool.radius[i] = pool.radius[pool.count];
     pool.frame[i] = pool.frame[pool.count];
     pool.type[i] = pool.type[pool.count];
+    pool.damage[i] = pool.damage[pool.count];
 
     pool.timer[i] = pool.timer[pool.count];
     pool.stepIndex[i] = pool.stepIndex[pool.count];
@@ -239,9 +249,11 @@ void UpdateBullets(
                 }
                 if (step.newType >= 0) {
                     pool.type[i] = step.newType;
-                    pool.radius[i] = (pool.owner == BulletOwner::Enemy)
-                        ? GetEnemyBulletSprite(pool.type[i]).hitboxR
-                        : GetPlayerBulletSprite(pool.type[i]).hitboxR;
+                    const auto& props = (pool.owner == BulletOwner::Enemy)
+                        ? GetEnemyBulletSprite(pool.type[i])
+                        : GetPlayerBulletSprite(pool.type[i]);
+                    pool.radius[i] = props.hitboxR;
+                    pool.damage[i] = props.damage;
                 }
 
                 // Advance to NEXT step and reset timer for relative timing

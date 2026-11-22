@@ -84,6 +84,51 @@ void DrawShot(const Player& p, Texture2D& sheet) {
     }
 }
 
+static int SpawnOptionBullets(
+    BulletPool& pool,
+    float x, float y, float vx, float vy,
+    int frame, int type, int damage,
+    std::span<const BulletStep> steps = {},
+    float homingTurnRate = 0.0f,
+    float homingDelay = 0.0f
+) {
+    const int i = SpawnBullets(
+        pool,
+        x, y, vx, vy,
+        frame, type, steps,
+        homingTurnRate, homingDelay
+    );
+    SetBulletDamage(pool, i, damage);
+    return i;
+}
+
+static int GetShotDamage(ShotType type, int power) {
+    int base = 10;
+
+    switch (type) {
+        case ShotType::Placeholder: {
+            break;
+        }
+        case ShotType::Spread: {
+            base = 10;
+            break;
+        }
+        case ShotType::Homing: {
+            base = 5;
+            break;
+        }
+        default:
+            break;
+    }
+
+    // Optional shot damage change with powerup
+    // if (power >= n) {
+    //     return base + n;
+    // }
+
+    return base;
+}
+
 void ExecuteMainShoot(const Player& p, BulletPool& pool) {
     constexpr int frame = 0;
     constexpr int type = 0;
@@ -134,6 +179,8 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
     constexpr int frame = 0;
     constexpr int type = 1;
 
+    const int damage = GetShotDamage(p.shotType, p.power);
+
     switch (p.shotType) {
         case ShotType::Placeholder: {
             break;
@@ -144,8 +191,11 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
             constexpr float delay = 0.15f;
 
             for (int i = 0; i < p.activeOption; i++) {
-                SpawnBullets(pool, p.option[i].x, p.option[i].y, 0.0f, speed,
-                             frame, type, {}, turnRate, delay);
+                SpawnOptionBullets(
+                    pool,
+                    p.option[i].x, p.option[i].y, 0.0f, speed,
+                    frame, type, damage, {}, turnRate, delay
+                );
             }
 
             break;
@@ -159,16 +209,40 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
                 float outerVX = spreadVX + ((i == 0) ? -20.0f : 20.0f);
 
                 if (p.power >= 10 && p.power < 30) {
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y,0.0f, speed, frame, type);
+                    SpawnOptionBullets(
+                        pool,
+                        p.option[i].x, p.option[i].y, 0.0f, speed,
+                        frame, type, damage
+                    );
                 }
                 else if (p.power >= 30 && p.power < Config::MAX_POWER) {
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, innerVX, speed, frame, type);
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, outerVX, speed + 100.0f, frame, type);
+                    SpawnOptionBullets(
+                        pool,
+                        p.option[i].x, p.option[i].y, innerVX, speed,
+                        frame, type, damage
+                    );
+                    SpawnOptionBullets(
+                        pool,
+                        p.option[i].x, p.option[i].y, outerVX, speed + 100.0f,
+                        frame, type, damage
+                    );
                 }
                 else if (p.power == Config::MAX_POWER) {
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX - 40.0f, speed + 40.0f, frame, type);
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX, speed, frame, type);
-                    SpawnBullets(pool, p.option[i].x, p.option[i].y, spreadVX + 40.0f, speed + 40.0f, frame, type);
+                    SpawnOptionBullets(
+                        pool,
+                        p.option[i].x, p.option[i].y, spreadVX - 40.0f, speed + 40.0f,
+                        frame, type, damage
+                    );
+                    SpawnOptionBullets(
+                        pool,
+                        p.option[i].x, p.option[i].y, spreadVX, speed,
+                        frame, type, damage
+                    );
+                    SpawnOptionBullets(
+                        pool,
+                        p.option[i].x, p.option[i].y, spreadVX + 40.0f, speed + 40.0f,
+                        frame, type, damage
+                    );
                 }
             }
 

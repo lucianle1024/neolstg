@@ -23,6 +23,7 @@ int SpawnBullets(
     float homingTurnRate = 0.0f,
     float homingDelay = 0.0f
 );
+void SetBulletDamage(BulletPool& pool, int i, int damage);
 void RemoveBullets(BulletPool& pool, int i);
 void UpdateBullets(
     BulletPool& pool,

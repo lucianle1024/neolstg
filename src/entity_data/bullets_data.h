@@ -48,6 +48,7 @@ struct BulletPool {
     float radius[MAX] = {};
     int frame[MAX] = {};    // horizontal sprite index
     int type[MAX] = {};     // properties
+    int damage[MAX] = {};
 
     float timer[MAX] = {};
     float stepIndex[MAX] = {};
