@@ -23,7 +23,8 @@ namespace Collision {
     ) {
         // Player Bullets vs Enemies
         for (int b = playerBulletPool.count - 1; b >= 0; b--) {
-            bool bulletHit = false;
+            bool removeBullet = false;
+            const bool piercing = playerBulletPool.pierce[b] != 0;
 
             for (int i = 0; i < enemyPool.count; i++) {
                 auto& e = enemyPool.enemies[i];
@@ -34,37 +35,51 @@ namespace Collision {
                 const auto& enemyInTable = GetEnemyTemplate(static_cast<int>(e.type));
                 float enemyR = enemyInTable.hitboxR;
 
-                if (CheckCollisionCircles(
+                if (!CheckCollisionCircles(
                     Vector2{playerBulletPool.x[b], playerBulletPool.y[b]},
                     playerBulletPool.radius[b],
                     Vector2{e.x, e.y},
                     enemyR
-                )) {
-                    // Enemy takes damage
-                    const auto& bullet_stats = GetPlayerBulletSprite(playerBulletPool.type[b]);
-                    EnemyDamageResult result = DamageEnemy(e, playerBulletPool.damage[b]);
+                )) continue;
+
+                // Never damage the same enemy twice
+                if (piercing && BulletHasHit(playerBulletPool, b, e.id)) continue;
+
+                // Enemy takes damage
+                EnemyDamageResult result = DamageEnemy(e, playerBulletPool.damage[b]);
+                if (result != EnemyDamageResult::Ignored) {
+                    e.flashTimer = 0.05f;
+                    SpawnVFX(vfxPool, VFXType::EnemyHit, playerBulletPool.x[b], playerBulletPool.y[b]);
+                    assets.PlaySFX("enemy_hit");
+                    player.score += 10;
+                }
+
+                if (result == EnemyDamageResult::PhaseCleared) {
+                    script.OnBossPhaseCleared(e.id, e.boss.phaseIndex + 1);
+                }
+                else if (result == EnemyDamageResult::Died) {
+                    SpawnVFX(vfxPool, VFXType::EnemyDead, e.x, e.y);
+                    script.OnEnemyDeath(e.id, e.x, e.y);
+                    assets.PlaySFX("enemy_dead");
+                }
+
+                if (piercing) {
                     if (result != EnemyDamageResult::Ignored) {
-                        e.flashTimer = 0.05f;
-                        SpawnVFX(vfxPool, VFXType::EnemyHit, playerBulletPool.x[b], playerBulletPool.y[b]);
-                        assets.PlaySFX("enemy_hit");
-                        player.score += 100;
+                        MarkBulletHit(playerBulletPool, b, e.id);
                     }
 
-                    if (result == EnemyDamageResult::PhaseCleared) {
-                        script.OnBossPhaseCleared(e.id, e.boss.phaseIndex + 1);
+                    if (playerBulletPool.hitCount[b] >= BulletPool::MAX_PIERCE_HITS) {
+                        removeBullet = true;
+                        break;
                     }
-                    else if (result == EnemyDamageResult::Died) {
-                        SpawnVFX(vfxPool, VFXType::EnemyDead, e.x, e.y);
-                        script.OnEnemyDeath(e.id, e.x, e.y);
-                        assets.PlaySFX("enemy_dead");
-                    }
-
-                    bulletHit = true;
+                }
+                else {
+                    removeBullet = true;
                     break; // Bullet is destroyed, stop checking it against other enemies
                 }
             }
 
-            if (bulletHit) {
+            if (removeBullet) {
                 RemoveBullets(playerBulletPool, b); // Swap-and-pop the bullet
             }
         }

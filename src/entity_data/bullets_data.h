@@ -37,6 +37,7 @@ struct BulletStep {
 struct BulletPool {
     static constexpr int MAX = 1024;
     static constexpr int MAX_STEPS = 4;
+    static constexpr int MAX_PIERCE_HITS = 8;
     int count = 0;
     BulletOwner owner = BulletOwner::Enemy;
 
@@ -65,6 +66,10 @@ struct BulletPool {
     float homingTurnRate[MAX] = {};
     float homingDelay[MAX] = {};
     float homingTimer[MAX] = {};
+
+    uint8_t pierce[MAX] = {};
+    uint8_t hitCount[MAX] = {};
+    int hitIds[MAX_PIERCE_HITS][MAX] = {};
 };
 
 struct BulletSpriteInfo {

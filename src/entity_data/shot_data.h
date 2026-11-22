@@ -8,7 +8,7 @@
 enum class ShotType {
     Placeholder,
     Homing,
-    // Forward,
+    Forward,
     Spread,
 };
 

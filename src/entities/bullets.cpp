@@ -100,6 +100,9 @@ int SpawnBullets(
     pool.homingDelay[i] = homingDelay;
     pool.homingTimer[i] = 0.0f;
 
+    pool.pierce[i] = 0;
+    pool.hitCount[i] = 0;
+
     pool.count++;
     return i;
 }
@@ -107,6 +110,27 @@ int SpawnBullets(
 void SetBulletDamage(BulletPool& pool, int i, int damage) {
     if (i >= 0 && i < pool.count) {
         pool.damage[i] = damage;
+    }
+}
+
+void SetBulletPiercing(BulletPool& pool, int i, bool piercing) {
+    if (i >= 0 && i < pool.count) {
+        pool.pierce[i] = piercing ? 1 : 0;
+    }
+}
+
+bool BulletHasHit(const BulletPool& pool, int i, int enemyId) {
+    for (int h = 0; h < static_cast<int>(pool.hitCount[i]); ++h) {
+        if (pool.hitIds[h][i] == enemyId) return true;
+    }
+    return false;
+}
+
+void MarkBulletHit(BulletPool& pool, int i, int enemyId) {
+    const int n = pool.hitCount[i];
+    if (n < BulletPool::MAX_PIERCE_HITS) {
+        pool.hitIds[n][i] = enemyId;
+        pool.hitCount[i] = static_cast<uint8_t>(n + 1);
     }
 }
 
@@ -138,6 +162,12 @@ void RemoveBullets(BulletPool& pool, int i) {
     pool.homingTurnRate[i] = pool.homingTurnRate[pool.count];
     pool.homingDelay[i] = pool.homingDelay[pool.count];
     pool.homingTimer[i] = pool.homingTimer[pool.count];
+
+    pool.pierce[i] = pool.pierce[pool.count];
+    pool.hitCount[i] = pool.hitCount[pool.count];
+    for (auto& hitId : pool.hitIds) {
+        hitId[i] = hitId[pool.count];
+    }
 }
 
 static int FindNearestEnemyId(const EnemyPool& enemies, float x, float y) {

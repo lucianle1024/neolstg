@@ -10,7 +10,7 @@ static const ShotTemplateInfo shotTable[] = {
     // 0. Placeholder
     {},
 
-    // 1. Homing (temp sprite)
+    // 1. Homing (temp)
     {
         .srcX = 144.0f,
         .srcY = 48.0f,
@@ -20,7 +20,15 @@ static const ShotTemplateInfo shotTable[] = {
         .optionDamage = 5
     },
 
-    // 2. Forward (to be implemented)
+    // 2. Forward (temp)
+    {
+        .srcX = 144.0f,
+        .srcY = 48.0f,
+        .frameW = 16.0f,
+        .frameH = 16.0f,
+        .mainDamage = 10,
+        .optionDamage = 15
+    },
 
     // 3. Spread
     {
@@ -94,7 +102,8 @@ static int SpawnProfileBullets(
     int frame, int type, int damage,
     std::span<const BulletStep> steps = {},
     float homingTurnRate = 0.0f,
-    float homingDelay = 0.0f
+    float homingDelay = 0.0f,
+    bool piercing = false
 ) {
     const int i = SpawnBullets(
         pool,
@@ -103,6 +112,7 @@ static int SpawnProfileBullets(
         homingTurnRate, homingDelay
     );
     SetBulletDamage(pool, i, damage);
+    if (piercing) SetBulletPiercing(pool, i, true);
     return i;
 }
 
@@ -168,6 +178,9 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
     //
     //         break;
     //     }
+    //     case ShotType::Forward: {
+    //         break;
+    //     }
     //     case ShotType::Spread: {
     //         break;
     //     }
@@ -178,7 +191,8 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
     constexpr int frame = 0;
     constexpr int type = 1;
 
-    int damage = GetShotTemplate(p.shotType).optionDamage;;
+    const int damage = GetShotTemplate(p.shotType).optionDamage;
+    int changedDamage = damage;
 
     switch (p.shotType) {
         case ShotType::Placeholder: {
@@ -189,6 +203,14 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
             constexpr float turnRate = 8.0f;
             constexpr float delay = 0.15f;
 
+            // Independent power increment (not stacked)
+            if (p.power >= 30 && p.power < Config::MAX_POWER) {
+                changedDamage += 5;
+            }
+            else if (p.power == Config::MAX_POWER) {
+                changedDamage += 10;
+            }
+
             for (int i = 0; i < p.activeOption; i++) {
                 SpawnProfileBullets(
                     pool,
@@ -197,11 +219,27 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
                 );
             }
 
+            break;
+        }
+        case ShotType::Forward: {
+            constexpr float speed = -700.0f;
+
             if (p.power >= 30 && p.power < Config::MAX_POWER) {
-                damage += 5;
+                changedDamage += 5;
             }
             else if (p.power == Config::MAX_POWER) {
-                damage += 10;
+                changedDamage += 10;
+            }
+
+            for (int i = 0; i < p.activeOption; i++) {
+                const float ox = p.option[i].x;
+                const float oy = p.option[i].y;
+
+                SpawnProfileBullets(
+                    pool,
+                    ox, oy, 0.0f, speed,
+                    frame, type, damage, {}, 0.0f, 0.0f, true
+                );
             }
 
             break;

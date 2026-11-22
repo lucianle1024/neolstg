@@ -24,6 +24,9 @@ int SpawnBullets(
     float homingDelay = 0.0f
 );
 void SetBulletDamage(BulletPool& pool, int i, int damage);
+void SetBulletPiercing(BulletPool& pool, int i, bool piercing);
+bool BulletHasHit(const BulletPool& pool, int i, int enemyId);
+void MarkBulletHit(BulletPool& pool, int i, int enemyId);
 void RemoveBullets(BulletPool& pool, int i);
 void UpdateBullets(
     BulletPool& pool,
