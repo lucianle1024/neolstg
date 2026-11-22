@@ -31,7 +31,7 @@ const PlayerTemplateInfo& GetPlayerTemplate(int index) {
 void RespawnPlayer(Player& p, float canvasW, float canvasH) {
     // Reset player position after death
     p.x = canvasW / 2.0f;
-    p.y = canvasH;
+    p.y = canvasH + 32.0f;
 
     // Lose some power
     p.power = std::max(0, p.power - 5);
@@ -62,7 +62,7 @@ void UpdatePlayer(
         return;
     }
 
-    constexpr float vy = -300.0f;
+    constexpr float vy = -120.0f;
 
     if (p.respawning) {
         p.y += vy * dt;

@@ -21,7 +21,7 @@ struct Config {
     static constexpr float AREA_OFFSET_X = 32.0f;
     static constexpr float AREA_OFFSET_Y = 16.0f;
 
-    static constexpr float PLAYER_SPAWN_Y = AREA_H - 10.0f;
+    static constexpr float PLAYER_SPAWN_Y = AREA_H - 24.0f;
 
     static constexpr int MAX_POWER = 50;
 };

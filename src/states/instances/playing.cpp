@@ -14,8 +14,8 @@ using namespace Collision;
 using namespace StateShared;
 
 namespace {
-    constexpr int SCORE_DISPLAY_STEP = 10;
-    constexpr float SCORE_STEP_INTERVAL = 1.0f / (60.0f * 2.0f);
+    constexpr int SCORE_DISPLAY_STEP = 500;
+    constexpr float SCORE_STEP_INTERVAL = 1.0f / 60.0f;
 
     void UpdateDisplayedScore(Player& player, float dt) {
         if (player.displayedScore >= player.score) {
