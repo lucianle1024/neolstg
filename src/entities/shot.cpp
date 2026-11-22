@@ -11,11 +11,13 @@ static const ShotTemplateInfo shotTable[] = {
     {},
 
     // 1. Homing (temp sprite)
-{
+    {
         .srcX = 144.0f,
         .srcY = 48.0f,
         .frameW = 16.0f,
         .frameH = 16.0f,
+        .mainDamage = 10,
+        .optionDamage = 5
     },
 
     // 2. Forward (to be implemented)
@@ -26,6 +28,8 @@ static const ShotTemplateInfo shotTable[] = {
         .srcY = 48.0f,
         .frameW = 16.0f,
         .frameH = 16.0f,
+        .mainDamage = 10,
+        .optionDamage = 10
     }
 };
 
@@ -84,7 +88,7 @@ void DrawShot(const Player& p, Texture2D& sheet) {
     }
 }
 
-static int SpawnOptionBullets(
+static int SpawnProfileBullets(
     BulletPool& pool,
     float x, float y, float vx, float vy,
     int frame, int type, int damage,
@@ -102,36 +106,11 @@ static int SpawnOptionBullets(
     return i;
 }
 
-static int GetShotDamage(ShotType type, int power) {
-    int base = 10;
-
-    switch (type) {
-        case ShotType::Placeholder: {
-            break;
-        }
-        case ShotType::Spread: {
-            base = 10;
-            break;
-        }
-        case ShotType::Homing: {
-            base = 5;
-            break;
-        }
-        default:
-            break;
-    }
-
-    // Optional shot damage change with powerup
-    // if (power >= n) {
-    //     return base + n;
-    // }
-
-    return base;
-}
-
 void ExecuteMainShoot(const Player& p, BulletPool& pool) {
     constexpr int frame = 0;
     constexpr int type = 0;
+
+    const int damage = GetShotTemplate(p.shotType).mainDamage;
 
     switch (p.shotType) {
         case ShotType::Placeholder: {
@@ -142,15 +121,11 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
             // constexpr float turnRate = 6.0f;   // radians/sec
             // constexpr float delay = 0.10f;     // fly straight briefly, then curve
             //
-            // SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed,
-            //              frame, type, {}, turnRate, delay);
-            //
-            // if (p.power >= 10) {
-            //     SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, -60.0f, speed,
-            //                  frame, type, {}, turnRate, delay);
-            //     SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f,  60.0f, speed,
-            //                  frame, type, {}, turnRate, delay);
-            // }
+            // SpawnProfileBullets(
+            //      pool,
+            //      p.x, p.y - 20.0f, 0.0f,
+            //      speed, frame, type, damage, {}, turnRate, delay
+            // );
             //
             // break;
         }
@@ -158,16 +133,40 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
             constexpr float speed = -900.0f;
 
             if (p.power < 20) {
-                SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed, frame, type);
+                SpawnProfileBullets(
+                    pool,
+                    p.x, p.y - 20.0f, 0.0f,
+                    speed, frame, type, damage
+                );
             }
             else if (p.power >= 20 && p.power < 40) {
-                SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, 0.0f, speed, frame, type);
-                SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f, 0.0f, speed, frame, type);
+                SpawnProfileBullets(
+                    pool,
+                    p.x - 10.0f, p.y - 20.0f, 0.0f,
+                    speed, frame, type, damage
+                );
+                SpawnProfileBullets(
+                    pool,
+                    p.x + 10.0f, p.y - 20.0f, 0.0f,
+                    speed, frame, type, damage
+                );
             }
             else if (p.power >= 40 && p.power <= Config::MAX_POWER) {
-                SpawnBullets(pool, p.x, p.y - 20.0f, 0.0f, speed, frame, type);
-                SpawnBullets(pool, p.x - 10.0f, p.y - 20.0f, -30.0f, speed, frame, type);
-                SpawnBullets(pool, p.x + 10.0f, p.y - 20.0f, 30.0f, speed, frame, type);
+                SpawnProfileBullets(
+                    pool,
+                    p.x, p.y - 20.0f, 0.0f,
+                    speed, frame, type, damage
+                );
+                SpawnProfileBullets(
+                    pool,
+                    p.x - 10.0f, p.y - 20.0f, -30.0f,
+                    speed, frame, type, damage
+                );
+                SpawnProfileBullets(
+                    pool,
+                    p.x + 10.0f, p.y - 20.0f, 30.0f,
+                    speed, frame, type, damage
+                );
             }
 
             break;
@@ -179,7 +178,7 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
     constexpr int frame = 0;
     constexpr int type = 1;
 
-    const int damage = GetShotDamage(p.shotType, p.power);
+    const int damage = GetShotTemplate(p.shotType).optionDamage;;
 
     switch (p.shotType) {
         case ShotType::Placeholder: {
@@ -191,7 +190,7 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
             constexpr float delay = 0.15f;
 
             for (int i = 0; i < p.activeOption; i++) {
-                SpawnOptionBullets(
+                SpawnProfileBullets(
                     pool,
                     p.option[i].x, p.option[i].y, 0.0f, speed,
                     frame, type, damage, {}, turnRate, delay
@@ -209,36 +208,36 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
                 float outerVX = spreadVX + ((i == 0) ? -20.0f : 20.0f);
 
                 if (p.power >= 10 && p.power < 30) {
-                    SpawnOptionBullets(
+                    SpawnProfileBullets(
                         pool,
                         p.option[i].x, p.option[i].y, 0.0f, speed,
                         frame, type, damage
                     );
                 }
                 else if (p.power >= 30 && p.power < Config::MAX_POWER) {
-                    SpawnOptionBullets(
+                    SpawnProfileBullets(
                         pool,
                         p.option[i].x, p.option[i].y, innerVX, speed,
                         frame, type, damage
                     );
-                    SpawnOptionBullets(
+                    SpawnProfileBullets(
                         pool,
                         p.option[i].x, p.option[i].y, outerVX, speed + 100.0f,
                         frame, type, damage
                     );
                 }
                 else if (p.power == Config::MAX_POWER) {
-                    SpawnOptionBullets(
+                    SpawnProfileBullets(
                         pool,
                         p.option[i].x, p.option[i].y, spreadVX - 40.0f, speed + 40.0f,
                         frame, type, damage
                     );
-                    SpawnOptionBullets(
+                    SpawnProfileBullets(
                         pool,
                         p.option[i].x, p.option[i].y, spreadVX, speed,
                         frame, type, damage
                     );
-                    SpawnOptionBullets(
+                    SpawnProfileBullets(
                         pool,
                         p.option[i].x, p.option[i].y, spreadVX + 40.0f, speed + 40.0f,
                         frame, type, damage

@@ -14,6 +14,7 @@ enum class ShotType {
 
 struct ShotTemplateInfo {
     float srcX, srcY, frameW, frameH;
+    int mainDamage, optionDamage;
 };
 
 struct Shot {

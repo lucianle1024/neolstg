@@ -19,7 +19,7 @@ static const BulletSpriteInfo playerBulletTable[] = {
         .damage = 10
     },
 
-    // 1. Forward shot
+    // 1. Temp option shot
     {
         .srcX = 64,
         .srcY = 48,
