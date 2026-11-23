@@ -7,6 +7,7 @@
 
 enum class GameMode {
     Menu,
+    ShotSelect,
     Playing,
     Settings,
     Scoreboard,

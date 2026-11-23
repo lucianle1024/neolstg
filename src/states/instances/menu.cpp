@@ -20,7 +20,7 @@ void Menu::Update(float dt, GameManager& gm) {
     if (IsKeyPressed(KEY_Z)) {
         if (selectedIndex == 0) {
             // Start Game
-            gm.RequestMode(GameMode::Playing);
+            gm.RequestMode(GameMode::ShotSelect);
         }
         else if (selectedIndex == 1) {
             assets.PlaySFX("ok");
@@ -41,7 +41,7 @@ void Menu::Draw() {
     std::string title = " [ Codename PsCl-98 (Prototype ver.) ]";
     auto titleColor = WHITE;
     float centerX = -1.0f;
-    float columnX = -1.0f;
+    float columnX = 100.0f;
     float titleX = -1.0f;
     float titleY = 30.0f;
     float optionStartY = 200.0f;

@@ -129,6 +129,8 @@ add_executable(${PROJECT_NAME}
         src/states/core/game_mode.h
         src/states/core/game_manager.h
         src/states/core/game_manager.cpp
+        src/states/instances/shot_select.h
+        src/states/instances/shot_select.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

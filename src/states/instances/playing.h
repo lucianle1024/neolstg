@@ -9,22 +9,23 @@
 #include "../../systems/hotloader.h"
 #endif
 
+#include "raylib.h"
 #include <vector>
 #include <string>
-#include "raylib.h"
 #include "../../systems/assets.h"
 #include "../../systems/script.h"
+#include "../../systems/config.h"
+#include "../../systems/score.h"
+#include "../../systems/bg.h"
+#include "../../systems/debug.h"
+#include "../../systems/game_settings.h"
 #include "../../entities/player.h"
 #include "../../entities/bullets.h"
 #include "../../entities/enemy.h"
 #include "../../entities/vfx.h"
 #include "../../entities/item.h"
 #include "../../entities/bomb.h"
-#include "../../systems/config.h"
-#include "../../systems/score.h"
-#include "../../systems/bg.h"
-#include "../../systems/debug.h"
-#include "../../systems/game_settings.h"
+#include "../../entity_data/shot_data.h"
 
 class GameManager;
 
@@ -44,6 +45,8 @@ private:
     ScoreSystem& scoreSystem;
     Debug& debug;
     const GameSettings& gameSettings;
+
+    ShotType selectedType = ShotType::Homing;
 
     Script script;
 
@@ -118,6 +121,7 @@ public:
     void Exit();
     void Reset();
 
+    void SetShotType(ShotType type) { selectedType = type; }
     [[nodiscard]] int GetCurrentStage() const { return currentStageIndex; }
     [[nodiscard]] int GetStageFrames() const { return stageFrames; }
 };

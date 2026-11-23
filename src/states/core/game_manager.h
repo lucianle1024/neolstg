@@ -7,6 +7,7 @@
 
 #include "game_mode.h"
 #include "../instances/menu.h"
+#include "../instances/shot_select.h"
 #include "../instances/playing.h"
 #include "../instances/settings.h"
 #include "../instances/scoreboard.h"
@@ -20,6 +21,7 @@ public:
     bool quit = false;
 
     Menu menu;
+    ShotSelect shotSelect;
     Playing playing;
     Settings settings;
     Scoreboard scoreboard;
@@ -31,6 +33,7 @@ public:
         Debug& debug,
         GameSettings& gameSettings
     ) : menu(assets),
+        shotSelect(assets),
         playing(assets, scoreSystem, debug, gameSettings),
         settings(assets, gameSettings),
         scoreboard(assets, scoreSystem),

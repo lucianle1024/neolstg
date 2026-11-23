@@ -19,6 +19,9 @@ void GameManager::ApplyModeTransition() {
         case GameMode::Menu:
             menu.Enter();
             break;
+        case GameMode::ShotSelect:
+            shotSelect.Enter();
+            break;
         case GameMode::Playing:
             playing.Enter();
             break;
@@ -47,6 +50,9 @@ void GameManager::Update(float dt) {
     switch (currentMode) {
         case GameMode::Menu:
             menu.Update(dt, *this);
+            break;
+        case GameMode::ShotSelect:
+            shotSelect.Update(dt, *this);
             break;
         case GameMode::Playing:
             playing.Update(dt, *this);
@@ -77,6 +83,9 @@ void GameManager::Draw() {
         case GameMode::Menu:
             menu.Draw();
             break;
+        case GameMode::ShotSelect:
+            shotSelect.Draw();
+            break;
         case GameMode::Playing:
             playing.Draw();
             break;
@@ -98,6 +107,8 @@ std::string GameManager::GetCurrentModeName() const {
     switch (currentMode) {
         case GameMode::Menu:
             return "menu";
+        case GameMode::ShotSelect:
+            return "shot_select";
         case GameMode::Playing:
             return "playing";
         case GameMode::Settings:
