@@ -15,12 +15,30 @@ static const BulletSpriteInfo playerBulletTable[] = {
         .srcY = 25,
         .frameW = 12,
         .frameH = 13,
-        .hitboxR = 3.0f,
+        .hitboxR = 4.0f,
     },
 
-    // 1. Temp option shot
+    // 1. Homing shot
     {
         .srcX = 64,
+        .srcY = 48,
+        .frameW = 16,
+        .frameH = 16,
+        .hitboxR = 4.0f,
+    },
+
+    // 2. Forward shot
+    {
+        .srcX = 130,
+        .srcY = 24,
+        .frameW = 12,
+        .frameH = 15,
+        .hitboxR = 4.0f,
+    },
+
+    // 3. Forward shot
+    {
+        .srcX = 0,
         .srcY = 48,
         .frameW = 16,
         .frameH = 16,

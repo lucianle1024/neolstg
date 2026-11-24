@@ -104,7 +104,7 @@ void UpdatePlayer(
         }
 
         if (p.optionCooldown <= 0.0f) {
-            p.optionCooldown = 0.25f;
+            p.optionCooldown = GetShotTemplate(p.shotType).fireRate;
             ExecuteOptionShoot(p, playerBulletPool);
         }
     }

@@ -137,13 +137,13 @@ void DrawHUD(const Player& p, Texture2D& sheet, int highScore) {
     DrawHUDElement(sheet, HUDType::Power, powerLabelX, lineBreakY, YELLOW);
 
     // power value (quick debug)
-    DrawText(
-        TextFormat("%d", p.power),
-        static_cast<int>(powerLabelX + powerLabelW + 10.0f),
-        static_cast<int>(lineBreakY),
-        16,
-        YELLOW
-    );
+    // DrawText(
+    //     TextFormat("%d", p.power),
+    //     static_cast<int>(powerLabelX + powerLabelW + 10.0f),
+    //     static_cast<int>(lineBreakY),
+    //     16,
+    //     YELLOW
+    // );
 
     float powerBarW = 128.0f;
     float powerBarH = 8.0f;
@@ -159,7 +159,7 @@ void DrawHUD(const Player& p, Texture2D& sheet, int highScore) {
         static_cast<int>(lineBreakY) + powerBarOffsetY,
         static_cast<int>(powerBarW),
         static_cast<int>(powerBarH),
-        RED
+        BLACK
     );
 
     // Power bar fill
@@ -168,7 +168,7 @@ void DrawHUD(const Player& p, Texture2D& sheet, int highScore) {
         static_cast<int>(lineBreakY) + powerBarOffsetY,
         static_cast<int>(powerBarW * powerFill),
         static_cast<int>(powerBarH),
-        GREEN
+        WHITE
     );
 
     lineBreakY += spacingY;

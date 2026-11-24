@@ -12,22 +12,24 @@ static const ShotTemplateInfo shotTable[] = {
 
     // 1. Homing (temp)
     {
-        .srcX = 144.0f,
+        .srcX = 128.0f,
         .srcY = 48.0f,
         .frameW = 16.0f,
         .frameH = 16.0f,
         .mainDamage = 10,
-        .optionDamage = 5
+        .optionDamage = 5,
+        .fireRate = 0.20f
     },
 
     // 2. Forward (temp)
     {
-        .srcX = 144.0f,
+        .srcX = 160.0f,
         .srcY = 48.0f,
         .frameW = 16.0f,
         .frameH = 16.0f,
         .mainDamage = 10,
-        .optionDamage = 15
+        .optionDamage = 15,
+        .fireRate = 0.10f
     },
 
     // 3. Spread
@@ -37,7 +39,8 @@ static const ShotTemplateInfo shotTable[] = {
         .frameW = 16.0f,
         .frameH = 16.0f,
         .mainDamage = 10,
-        .optionDamage = 10
+        .optionDamage = 10,
+        .fireRate = 0.25f
     }
 };
 
@@ -189,7 +192,6 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
 
 void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
     constexpr int frame = 0;
-    constexpr int type = 1;
 
     const int damage = GetShotTemplate(p.shotType).optionDamage;
     int changedDamage = damage;
@@ -199,6 +201,7 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
             break;
         }
         case ShotType::Homing: {
+            constexpr int type = 1;
             constexpr float speed = -420.0f;
             constexpr float turnRate = 8.0f;
             constexpr float delay = 0.15f;
@@ -222,6 +225,7 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
             break;
         }
         case ShotType::Forward: {
+            constexpr int type = 2;
             constexpr float speed = -700.0f;
 
             if (p.power >= 30 && p.power < Config::MAX_POWER) {
@@ -245,6 +249,7 @@ void ExecuteOptionShoot(const Player& p, BulletPool& pool) {
             break;
         }
         case ShotType::Spread: {
+            constexpr int type = 3;
             constexpr float speed = -600.0f;
 
             for (int i = 0; i < p.activeOption; i++) {
