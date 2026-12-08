@@ -1,0 +1,17 @@
+# JetBrains / CLion
+.idea/
+cmake-build-*/
+
+# Build artifacts
+build/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# OS files
+.DS_Store
+Thumbs.db
