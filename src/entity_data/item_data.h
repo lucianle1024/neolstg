@@ -22,6 +22,8 @@ struct Item {
     float y = 0.0f;
     float vx = 0.0f;
     float vy = -120.0f;
+    float burstTime = 0.0f;
+    float burstTimer = 0.0f;
 };
 
 struct ItemPool {

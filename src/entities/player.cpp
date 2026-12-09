@@ -33,9 +33,6 @@ void RespawnPlayer(Player& p, float canvasW, float canvasH) {
     p.x = canvasW / 2.0f;
     p.y = canvasH + 32.0f;
 
-    // Lose some power
-    p.power = std::max(0, p.power - 5);
-
     // Invincibility window
     p.invincible = true;
     p.invTimer = 2.0f;

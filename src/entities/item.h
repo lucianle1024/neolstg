@@ -12,7 +12,14 @@ const ItemTemplateInfo& GetItemTemplate(int index);
 void SpawnItem(
     ItemPool& pool, ItemType type,
     float x, float y,
-    float vx = 0.0f, float vy = -120.0f
+    float vx = 0.0f, float vy = -120.0f,
+    float burstTime = 0.0f
+);
+void SpawnItemBurst(
+    ItemPool& pool, ItemType type,
+    int count,
+    float x, float y,
+    float speed, float burstTime = 0.5f
 );
 void RemoveItem(ItemPool& pool, int i);
 void UpdateItem(ItemPool& pool, float dt, float areaH);

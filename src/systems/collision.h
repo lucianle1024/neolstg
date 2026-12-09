@@ -8,7 +8,6 @@
 #include "script.h"
 #include "debug.h"
 #include "../entities/player.h"
-#include "../entities/enemy.h"
 #include "../entities/bullets.h"
 #include "../entities/item.h"
 #include "../entities/vfx.h"
@@ -24,6 +23,15 @@ namespace Collision {
         Script& script,
         Assets& assets,
         Debug& debug
+    );
+
+    void KillPlayer(
+        Player& player,
+        VFXPool& vfxPool,
+        ItemPool& itemPool,
+        BulletPool& enemyBulletPool,
+        Assets& assets,
+        float deathTime
     );
 }
 

@@ -3,6 +3,7 @@
 //
 
 #include "item.h"
+#include <cmath>
 
 static const ItemTemplateInfo itemTable[] {
     // 0. Placeholder
@@ -35,7 +36,11 @@ const ItemTemplateInfo& GetItemTemplate(int index) {
 }
 
 void SpawnItem(
-    ItemPool& pool, ItemType type, float x, float y, float vx, float vy) {
+    ItemPool& pool, ItemType type,
+    float x, float y,
+    float vx, float vy,
+    float burstTime
+) {
     if (pool.count >= ItemPool::MAX) return; // Prevent crash if array is full
 
     // Set default value
@@ -46,8 +51,25 @@ void SpawnItem(
     pool.items[pool.count].y = y;
     pool.items[pool.count].vx = vx;
     pool.items[pool.count].vy = vy;
+    pool.items[pool.count].burstTime = burstTime;
 
     pool.count++;
+}
+
+void SpawnItemBurst(
+    ItemPool& pool, ItemType type,
+    int count,
+    float x, float y,
+    float speed, float burstTime
+) {
+    constexpr float arcStart = -150.0f * DEG2RAD;   // up-left
+    constexpr float arcEnd = -30.0f * DEG2RAD;      // up-right
+
+    for (int i = 0; i < count; i++) {
+        float t = (count == 1) ? 0.5f : static_cast<float>(i) / static_cast<float>(count - 1);
+        float a = std::lerp(arcStart, arcEnd, t);
+        SpawnItem(pool, type, x, y, std::cos(a) * speed, std::sin(a) * speed, burstTime);
+    }
 }
 
 void RemoveItem(ItemPool& pool, int i) {
@@ -57,11 +79,21 @@ void RemoveItem(ItemPool& pool, int i) {
 
 void UpdateItem(ItemPool& pool, float dt, float areaH) {
     constexpr float gravity = 120.0f;
+    constexpr float maxFallSpeed = 160.0f;
 
     for (int i = pool.count - 1; i >= 0; i--) {
         auto& item = pool.items[i];
 
-        item.vy += gravity * dt;
+
+        item.vy = std::min(item.vy + gravity * dt, maxFallSpeed);
+        if (item.burstTime > 0.0f) {
+            item.burstTimer += dt;
+            if (item.burstTimer >= item.burstTime) {
+                item.vx = 0.0f;
+                item.vy = 0.0f;
+                item.burstTime = 0.0f;
+            }
+        }
         item.x += item.vx * dt;
         item.y += item.vy * dt;
 

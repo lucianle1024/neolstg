@@ -35,7 +35,7 @@ struct BulletStep {
 };
 
 struct BulletPool {
-    static constexpr int MAX = 1024;
+    static constexpr int MAX = 8192;
     static constexpr int MAX_STEPS = 4;
     static constexpr int MAX_PIERCE_HITS = 8;
     int count = 0;

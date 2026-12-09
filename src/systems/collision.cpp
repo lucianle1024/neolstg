@@ -10,6 +10,31 @@
 #include "../entities/item.h"
 
 namespace Collision {
+    void KillPlayer(
+        Player& player,
+        VFXPool& vfxPool,
+        ItemPool& itemPool,
+        BulletPool& enemyBulletPool,
+        Assets& assets,
+        float deathTime
+    ) {
+        player.lives -= 1;
+        assets.PlaySFX("player_dead");
+
+        if (player.lives < 0) return;  // game over: no drops
+
+        SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
+        ClearBullets(enemyBulletPool);
+
+        // Lose power now, drop exactly what was lost
+        int lost = std::min(player.power, 5);
+        player.power -= lost;
+        SpawnItemBurst(itemPool, ItemType::Power, lost, player.x, player.y, 150.0f);
+
+        player.deathTimer = deathTime;
+        player.invincible = true;
+    }
+
     void CheckCollision(
         Player& player,
         EnemyPool& enemyPool,
@@ -98,18 +123,8 @@ namespace Collision {
                 )) {
                     debug.hit = true;
                     if (!player.invincible && !debug.invincible) {
-                        player.lives -= 1;
                         RemoveBullets(enemyBulletPool, b);
-                        assets.PlaySFX("player_dead");
-
-                        if (player.lives >= 0) {
-                            SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
-
-                            ClearBullets(enemyBulletPool);
-
-                            player.deathTimer = 0.5f;
-                            player.invincible = true;
-                        }
+                        KillPlayer(player, vfxPool, itemPool, enemyBulletPool, assets, 0.5f);
                         break; // Stop checking when player is invincible
                     }
                 }
@@ -137,21 +152,7 @@ namespace Collision {
                 )) {
                     debug.hit = true;
                     if (!player.invincible && !debug.invincible) {
-                        player.lives -= 1;
-                        assets.PlaySFX("player_dead");
-
-                        for (int b = playerBulletPool.count - 1; b >= 0; b--) {
-                            RemoveBullets(enemyBulletPool, b);
-                        }
-
-                        if (player.lives >= 0) {
-                            SpawnVFX(vfxPool, VFXType::PlayerDead, player.x, player.y);
-
-                            ClearBullets(enemyBulletPool);
-
-                            player.deathTimer = 1.0f;
-                            player.invincible = true;
-                        }
+                        KillPlayer(player, vfxPool, itemPool, enemyBulletPool, assets, 1.0f);
                         break;
                     }
                 }
@@ -159,29 +160,31 @@ namespace Collision {
         }
 
         // Player vs Items (Collection)
-        for (int i = itemPool.count - 1; i >= 0; i--) {
-            auto& item = itemPool.items[i];
+        if (player.deathTimer <= 0.0f) {
+            for (int i = itemPool.count - 1; i >= 0; i--) {
+                auto& item = itemPool.items[i];
 
-            const auto& itemInTable = GetItemTemplate(static_cast<int>(item.type));
-            float itemR = itemInTable.hitboxR;
+                const auto& itemInTable = GetItemTemplate(static_cast<int>(item.type));
+                float itemR = itemInTable.hitboxR;
 
-            const auto& playerInTable = GetPlayerTemplate(static_cast<int>(player.type));
-            float playerR = playerInTable.collectR;
+                const auto& playerInTable = GetPlayerTemplate(static_cast<int>(player.type));
+                float playerR = playerInTable.collectR;
 
-            if (CheckCollisionCircles(
-                Vector2{player.x, player.y},
-                playerR,
-                Vector2{item.x, item.y},
-                itemR
-            )) {
-                if (item.type == ItemType::Power) {
-                    player.power = std::min(player.power + 1, Config::MAX_POWER);
+                if (CheckCollisionCircles(
+                    Vector2{player.x, player.y},
+                    playerR,
+                    Vector2{item.x, item.y},
+                    itemR
+                )) {
+                    if (item.type == ItemType::Power) {
+                        player.power = std::min(player.power + 1, Config::MAX_POWER);
+                    }
+                    else if (item.type == ItemType::Score) {
+                        player.score += 10000;
+                    }
+                    assets.PlaySFX("item_collect");
+                    RemoveItem(itemPool, i);
                 }
-                else if (item.type == ItemType::Score) {
-                    player.score += 100;
-                }
-                assets.PlaySFX("item_collect");
-                RemoveItem(itemPool, i);
             }
         }
     }
