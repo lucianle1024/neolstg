@@ -197,6 +197,10 @@ void Playing::Update(float dt, GameManager& gm) {
 
     if (!debug.pause) {
         script.Update();
+        
+        if (bomb.active && GetBombTemplate(static_cast<int>(bomb.type)).clearBullets) {
+            ClearBullets(enemyBulletPool);
+        }
     }
 }
 

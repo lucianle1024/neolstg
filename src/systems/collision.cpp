@@ -27,9 +27,9 @@ namespace Collision {
         ClearBullets(enemyBulletPool);
 
         // Lose power now, drop exactly what was lost
-        int lost = std::min(player.power, 5);
+        int lost = std::min(player.power, 10);
         player.power -= lost;
-        SpawnItemBurst(itemPool, ItemType::Power, lost, player.x, player.y, 150.0f);
+        SpawnItemBurst(itemPool, ItemType::Power, 5, player.x, player.y, 150.0f);
 
         player.deathTimer = deathTime;
         player.invincible = true;
