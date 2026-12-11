@@ -15,7 +15,6 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include <type_traits>
 #include <vector>
 
 using json = nlohmann::json;
@@ -87,83 +86,117 @@ namespace {
         enemyBullets = std::move(newEnemy);
         return true;
     }
-
-    // names[i] belongs to enum value i + 1 (0 is Placeholder).
-    // Only sprite fields are overwritten, so stats set in C++ survive.
-    template <size_t N, class Edit, class Fill>
-    bool LoadNamed(const json& j, const std::string (&names)[N], Edit edit, Fill fill) {
-        using Info = std::remove_reference_t<decltype(edit(1))>;
-        std::array<Info, N> staged{};
-
-        for (size_t i = 0; i < N; i++) {
-            const json& e = j.at(names[i]);
-            Info& info = staged[i];
-            info = edit(static_cast<int>(i) + 1);
-
-            info.srcX = e.at("x").get<float>();
-            info.srcY = e.at("y").get<float>();
-            info.frameW = e.at("w").get<float>();
-            info.frameH = e.at("h").get<float>();
-            if (info.frameW <= 0.0f || info.frameH <= 0.0f) {
-                throw std::runtime_error("bad size: " + names[i]);
-            }
-            fill(info, e);
-        }
-
-        for (size_t i = 0; i < N; i++) edit(static_cast<int>(i) + 1) = staged[i];
-        return true;
-    }
-
+    
     float Positive(const json& e, const char* key) {
         const float v = e.at(key).get<float>();
         if (v <= 0.0f) throw std::runtime_error(std::string(key) + " must be positive");
         return v;
     }
 
-    bool Apply(int file, const json& j) {
-        const auto none = [](auto&, const json&) {};
+    void ReadRect(const json& e, float& x, float& y, float& w, float& h) {
+        x = e.at("x").get<float>();
+        y = e.at("y").get<float>();
+        w = Positive(e, "w");
+        h = Positive(e, "h");
+    }
 
+    // Enum value 0 is Placeholder, so entries start at 1.
+    // Each loader fills copies first and assigns only if nothing threw.
+    bool LoadPlayer(const json& j) {
+        PlayerTemplateInfo info = GetPlayerTemplate(1);
+        const json& e = j.at("player1");
+
+        ReadRect(e, info.srcX, info.srcY, info.frameW, info.frameH);
+        info.hitboxR = Positive(e, "hitbox");
+        info.collectR = Positive(e, "collect");
+
+        GetPlayerTemplate(1) = info;
+        return true;
+    }
+
+    bool LoadEnemies(const json& j) {
+        EnemyTemplateInfo info = GetEnemyTemplate(1);
+        const json& e = j.at("entity1");
+
+        ReadRect(e, info.srcX, info.srcY, info.frameW, info.frameH);
+        info.frameGap = e.at("gap").get<float>();
+        info.maxFrames = static_cast<int>(Positive(e, "frames"));
+        info.animSpeed = Positive(e, "anim_speed");
+        info.hitboxR = Positive(e, "hitbox");
+
+        GetEnemyTemplate(1) = info;
+        return true;
+    }
+
+    bool LoadItems(const json& j) {
+        const char* names[] = {"power", "score"};
+        ItemTemplateInfo staged[2];
+
+        for (int i = 0; i < 2; i++) {
+            ItemTemplateInfo& info = staged[i];
+            info = GetItemTemplate(i + 1);
+            const json& e = j.at(names[i]);
+
+            ReadRect(e, info.srcX, info.srcY, info.frameW, info.frameH);
+            info.hitboxR = Positive(e, "hitbox");
+        }
+
+        for (int i = 0; i < 2; i++) {
+            GetItemTemplate(i + 1) = staged[i];
+        }
+        return true;
+    }
+
+    bool LoadVFX(const json& j) {
+        const char* names[] = {"enemy_hit", "enemy_dead", "player_dead"};
+        VFXTemplateInfo staged[3];
+
+        for (int i = 0; i < 3; i++) {
+            VFXTemplateInfo& info = staged[i];
+            info = GetVFXTemplate(i + 1);
+            const json& e = j.at(names[i]);
+
+            ReadRect(e, info.srcX, info.srcY, info.frameW, info.frameH);
+            const std::string sheet = e.at("sheet").get<std::string>();
+            if (sheet != "objects" && sheet != "player") {
+                throw std::runtime_error("unknown sheet: " + sheet);
+            }
+            info.textureIndex = (sheet == "objects") ? 0 : 1;
+            info.maxFrames = static_cast<int>(Positive(e, "frames"));
+            info.animSpeed = Positive(e, "anim_speed");
+            info.vy = e.at("vy").get<float>();
+        }
+
+        for (int i = 0; i < 3; i++) {
+            GetVFXTemplate(i + 1) = staged[i];
+        }
+        return true;
+    }
+
+    bool LoadShots(const json& j) {
+        const char* names[] = {"homing", "forward", "spread"};
+        ShotTemplateInfo staged[3];
+
+        for (int i = 0; i < 3; i++) {
+            ShotTemplateInfo& info = staged[i];
+            info = EditShotTemplate(i + 1);
+            ReadRect(j.at(names[i]), info.srcX, info.srcY, info.frameW, info.frameH);
+        }
+
+        for (int i = 0; i < 3; i++) {
+            EditShotTemplate(i + 1) = staged[i];
+        }
+        return true;
+    }
+
+    bool Apply(int file, const json& j) {
         switch (file) {
             case 0: return LoadBullets(j);
-            case 1: {
-                static const std::string names[] = {"player1"};
-                return LoadNamed(j, names, GetPlayerTemplate, [](auto& i, const json& e) {
-                    i.hitboxR = Positive(e, "hitbox");
-                    i.collectR = Positive(e, "collect");
-                });
-            }
-            case 2: {
-                static const std::string names[] = {"entity1"};
-                return LoadNamed(j, names, GetEnemyTemplate, [](auto& i, const json& e) {
-                    i.frameGap = e.at("gap").get<float>();
-                    i.maxFrames = static_cast<int>(Positive(e, "frames"));
-                    i.animSpeed = Positive(e, "anim_speed");
-                    i.hitboxR = Positive(e, "hitbox");
-                });
-            }
-            case 3: {
-                static const std::string names[] = {"power", "score"};
-                return LoadNamed(j, names, GetItemTemplate, [](auto& i, const json& e) {
-                    i.hitboxR = Positive(e, "hitbox");
-                });
-            }
-            case 4: {
-                static const std::string names[] = {"enemy_hit", "enemy_dead", "player_dead"};
-                return LoadNamed(j, names, GetVFXTemplate, [](auto& i, const json& e) {
-                    const auto sheet = e.at("sheet").get<std::string>();
-                    if (sheet != "objects" && sheet != "player") {
-                        throw std::runtime_error("unknown sheet: " + sheet);
-                    }
-                    i.textureIndex = (sheet == "objects") ? 0 : 1;
-                    i.maxFrames = static_cast<int>(Positive(e, "frames"));
-                    i.animSpeed = Positive(e, "anim_speed");
-                    i.vy = e.at("vy").get<float>();
-                });
-            }
-            case 5: {
-                static const std::string names[] = {"homing", "forward", "spread"};
-                return LoadNamed(j, names, EditShotTemplate, none);
-            }
+            case 1: return LoadPlayer(j);
+            case 2: return LoadEnemies(j);
+            case 3: return LoadItems(j);
+            case 4: return LoadVFX(j);
+            case 5: return LoadShots(j);
             default: return false;
         }
     }
