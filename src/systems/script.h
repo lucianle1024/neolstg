@@ -9,7 +9,6 @@
 #include <string>
 #include "game_settings.h"
 #include "../entities/player.h"
-#include "../entities/enemy.h"
 #include "../entities/bullets.h"
 #include "../entities/item.h"
 #include "../systems/bg.h"

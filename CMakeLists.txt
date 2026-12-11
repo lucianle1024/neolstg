@@ -131,6 +131,8 @@ add_executable(${PROJECT_NAME}
         src/states/core/game_manager.cpp
         src/states/instances/shot_select.h
         src/states/instances/shot_select.cpp
+        src/systems/props.h
+        src/systems/props.cpp
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

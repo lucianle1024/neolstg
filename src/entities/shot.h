@@ -9,7 +9,8 @@
 #include "player.h"
 #include "bullets.h"
 
-const ShotTemplateInfo& GetShotTemplate(ShotType type);
+ShotTemplateInfo& GetShotTemplate(ShotType type);
+ShotTemplateInfo& EditShotTemplate(int index);
 void UpdateShot(Player& p, float dt);
 void DrawShot(const Player& p, Texture2D& sheet);
 void ExecuteMainShoot(const Player& p, BulletPool& pool);

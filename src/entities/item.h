@@ -8,7 +8,7 @@
 #include <raylib.h>
 #include "../entity_data/item_data.h"
 
-const ItemTemplateInfo& GetItemTemplate(int index);
+ItemTemplateInfo& GetItemTemplate(int index);
 void SpawnItem(
     ItemPool& pool, ItemType type,
     float x, float y,

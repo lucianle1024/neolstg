@@ -5,33 +5,9 @@
 #include "item.h"
 #include <cmath>
 
-static const ItemTemplateInfo itemTable[] {
-    // 0. Placeholder
-    {},
+static ItemTemplateInfo itemTable[3] {};
 
-    // 1. Power
-    {
-        .frame = 0,
-        .srcX = 0.0f,
-        .srcY = 0.0f,
-        .frameW = 16.0f,
-        .frameH = 16.0f,
-        .hitboxR = 8.0f
-    },
-
-    // 2. Score
-    {
-        .frame = 1,
-        .srcX = 0.0f,
-        .srcY = 0.0f,
-        .frameW = 16.0f,
-        .frameH = 16.0f,
-        .hitboxR = 8.0f
-    },
-
-};
-
-const ItemTemplateInfo& GetItemTemplate(int index) {
+ItemTemplateInfo& GetItemTemplate(int index) {
     return itemTable[index];
 }
 
@@ -110,7 +86,7 @@ void DrawItem(const ItemPool& pool, Texture2D& sheet) {
         const auto& itemProps = GetItemTemplate(static_cast<int>(item.type));
 
         Rectangle src = {
-            .x = static_cast<float>(itemProps.frame) * itemProps.frameW,
+            .x = itemProps.srcX * itemProps.frameW,
             .y = itemProps.srcY,
             .width = itemProps.frameW,
             .height = itemProps.frameH

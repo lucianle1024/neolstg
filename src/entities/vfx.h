@@ -8,7 +8,7 @@
 #include <raylib.h>
 #include "../entity_data/vfx_data.h"
 
-const VFXTemplateInfo& GetVFXTemplate(int index);
+VFXTemplateInfo& GetVFXTemplate(int index);
 void SpawnVFX(VFXPool& pool, VFXType type, float x, float y);
 void RemoveVFX(VFXPool& pool, int i);
 void UpdateVFX(VFXPool& pool, float dt);

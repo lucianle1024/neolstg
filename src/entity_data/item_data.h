@@ -12,7 +12,6 @@ enum class ItemType {
 };
 
 struct ItemTemplateInfo {
-    int frame;
     float srcX, srcY, frameW, frameH, hitboxR;
 };
 

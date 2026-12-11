@@ -1,0 +1,12 @@
+{
+  "player": [
+    { "name": "main",    "x": 67,  "y": 25, "w": 12, "h": 13, "hitbox": 4 },
+    { "name": "homing",  "x": 64,  "y": 48, "w": 16, "h": 16, "hitbox": 4 },
+    { "name": "forward", "x": 130, "y": 24, "w": 12, "h": 15, "hitbox": 4 },
+    { "name": "spread",  "x": 0,   "y": 48, "w": 16, "h": 16, "hitbox": 4 }
+  ],
+  "enemy": [
+    { "name": "basic_a", "x": 0, "y": 96, "w": 16, "h": 16, "hitbox": 4 },
+    { "name": "basic_b", "x": 0, "y": 48, "w": 16, "h": 16, "hitbox": 4 }
+  ]
+}

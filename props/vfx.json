@@ -1,0 +1,5 @@
+{
+  "enemy_hit":   { "sheet": "objects", "x": 0,   "y": 72, "w": 16, "h": 16, "frames": 4, "anim_speed": 0.05, "vy": -120 },
+  "enemy_dead":  { "sheet": "objects", "x": 256, "y": 0,  "w": 32, "h": 32, "frames": 8, "anim_speed": 0.1,  "vy": 0 },
+  "player_dead": { "sheet": "player",  "x": 128, "y": 0,  "w": 32, "h": 47, "frames": 6, "anim_speed": 0.1,  "vy": 0 }
+}

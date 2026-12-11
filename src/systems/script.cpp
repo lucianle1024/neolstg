@@ -4,6 +4,8 @@
 
 #include <iostream>
 #include "script.h"
+#include "assets.h"
+#include "../entities/enemy.h"
 
 void Script::Init(
     Player& player,
