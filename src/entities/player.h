@@ -8,9 +8,8 @@
 #include <raylib.h>
 #include "bullets.h"
 #include "../entity_data/player_data.h"
-#include "../systems/assets.h"
 
-const PlayerTemplateInfo& GetPlayerTemplate(int index);
+PlayerTemplateInfo& GetPlayerTemplate(int index);
 void RespawnPlayer(Player& p, float canvasW, float canvasH);
 void UpdatePlayer(
     Player& p,

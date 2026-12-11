@@ -9,6 +9,7 @@
 #include "../systems/hud.h"
 #include "../systems/debug.h"
 #include "../systems/game_settings.h"
+#include "../systems/props.h"
 #include "../states/core/game_manager.h"
 
 int main() {
@@ -38,6 +39,11 @@ int main() {
     // Load assets manager
     Assets assets;
     assets.LoadAllAssets();
+    
+    if (!Props::LoadAll()) {
+        CloseWindow();
+        return 1;
+    }
 
     ScoreSystem scoreSystem;
     scoreSystem.Init();

@@ -81,7 +81,7 @@ void Playing::Reset() {
     player.x = Config::AREA_W / 2.0f;
     player.y = Config::PLAYER_SPAWN_Y;
     player.lives = gameSettings.liveStock;
-    player.power = 39;
+    player.power = 50;
     player.bombs = gameSettings.bombStock;
     player.shotType = selectedType;
 
@@ -197,7 +197,7 @@ void Playing::Update(float dt, GameManager& gm) {
 
     if (!debug.pause) {
         script.Update();
-        
+
         if (bomb.active && GetBombTemplate(static_cast<int>(bomb.type)).clearBullets) {
             ClearBullets(enemyBulletPool);
         }

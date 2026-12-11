@@ -9,7 +9,7 @@
 #include <span>
 #include "../entity_data/enemy_data.h"
 
-const EnemyTemplateInfo& GetEnemyTemplate(int index);
+EnemyTemplateInfo& GetEnemyTemplate(int index);
 int SpawnEnemy(
     EnemyPool& pool,
     EnemyType type,

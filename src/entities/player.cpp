@@ -7,24 +7,21 @@
 #include "player.h"
 #include "shot.h"
 #include "../systems/config.h"
+#include "../systems/assets.h"
 
-static const PlayerTemplateInfo playerTable[] {
+static PlayerTemplateInfo playerTable[] {
     // 0. Player0
     {},
 
     // 1. Player1
     { 
-        .spriteName = "player_sprite", 
-        .frameW = 32.0f, 
-        .frameH = 48.0f, 
-        .hitboxR = 4.0f,
-        .collectR = 12.0f,
+        .spriteName = "player_sprite",
         .moveSpeed = 300.0f, 
         .focusSpeed = 150.0f
     }
 };
 
-const PlayerTemplateInfo& GetPlayerTemplate(int index) {
+PlayerTemplateInfo& GetPlayerTemplate(int index) {
     return playerTable[index];
 }
 
@@ -130,8 +127,8 @@ void DrawPlayer(const Player& p, Texture2D& sheet) {
     const auto& playerProps = GetPlayerTemplate(static_cast<int>(p.type));
     
     Rectangle src = {
-        .x = p.spriteFrame * playerProps.frameW, 
-        .y = 0, 
+        .x = playerProps.srcX + p.spriteFrame * playerProps.frameW,
+        .y = playerProps.srcY,
         .width = playerProps.frameW, 
         .height = playerProps.frameH
     };

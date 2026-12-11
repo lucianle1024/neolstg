@@ -4,37 +4,9 @@
 
 #include "vfx.h"
 
-static const VFXTemplateInfo vfxTable[] {
-    // 0. Placeholder
-    {},
-  
-    // 1. Enemy hit
-    {
-        .srcX = 0.0f, .srcY = 72.0f,
-        .frameW = 16.0f, .frameH = 16.0f,
-        .maxFrames = 4, .animSpeed = 0.05f,
-        .textureIndex = 0, .vy = -120.0f
-    },
+static VFXTemplateInfo vfxTable[4] {};
 
-    // 2. Enemy dead
-    {
-        .srcX = 256.0f, .srcY = 0.0f,
-        .frameW = 32.0f, .frameH = 32.0f,
-        .maxFrames = 8, .animSpeed = 0.1f,
-        .textureIndex = 0, .vy = 0.0f
-    },
-
-    // 3. Player dead
-    {
-        .srcX = 128.0f, .srcY = 0.0f,
-        .frameW = 32.0f, .frameH = 47.0f,
-        .maxFrames = 6, .animSpeed = 0.1f,
-        .textureIndex = 1, .vy = 0.0f
-    }
-
-};
-
-const VFXTemplateInfo& GetVFXTemplate(int index) {
+VFXTemplateInfo& GetVFXTemplate(int index) {
     return vfxTable[index];
 }
 

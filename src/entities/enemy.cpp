@@ -4,26 +4,18 @@
 
 #include "enemy.h"
 
-static const EnemyTemplateInfo enemyTable[] {
+static EnemyTemplateInfo enemyTable[] {
     // 0. Placeholder
-{},
+    {},
 
     // 1. Entity1
-{
-        .srcX = 12.0f,
-        .srcY = 6.0f,
-        .frameW = 32.0f,
-        .frameH = 32.0f,
-        .frameGap = 4.0f,
-        .maxFrames = 3,
-        .animSpeed = 0.5f,
+    {
         .maxHP = 5,
-        .hitboxR = 8.0f,
         .scoreValue = 100,
     },
 };
 
-const EnemyTemplateInfo& GetEnemyTemplate(int index) {
+EnemyTemplateInfo& GetEnemyTemplate(int index) {
     return enemyTable[index];
 }
 
@@ -86,15 +78,14 @@ void UpdateEnemy(EnemyPool& pool, float dt, float areaW, float areaH) {
         if (e.animTimer >= info.animSpeed) {
             e.animTimer = 0.0f;
             e.spriteFrame++;
-            if (e.spriteFrame > info.maxFrames) {
+            if (e.spriteFrame >= info.maxFrames) {
                 e.spriteFrame = 0;
             }
         }
 
         // Despawn if enemy is way off screen or dead
         if (e.x < -100.0f || e.x > areaW + 100.0f ||
-            e.y < -100.0f || e.y > areaH + 100.0f ||
-            !e.alive) {
+            e.y < -100.0f || e.y > areaH + 100.0f || !e.alive) {
             RemoveEnemy(pool, i);
         }
     }

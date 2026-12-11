@@ -6,16 +6,12 @@
 #include <cmath>
 #include "../systems/config.h"
 
-static const ShotTemplateInfo shotTable[] = {
+static ShotTemplateInfo shotTable[] = {
     // 0. Placeholder
     {},
 
     // 1. Homing (temp)
     {
-        .srcX = 128.0f,
-        .srcY = 48.0f,
-        .frameW = 16.0f,
-        .frameH = 16.0f,
         .mainDamage = 10,
         .optionDamage = 5,
         .fireRate = 0.20f
@@ -23,10 +19,6 @@ static const ShotTemplateInfo shotTable[] = {
 
     // 2. Forward (temp)
     {
-        .srcX = 160.0f,
-        .srcY = 48.0f,
-        .frameW = 16.0f,
-        .frameH = 16.0f,
         .mainDamage = 10,
         .optionDamage = 15,
         .fireRate = 0.10f
@@ -34,18 +26,18 @@ static const ShotTemplateInfo shotTable[] = {
 
     // 3. Spread
     {
-        .srcX = 144.0f,
-        .srcY = 48.0f,
-        .frameW = 16.0f,
-        .frameH = 16.0f,
         .mainDamage = 10,
         .optionDamage = 10,
         .fireRate = 0.25f
     }
 };
 
-const ShotTemplateInfo& GetShotTemplate(ShotType type) {
+ShotTemplateInfo& GetShotTemplate(ShotType type) {
     return shotTable[static_cast<int>(type)];
+}
+
+ShotTemplateInfo& EditShotTemplate(int index) {
+    return shotTable[index];
 }
 
 void UpdateShot(Player& p, float dt) {
