@@ -86,8 +86,8 @@ namespace {
         enemyBullets = std::move(newEnemy);
         return true;
     }
-    
-    float Positive(const json& e, const char* key) {
+
+    float Positive(const json& e, const std::string_view key) {
         const float v = e.at(key).get<float>();
         if (v <= 0.0f) throw std::runtime_error(std::string(key) + " must be positive");
         return v;
@@ -129,7 +129,7 @@ namespace {
     }
 
     bool LoadItems(const json& j) {
-        const char* names[] = {"power", "score"};
+        const std::string_view names[] = {"power", "score"};
         ItemTemplateInfo staged[2];
 
         for (int i = 0; i < 2; i++) {
@@ -148,7 +148,7 @@ namespace {
     }
 
     bool LoadVFX(const json& j) {
-        const char* names[] = {"enemy_hit", "enemy_dead", "player_dead"};
+        const std::string_view names[] = {"enemy_hit", "enemy_dead", "player_dead"};
         VFXTemplateInfo staged[3];
 
         for (int i = 0; i < 3; i++) {
@@ -174,7 +174,7 @@ namespace {
     }
 
     bool LoadShots(const json& j) {
-        const char* names[] = {"homing", "forward", "spread"};
+        const std::string_view names[] = {"homing", "forward", "spread"};
         ShotTemplateInfo staged[3];
 
         for (int i = 0; i < 3; i++) {
