@@ -10,7 +10,7 @@
 
 using json = nlohmann::json;
 
-static const std::string filePath = "data/settings.json";
+static const std::string filePath = "data/system/settings.json";
 
 static const std::vector<Window> windows = {
     {"640x400", 640, 400, WindowMode::Windowed},

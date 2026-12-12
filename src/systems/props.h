@@ -10,14 +10,15 @@
 
 namespace Props {
     constexpr int FILE_COUNT = 6;
+    const std::string PATH = "data/entity/props/";
 
     const std::array<std::string, FILE_COUNT> PATHS = {
-        "props/bullets.json",
-        "props/player.json",
-        "props/enemy.json",
-        "props/item.json",
-        "props/vfx.json",
-        "props/shot.json",
+        PATH + "bullets_props.json",
+        PATH + "player_props.json",
+        PATH + "enemy_props.json",
+        PATH + "item_props.json",
+        PATH + "vfx_props.json",
+        PATH + "shot_props.json",
     };
 
     // Both return false and keep the previous data if a file is invalid

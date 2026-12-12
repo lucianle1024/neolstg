@@ -16,7 +16,7 @@ struct ScoreEntry {
 
 class ScoreSystem {
 private:
-    std::string saveFilePath = "data/score.json";
+    std::string saveFilePath = "data/system/score.json";
 
 public:
     int highScore = 0;
