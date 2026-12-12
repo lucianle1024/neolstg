@@ -3,6 +3,7 @@
 //
 
 #include "props.h"
+#include "data.h"
 #include "../entities/bullets.h"
 #include "../entities/player.h"
 #include "../entities/enemy.h"
@@ -12,7 +13,6 @@
 
 #include <nlohmann/json.hpp>
 #include <fstream>
-#include <iostream>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -21,6 +21,8 @@
 using json = nlohmann::json;
 
 namespace {
+    using DataUtil::Positive;
+
     struct BulletTable {
         std::vector<std::string> names;
         std::vector<BulletSpriteInfo> sprites;
@@ -88,12 +90,6 @@ namespace {
         return true;
     }
 
-    float Positive(const json& e, const std::string_view key) {
-        const float v = e.at(key).get<float>();
-        if (v <= 0.0f) throw std::runtime_error(std::string(key) + " must be positive");
-        return v;
-    }
-
     void ReadRect(const json& e, float& x, float& y, float& w, float& h) {
         x = e.at("x").get<float>();
         y = e.at("y").get<float>();
@@ -108,8 +104,6 @@ namespace {
         const json& e = j.at("player1");
 
         ReadRect(e, info.srcX, info.srcY, info.frameW, info.frameH);
-        info.hitboxR = Positive(e, "hitbox");
-        info.collectR = Positive(e, "collect");
 
         GetPlayerTemplate(1) = info;
         return true;
@@ -123,7 +117,6 @@ namespace {
         info.frameGap = e.at("gap").get<float>();
         info.maxFrames = static_cast<int>(Positive(e, "frames"));
         info.animSpeed = Positive(e, "anim_speed");
-        info.hitboxR = Positive(e, "hitbox");
 
         GetEnemyTemplate(1) = info;
         return true;
@@ -159,10 +152,15 @@ namespace {
 
             ReadRect(e, info.srcX, info.srcY, info.frameW, info.frameH);
             const std::string sheet = e.at("sheet").get<std::string>();
-            if (sheet != "objects" && sheet != "player") {
+            if (sheet == "objects") {
+                info.textureIndex = 0;
+            }
+            else if (sheet == "player") {
+                info.textureIndex = 1;
+            }
+            else {
                 throw std::runtime_error("unknown sheet: " + sheet);
             }
-            info.textureIndex = (sheet == "objects") ? 0 : 1;
             info.maxFrames = static_cast<int>(Positive(e, "frames"));
             info.animSpeed = Positive(e, "anim_speed");
             info.vy = e.at("vy").get<float>();
@@ -204,23 +202,13 @@ namespace {
 }
 
 namespace Props {
+    using DataLoader::LoadFile;
+
     bool Load(int file) {
         if (file < 0 || file >= FILE_COUNT) return false;
-        const std::string& path = PATHS[file];
-
-        std::ifstream stream(path);
-        if (!stream.is_open()) {
-            std::cerr << "[SpriteRegistry] Cannot open " << path << "\n";
-            return false;
-        }
-
-        try {
-            return Apply(file, json::parse(stream));
-        }
-        catch (const std::exception& e) {
-            std::cerr << "[SpriteRegistry] " << path << ": " << e.what() << "\n";
-            return false;
-        }
+        return LoadFile(PATHS[file], "Props", [file](const json& j) {
+            return Apply(file, j);
+        });
     }
 
     bool LoadAll() {

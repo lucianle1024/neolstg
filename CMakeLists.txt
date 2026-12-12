@@ -133,6 +133,10 @@ add_executable(${PROJECT_NAME}
         src/states/instances/shot_select.cpp
         src/systems/props.h
         src/systems/props.cpp
+        src/systems/data.h
+        src/systems/data.cpp
+        src/systems/stats.cpp
+        src/systems/stats.h
 )
 
 #file(COPY assets DESTINATION ${CMAKE_BINARY_DIR})

@@ -9,17 +9,7 @@
 #include "../systems/config.h"
 #include "../systems/assets.h"
 
-static PlayerTemplateInfo playerTable[] {
-    // 0. Player0
-    {},
-
-    // 1. Player1
-    { 
-        .spriteName = "player_sprite",
-        .moveSpeed = 300.0f, 
-        .focusSpeed = 150.0f
-    }
-};
+static PlayerTemplateInfo playerTable[2] {};
 
 PlayerTemplateInfo& GetPlayerTemplate(int index) {
     return playerTable[index];

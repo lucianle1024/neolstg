@@ -5,7 +5,6 @@
 #ifndef NEOLSTG_PLAYER_DATA_H
 #define NEOLSTG_PLAYER_DATA_H
 
-#include <string>
 #include "../entity_data/shot_data.h"
 
 enum class PlayerType {
@@ -14,7 +13,6 @@ enum class PlayerType {
 };
 
 struct PlayerTemplateInfo {
-    std::string spriteName;
     float frameW, frameH, hitboxR, collectR, moveSpeed, focusSpeed;
     float srcX, srcY;
 };

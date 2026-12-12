@@ -6,31 +6,7 @@
 #include <cmath>
 #include "../systems/config.h"
 
-static ShotTemplateInfo shotTable[] = {
-    // 0. Placeholder
-    {},
-
-    // 1. Homing (temp)
-    {
-        .mainDamage = 10,
-        .optionDamage = 5,
-        .fireRate = 0.20f
-    },
-
-    // 2. Forward (temp)
-    {
-        .mainDamage = 10,
-        .optionDamage = 15,
-        .fireRate = 0.10f
-    },
-
-    // 3. Spread
-    {
-        .mainDamage = 10,
-        .optionDamage = 10,
-        .fireRate = 0.25f
-    }
-};
+static ShotTemplateInfo shotTable[3] = {};
 
 ShotTemplateInfo& GetShotTemplate(ShotType type) {
     return shotTable[static_cast<int>(type)];
