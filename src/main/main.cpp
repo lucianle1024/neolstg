@@ -10,6 +10,7 @@
 #include "../systems/debug.h"
 #include "../systems/game_settings.h"
 #include "../systems/props.h"
+#include "../systems/stats.h"
 #include "../states/core/game_manager.h"
 
 int main() {
@@ -40,7 +41,7 @@ int main() {
     Assets assets;
     assets.LoadAllAssets();
     
-    if (!Props::LoadAll()) {
+    if (!Props::LoadAll() || !Stats::LoadAll()) {
         CloseWindow();
         return 1;
     }

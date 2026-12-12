@@ -5,7 +5,7 @@
 #include "item.h"
 #include <cmath>
 
-static ItemTemplateInfo itemTable[3] {};
+static ItemTemplateInfo itemTable[10] {};
 
 ItemTemplateInfo& GetItemTemplate(int index) {
     return itemTable[index];
@@ -86,7 +86,7 @@ void DrawItem(const ItemPool& pool, Texture2D& sheet) {
         const auto& itemProps = GetItemTemplate(static_cast<int>(item.type));
 
         Rectangle src = {
-            .x = itemProps.srcX * itemProps.frameW,
+            .x = itemProps.srcX,
             .y = itemProps.srcY,
             .width = itemProps.frameW,
             .height = itemProps.frameH

@@ -4,16 +4,7 @@
 
 #include "enemy.h"
 
-static EnemyTemplateInfo enemyTable[] {
-    // 0. Placeholder
-    {},
-
-    // 1. Entity1
-    {
-        .maxHP = 5,
-        .scoreValue = 100,
-    },
-};
+static EnemyTemplateInfo enemyTable[10] {};
 
 EnemyTemplateInfo& GetEnemyTemplate(int index) {
     return enemyTable[index];

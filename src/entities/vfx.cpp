@@ -4,7 +4,7 @@
 
 #include "vfx.h"
 
-static VFXTemplateInfo vfxTable[4] {};
+static VFXTemplateInfo vfxTable[10] {};
 
 VFXTemplateInfo& GetVFXTemplate(int index) {
     return vfxTable[index];

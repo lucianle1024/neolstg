@@ -11,7 +11,7 @@
 #include "../entity_data/bomb_data.h"
 #include "../systems/script.h"
 
-const BombTemplateInfo& GetBombTemplate(int index);
+BombTemplateInfo& GetBombTemplate(int index);
 void ActivateBomb(
     Bomb& bomb,
     BombType type,

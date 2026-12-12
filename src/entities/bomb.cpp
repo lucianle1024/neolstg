@@ -7,18 +7,9 @@
 #include <cmath>
 #include "raymath.h"
 
-static const BombTemplateInfo bombTable[] {
-    {},
+static BombTemplateInfo bombTable[1] {};
 
-    {
-        .duration = 3.0f,
-        .tickRate = 0.1f,
-        .damage = 100,
-        .clearBullets = true
-    },
-};
-
-const BombTemplateInfo& GetBombTemplate(int index) {
+BombTemplateInfo& GetBombTemplate(int index) {
     return bombTable[index];
 }
 
