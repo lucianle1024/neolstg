@@ -102,7 +102,7 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
             speed, frame, type, damage
         );
     }
-    else if (p.power >= 20 && p.power < 40) {
+    else if (p.power >= 20 && p.power < 30) {
         SpawnProfileBullets(
             pool,
             p.x - 10.0f, p.y - 20.0f, 0.0f,
@@ -114,7 +114,7 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
             speed, frame, type, damage
         );
     }
-    else if (p.power >= 40 && p.power <= Config::MAX_POWER) {
+    else if (p.power >= 30 && p.power < 40) {
         SpawnProfileBullets(
             pool,
             p.x, p.y - 20.0f, 0.0f,
@@ -128,6 +128,55 @@ void ExecuteMainShoot(const Player& p, BulletPool& pool) {
         SpawnProfileBullets(
             pool,
             p.x + 10.0f, p.y - 20.0f, 30.0f,
+            speed, frame, type, damage
+        );
+    }
+    else if (p.power >= 40 && p.power < Config::MAX_POWER) {
+        SpawnProfileBullets(
+            pool,
+            p.x - 10.0f, p.y - 20.0f, -10.0f,
+            speed, frame, type, damage
+        );
+        SpawnProfileBullets(
+            pool,
+            p.x + 10.0f, p.y - 20.0f, 10.0f,
+            speed, frame, type, damage
+        );
+        SpawnProfileBullets(
+            pool,
+            p.x - 10.0f, p.y - 20.0f, -90.0f,
+            speed, frame, type, damage
+        );
+        SpawnProfileBullets(
+            pool,
+            p.x + 10.0f, p.y - 20.0f, 90.0f,
+            speed, frame, type, damage
+        );
+    }
+    else if (p.power == Config::MAX_POWER) {
+        SpawnProfileBullets(
+            pool,
+            p.x, p.y - 20.0f, 0.0f,
+            speed, frame, type, damage
+        );
+        SpawnProfileBullets(
+            pool,
+            p.x - 10.0f, p.y - 20.0f, -30.0f,
+            speed, frame, type, damage
+        );
+        SpawnProfileBullets(
+            pool,
+            p.x + 10.0f, p.y - 20.0f, 30.0f,
+            speed, frame, type, damage
+        );
+        SpawnProfileBullets(
+            pool,
+            p.x - 10.0f, p.y - 20.0f, -90.0f,
+            speed, frame, type, damage
+        );
+        SpawnProfileBullets(
+            pool,
+            p.x + 10.0f, p.y - 20.0f, 90.0f,
             speed, frame, type, damage
         );
     }
