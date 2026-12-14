@@ -29,9 +29,12 @@ struct Window {
 };
 
 struct GameSettings {
+    static constexpr int DEFAULT_LIVES = 2;
+    static constexpr int DEFAULT_BOMBS = 3;
+
     Difficulty difficulty = Difficulty::Normal;
-    int liveStock = 2;
-    int bombStock = 3;
+    int liveStock = DEFAULT_LIVES;
+    int bombStock = DEFAULT_BOMBS;
     int windowIndex = 2;
 };
 

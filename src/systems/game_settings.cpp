@@ -77,8 +77,8 @@ void ApplyWindow(const GameSettings& gameSettings) {
 
 void ResetSettings(GameSettings& gameSettings) {
     gameSettings.difficulty = Difficulty::Normal;
-    gameSettings.liveStock = 2;
-    gameSettings.bombStock = 3;
+    gameSettings.liveStock = GameSettings::DEFAULT_LIVES;
+    gameSettings.bombStock = GameSettings::DEFAULT_BOMBS;
     gameSettings.windowIndex = 2;
     ApplyWindow(gameSettings);
 }
@@ -93,8 +93,8 @@ void LoadSettings(GameSettings& gameSettings) {
             "difficulty",
             static_cast<int>(Difficulty::Normal)
         ));
-        gameSettings.liveStock = j.value("liveStock", 2);
-        gameSettings.bombStock = j.value("bombStock", 3);
+        gameSettings.liveStock = j.value("liveStock", GameSettings::DEFAULT_LIVES);
+        gameSettings.bombStock = j.value("bombStock", GameSettings::DEFAULT_BOMBS);
         gameSettings.windowIndex = j.value("windowIndex", 1);
     }
     catch (const json::parse_error& e) {

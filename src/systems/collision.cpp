@@ -29,6 +29,7 @@ namespace Collision {
         // Lose power now, drop exactly what was lost
         int lost = std::min(player.power, 10);
         player.power -= lost;
+        player.bombs = player.startBombs;
         SpawnItemBurst(itemPool, ItemType::Power, 5, player.x, player.y, 150.0f);
 
         player.deathTimer = deathTime;

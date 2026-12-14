@@ -83,6 +83,7 @@ void Playing::Reset() {
     player.lives = gameSettings.liveStock;
     player.power = 50;
     player.bombs = gameSettings.bombStock;
+    player.startBombs = gameSettings.bombStock;
     player.shotType = selectedType;
 
     assets.StopBGM();

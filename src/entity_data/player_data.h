@@ -26,6 +26,7 @@ struct Player {
     int power = 0;
     int lives = 0;
     int bombs = 0;
+    int startBombs = 0;
     int score = 0;
     int displayedScore = 0;
     float scoreDisplayTimer = 0.0f;
