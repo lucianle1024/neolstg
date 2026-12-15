@@ -177,7 +177,8 @@ void Playing::Update(float dt, GameManager& gm) {
         scoreSystem.SubmitRecord(
             "Player",
             player.score,
-            "Stage " + std::to_string(currentStageIndex)
+            "Stage " + std::to_string(currentStageIndex),
+            GetShotTypeName(player.shotType)
         );
         gm.RequestMode(GameMode::GameOver);
         return;
@@ -372,7 +373,12 @@ void Playing::UpdateStageClear(float dt, GameManager& gm) {
             isTrans = false;
 
             if (currentStageIndex >= MAX_STAGES) {
-                scoreSystem.SubmitRecord("Player", player.score, "ALL CLEAR");
+                scoreSystem.SubmitRecord(
+                    "Player",
+                    player.score,
+                    "ALL CLEAR",
+                    GetShotTypeName(player.shotType)
+                );
                 gm.RequestMode(GameMode::Scoreboard);
             }
             else {

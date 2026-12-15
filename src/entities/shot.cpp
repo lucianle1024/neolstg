@@ -16,6 +16,16 @@ ShotTemplateInfo& EditShotTemplate(int index) {
     return shotTable[index];
 }
 
+std::string GetShotTypeName(ShotType type){
+    switch (type) {
+        case ShotType::Homing: return "Homing";
+        case ShotType::Forward: return "Forward";
+        case ShotType::Spread: return "Spread";
+        case ShotType::Placeholder: return "Placeholder";
+    }
+    return "Unknown";
+}
+
 void UpdateShot(Player& p, float dt) {
     float lerpSpeed = 30.0f;
 

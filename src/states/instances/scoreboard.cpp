@@ -25,7 +25,7 @@ void Scoreboard::Draw() {
     const float spacing = 1.0f;
 
     // Title
-    const std::string title = "Scoreboard";
+    const std::string title = "Scoreboard (W.I.P | Autosave)";
     Vector2 titleSize = MeasureTextEx(customFont, title.c_str(), fontSize, spacing);
     float titleX = (Config::CANVAS_W - titleSize.x) / 2.0f;
     DrawTextEx(customFont, title.c_str(), { titleX, 60.0f }, fontSize, spacing, WHITE);
@@ -34,7 +34,8 @@ void Scoreboard::Draw() {
     const float colRank = 40.0f;
     const float colName = 100.0f;
     const float colScore = 200.0f;
-    const float colStage = 360.0f;
+    const float colStage = 350.0f;
+    const float colType = 500.0f;
     const float headerY = 100.0f;
     const Color headerColor = YELLOW;
 
@@ -42,6 +43,7 @@ void Scoreboard::Draw() {
     DrawTextEx(customFont, "NAME", { colName,  headerY }, fontSize, spacing, headerColor);
     DrawTextEx(customFont, "SCORE", { colScore, headerY }, fontSize, spacing, headerColor);
     DrawTextEx(customFont, "STAGE", { colStage, headerY }, fontSize, spacing, headerColor);
+    DrawTextEx(customFont, "TYPE", { colType, headerY }, fontSize, spacing, headerColor);
 
     // Divider line
     // DrawLineEx(
@@ -97,6 +99,16 @@ void Scoreboard::Draw() {
             customFont,
             entry.stage.c_str(),
             { colStage, rowY },
+            fontSize,
+            spacing,
+            rowColor
+        );
+
+        // Type
+        DrawTextEx(
+            customFont,
+            entry.type.c_str(),
+            { colType, rowY },
             fontSize,
             spacing,
             rowColor

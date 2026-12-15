@@ -38,6 +38,7 @@ void ScoreSystem::Load() {
                 entry.name = stats.value("name", "AAA");
                 entry.score = stats.value("score", 0);
                 entry.stage = stats.value("stage", "Stage 1");
+                entry.type = stats.value("type", "Homing");
                 leaderboard.push_back(entry);
             }
         }
@@ -61,6 +62,7 @@ void ScoreSystem::Save() const {
             {"name", entry.name},
             {"score", entry.score},
             {"stage", entry.stage},
+            {"type", entry.type},
         });
     }
     data["records"] = recordsArray;
@@ -77,9 +79,14 @@ void ScoreSystem::CheckHighScore(int currentScore) {
     }
 }
 
-void ScoreSystem::SubmitRecord(const std::string& name, int score, const std::string& stage) {
+void ScoreSystem::SubmitRecord(
+    const std::string& name,
+    int score,
+    const std::string& stage,
+    const std::string& type
+) {
     CheckHighScore(score);
-    leaderboard.push_back({name, score, stage});
+    leaderboard.push_back({name, score, stage, type});
 
     // Sort descending by score
     std::sort(leaderboard.begin(), leaderboard.end(),

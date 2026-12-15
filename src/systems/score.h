@@ -9,9 +9,10 @@
 #include <vector>
 
 struct ScoreEntry {
-    std::string name = "Test";
-    int score = 0;
-    std::string stage = "Stage 1";
+    std::string name;
+    int score;
+    std::string stage;
+    std::string type;
 };
 
 class ScoreSystem {
@@ -29,7 +30,12 @@ public:
 
     void CheckHighScore(int currentScore);
 
-    void SubmitRecord(const std::string& name, int score, const std::string& stage);
+    void SubmitRecord(
+        const std::string& name,
+        int score,
+        const std::string& stage,
+        const std::string& type
+    );
 };
 
 #endif //NEOLSTG_SCORE_H
