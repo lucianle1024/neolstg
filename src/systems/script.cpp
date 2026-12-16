@@ -102,10 +102,9 @@ void Script::Init(
     );
 
     lua.set_function("spawn_item", [&itemPool](
-        ItemType type, float x, float y,
-        sol::optional<float> vx, sol::optional<float> vy
+        ItemType type, float x, float y
     ) {
-        SpawnItem(itemPool, type, x, y, vx.value_or(0.0f), vy.value_or(-120.0f));
+        SpawnItem(itemPool, type, x, y);
     });
 
     lua.set_function("play_sfx", [&assets](

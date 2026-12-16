@@ -67,7 +67,11 @@ function event.async(script_func, id)
     add_script(script_func, id)
 end
 
+local stage_frames = 0
+
 local function step_frame()
+    stage_frames = stage_frames + 1
+
     -- Advance all living enemy scripts by 1 frame
     for i = #enemy_scripts, 1, -1 do
         local entry = enemy_scripts[i]
@@ -87,6 +91,21 @@ local function step_frame()
 
     -- Yield back to C++ for the next frame
     coroutine.yield()
+end
+
+function event.reset_clock()
+    stage_frames = 0
+end
+
+function event.now()
+    return stage_frames / 60
+end
+
+function event.at(seconds)
+    local target = math.floor(seconds * 60 + 0.5)
+    while stage_frames < target do
+        step_frame()
+    end
 end
 
 function event.wait_ex(frames)
