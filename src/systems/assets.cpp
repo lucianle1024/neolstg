@@ -37,7 +37,6 @@ void Assets::LoadAllAssets() {
     LoadSFXAsset("kira", "assets/sfx/kira00.wav");
     LoadSFXAsset("power0", "assets/sfx/power0.wav");
 
-
     // BGM
     LoadBGMAsset("menu", "assets/bgm/menu.mp3");
     LoadBGMAsset("stage1", "assets/bgm/stage1.mp3");
@@ -151,7 +150,7 @@ Music Assets::GetBGM(const std::string& name) {
     return Music{0};
 }
 
-void Assets::PlayBGM(const std::string& name) {
+void Assets::PlayBGM(const std::string& name, float start) {
     // If it's already playing this exact track, do nothing
     if (currentBGM == name) return;
 
@@ -164,6 +163,9 @@ void Assets::PlayBGM(const std::string& name) {
     if (bgm.find(name) != bgm.end()) {
         currentBGM = name;
         PlayMusicStream(bgm[name]);
+        if (start > 0.0f) {
+            SeekMusicStream(bgm[name], start);
+        }
     }
 }
 

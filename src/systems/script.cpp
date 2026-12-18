@@ -5,6 +5,7 @@
 #include <iostream>
 #include "script.h"
 #include "assets.h"
+#include "config.h"
 #include "../entities/enemy.h"
 
 void Script::Init(
@@ -113,8 +114,8 @@ void Script::Init(
         assets.PlaySFX(name, cooldown.value_or(0.0f));
     });
 
-    lua.set_function("play_bgm", [&assets](const std::string& name) {
-        assets.PlayBGM(name);
+    lua.set_function("play_bgm", [&assets](const std::string& name, float start) {
+        assets.PlayBGM(name, start);
     });
 
     lua.set_function("stop_bgm", [&assets]() {
@@ -206,6 +207,10 @@ void Script::Init(
                 return;
             }
         }
+    });
+
+    lua.set_function("get_area_info", []() -> std::tuple<float, float> {
+        return {Config::AREA_W, Config::AREA_H};
     });
 }
 
