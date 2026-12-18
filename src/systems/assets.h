@@ -41,7 +41,7 @@ public:
 
     void LoadBGMAsset(const std::string& name, const std::string& path);
     Music GetBGM(const std::string& name);
-    void PlayBGM(const std::string& name);
+    void PlayBGM(const std::string& name, float start = 0.0f);
     void StopBGM();
     void UpdateBGM();
     const std::string& GetCurrentBGM() const;

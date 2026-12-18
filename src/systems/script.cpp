@@ -5,6 +5,7 @@
 #include <iostream>
 #include "script.h"
 #include "assets.h"
+#include "config.h"
 #include "../entities/enemy.h"
 
 void Script::Init(
@@ -102,10 +103,9 @@ void Script::Init(
     );
 
     lua.set_function("spawn_item", [&itemPool](
-        ItemType type, float x, float y,
-        sol::optional<float> vx, sol::optional<float> vy
+        ItemType type, float x, float y
     ) {
-        SpawnItem(itemPool, type, x, y, vx.value_or(0.0f), vy.value_or(-120.0f));
+        SpawnItem(itemPool, type, x, y);
     });
 
     lua.set_function("play_sfx", [&assets](
@@ -114,8 +114,8 @@ void Script::Init(
         assets.PlaySFX(name, cooldown.value_or(0.0f));
     });
 
-    lua.set_function("play_bgm", [&assets](const std::string& name) {
-        assets.PlayBGM(name);
+    lua.set_function("play_bgm", [&assets](const std::string& name, float start) {
+        assets.PlayBGM(name, start);
     });
 
     lua.set_function("stop_bgm", [&assets]() {
@@ -135,7 +135,7 @@ void Script::Init(
         return false; // Not found or already dead
     });
 
-    lua.set_function("set_bg_script", [&bg, &assets](
+    lua.set_function("set_bg", [&bg, &assets](
         const std::string& name, float speed, bool loop
     ) {
         LoadBG(bg, name, assets.GetTexture(name), speed, loop);
@@ -207,6 +207,10 @@ void Script::Init(
                 return;
             }
         }
+    });
+
+    lua.set_function("get_area_info", []() -> std::tuple<float, float> {
+        return {Config::AREA_W, Config::AREA_H};
     });
 }
 

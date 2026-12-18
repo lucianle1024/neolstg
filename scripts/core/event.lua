@@ -14,18 +14,18 @@ end
 
 local enemy_scripts = {}
 
-local function add_script(script_func, id)
-    local co = coroutine.create(function() script_func(id) end)
+local function add_script(script, id)
+    local co = coroutine.create(function() script(id) end)
     table.insert(enemy_scripts, {co = co, id = id})
     return co
 end
 
-function event.spawn(args) -- type, hp, x, y, vx, vy, script_func
+function event.spawn(args) -- type, hp, x, y, vx, vy, script
     local id = spawn_enemy(args.type, args.hp, args.x, args.y, args.vx, args.vy)
 
     -- Create a new coroutine for this specific enemy and save it
-    if args.script_func then
-        add_script(args.script_func, id)
+    if args.script then
+        add_script(args.script, id)
     end
 
     return id
@@ -43,8 +43,8 @@ function event.spawn_boss(args)
 
     set_boss_phase(id, args.phase_hp)
 
-    if args.script_func then
-        add_script(args.script_func, id)
+    if args.script then
+        add_script(args.script, id)
     end
 
     return id
@@ -63,11 +63,15 @@ function event.wait_phase(id, phase, frames)
 end
 
 -- Sub-task
-function event.async(script_func, id)
-    add_script(script_func, id)
+function event.async(script, id)
+    add_script(script, id)
 end
 
+local stage_frames = 0
+
 local function step_frame()
+    stage_frames = stage_frames + 1
+
     -- Advance all living enemy scripts by 1 frame
     for i = #enemy_scripts, 1, -1 do
         local entry = enemy_scripts[i]
@@ -89,6 +93,21 @@ local function step_frame()
     coroutine.yield()
 end
 
+function event.reset_clock()
+    stage_frames = 0
+end
+
+function event.now()
+    return stage_frames / 60
+end
+
+function event.at(seconds)
+    local target = math.floor(seconds * 60 + 0.5)
+    while stage_frames < target do
+        step_frame()
+    end
+end
+
 function event.wait_ex(frames)
     for _ = 1, frames do
         step_frame()
@@ -102,7 +121,36 @@ function event.wait_until_clear(id)
 end
 
 function event.set_bg(name, speed, args)
-    set_bg_script(name, speed, args.loop)
+    set_bg(name, speed, args.loop)
+end
+
+function event.run(sections, start)
+    local first = 1
+
+    if start then
+        first = nil
+        for i, s in ipairs(sections) do
+            if s.name == start then
+                first = i
+                break
+            end
+        end
+
+        if not first then
+            print("UNKNOWN START SECTION: ", start)
+            first = 1
+        end
+    end
+
+    for i = first, #sections do
+        sections[i].run()
+    end
+end
+
+function event.start_pos(args)
+    stop_bgm()
+    play_bgm(args.bgm_name, args.bgm_start)
+    set_bg(args.bg_name, args.bg_speed, args.bg_loop)
 end
 
 return event

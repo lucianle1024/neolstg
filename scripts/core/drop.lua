@@ -9,7 +9,9 @@ local drop = {}
 local assigned_drops = {}
 
 local function spawn_drop(info, x, y)
-    if info.pattern == "cluster" then
+    if info.pattern == "single" then
+        spawn_item(info.item_type, x, y)
+    elseif info.pattern == "cluster" then
         drop.cluster(info, x, y)
     end
 end
@@ -32,7 +34,6 @@ function drop.cluster(info, x, y)
     local item_types = info.item_types or { info.item_type }
     local count = info.count
     local spawn_radius = info.spawn_radius or 0
-    local launch_speed = info.launch_speed
 
     for i = 1, count do
         local type_index = ((i - 1) % #item_types) + 1
@@ -47,9 +48,7 @@ function drop.cluster(info, x, y)
         spawn_item(
             item_type,
             x + offset_x,
-            y + offset_y,
-            0,
-            -launch_speed
+            y + offset_y
         )
     end
 end
