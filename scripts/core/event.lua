@@ -121,7 +121,7 @@ function event.wait_until_clear(id)
 end
 
 function event.set_bg(name, speed, args)
-    set_bg_script(name, speed, args.loop)
+    set_bg(name, speed, args.loop)
 end
 
 function event.run(sections, start)
@@ -147,9 +147,10 @@ function event.run(sections, start)
     end
 end
 
-function event.cont_bgm(name, start)
+function event.start_pos(args)
     stop_bgm()
-    play_bgm(name, start)
+    play_bgm(args.bgm_name, args.bgm_start)
+    set_bg(args.bg_name, args.bg_speed, args.bg_loop)
 end
 
 return event

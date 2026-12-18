@@ -135,7 +135,7 @@ void Script::Init(
         return false; // Not found or already dead
     });
 
-    lua.set_function("set_bg_script", [&bg, &assets](
+    lua.set_function("set_bg", [&bg, &assets](
         const std::string& name, float speed, bool loop
     ) {
         LoadBG(bg, name, assets.GetTexture(name), speed, loop);
