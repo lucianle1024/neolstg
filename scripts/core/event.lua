@@ -6,48 +6,79 @@
 
 local event = {}
 
+local tasks = {}    -- running tasks
+local pending = {}  -- tasks created during a tick (start next frame)
+local frame = 0     -- stage clock, in frames
+
+function event.start(fn, owner)
+    local task = {
+        co = coroutine.create(function() fn(owner) end),
+        owner = owner,
+    }
+    table.insert(pending, task)
+    return task
+end
+
+function event.reset()
+    tasks, pending, frame = {}, {}, 0
+end
+
+function event.tick()
+    frame = frame + 1
+
+    local survivors = {}
+    for _, task in ipairs(tasks) do
+        local owner_dead = false
+        if task.owner ~= nil then
+            owner_dead = not is_enemy_alive(task.owner)
+        end
+
+        if not owner_dead and coroutine.status(task.co) ~= "dead" and not task.cancelled then
+            local ok, err = coroutine.resume(task.co)
+            if not ok then
+                print("TASK CRASHED: ", err)
+            elseif coroutine.status(task.co) ~= "dead" then
+                table.insert(survivors, task)
+            end
+        end
+    end
+
+    -- Tasks created this frame join now and first run next frame
+    for _, task in ipairs(pending) do
+        table.insert(survivors, task)
+    end
+    pending = {}
+    tasks = survivors
+end
+
 function event.wait(frames)
+    assert(coroutine.isyieldable(), "event.wait called outside of a task")
     for _ = 1, frames do
         coroutine.yield()
     end
 end
 
-local enemy_scripts = {}
-
-local function add_script(script, id)
-    local co = coroutine.create(function() script(id) end)
-    table.insert(enemy_scripts, {co = co, id = id})
-    return co
+function event.wait_until(cond)
+    while not cond() do
+        coroutine.yield()
+    end
 end
 
-function event.spawn(args) -- type, hp, x, y, vx, vy, script
-    local id = spawn_enemy(args.type, args.hp, args.x, args.y, args.vx, args.vy)
-
-    -- Create a new coroutine for this specific enemy and save it
-    if args.script then
-        add_script(args.script, id)
+function event.wait_until_clear(id)
+    while is_enemy_alive(id) do
+        coroutine.yield()
     end
-
-    return id
 end
 
-function event.spawn_boss(args)
-    local id = spawn_enemy(
-        args.type,
-        1, -- Replaced by set_boss_phases
-        args.x,
-        args.y,
-        args.vx or 0,
-        args.vy or 0
-    )
-
-    set_boss_phase(id, args.phase_hp)
-
-    if args.script then
-        add_script(args.script, id)
+function event.at(seconds)
+    local target = math.floor(seconds * 60 + 0.5)
+    while frame < target do
+        coroutine.yield()
     end
+end
 
-    return id
+function event.now()
+    return frame / 60
 end
 
 function event.wait_phase(id, phase, frames)
@@ -63,61 +94,45 @@ function event.wait_phase(id, phase, frames)
 end
 
 -- Sub-task
-function event.async(script, id)
-    add_script(script, id)
+function event.async(fn, owner)
+    return event.start(fn, owner)
 end
 
-local stage_frames = 0
+function event.cancel(task)
+    task.cancelled = true
+end
 
-local function step_frame()
-    stage_frames = stage_frames + 1
+function event.spawn(args) -- type, hp, x, y, vx, vy, script
+    local id = spawn_enemy(
+        args.type, args.hp,
+        args.x, args.y,
+        args.vx, args.vy
+    )
 
-    -- Advance all living enemy scripts by 1 frame
-    for i = #enemy_scripts, 1, -1 do
-        local entry = enemy_scripts[i]
-        local co = entry.co
-        local id = entry.id
-
-        if coroutine.status(co) == "dead" or
-        (id and not is_enemy_alive(id)) then
-            table.remove(enemy_scripts, i)
-        else
-            local success, err_msg = coroutine.resume(co)
-            if not success then
-                print("COROUTINE CRASHED: ", err_msg)
-            end
-        end
+    if args.script then
+        event.start(args.script, id)
     end
 
-    -- Yield back to C++ for the next frame
-    coroutine.yield()
+    return id
 end
 
-function event.reset_clock()
-    stage_frames = 0
-end
+function event.spawn_boss(args) -- type, x, y, vx, vy, phase_hp, script
+    local id = spawn_enemy(
+        args.type,
+        1,
+        args.x,
+        args.y,
+        args.vx or 0,
+        args.vy or 0
+    )
 
-function event.now()
-    return stage_frames / 60
-end
+    set_boss_phase(id, args.phase_hp)
 
-function event.at(seconds)
-    local target = math.floor(seconds * 60 + 0.5)
-    while stage_frames < target do
-        step_frame()
+    if args.script then
+        event.start(args.script, id)
     end
-end
 
-function event.wait_ex(frames)
-    for _ = 1, frames do
-        step_frame()
-    end
-end
-
-function event.wait_until_clear(id)
-    while is_enemy_alive(id) do
-        step_frame()
-    end
+    return id
 end
 
 function event.set_bg(name, speed, args)
