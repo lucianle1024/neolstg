@@ -16,7 +16,7 @@
 class Script {
 private:
     sol::state lua;
-    sol::coroutine stageRunner;
+    sol::table event;
     bool isStageFinished = false;
 
 public:

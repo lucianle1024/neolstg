@@ -17,7 +17,7 @@ void Script::Init(
     BG& bg,
     const GameSettings& gameSettings
 ) {
-    stageRunner = sol::coroutine{};
+    event = sol::table{};
     lua = sol::state{};
     lua.open_libraries(
         sol::lib::base,
@@ -212,6 +212,8 @@ void Script::Init(
     lua.set_function("get_area_info", []() -> std::tuple<float, float> {
         return {Config::AREA_W, Config::AREA_H};
     });
+
+    event = lua.safe_script("return require('scripts.core.event')");
 }
 
 void Script::OnEnemyDeath(int id, float x, float y) {
@@ -234,18 +236,32 @@ void Script::OnBossPhaseCleared(int id, int newPhase) {
 
 void Script::LoadStage(const std::string& scriptName) {
     isStageFinished = false;
-    sol::load_result script = lua.load_file(scriptName);
-    stageRunner = script;
+
+    sol::load_result chunk = lua.load_file(scriptName);
+    if (!chunk.valid()) {
+        sol::error err = chunk;
+        std::cout << "[LUA LOAD ERROR] " << err.what() << "\n";
+        return;
+    }
+
+    sol::protected_function reset = event["reset"];
+    sol::protected_function start = event["start"];
+
+    auto resetResult = reset();
+    auto startResult = start(sol::function(chunk));
+
+    if (!resetResult.valid() || !startResult.valid()) {
+        sol::error err = !resetResult.valid() ? resetResult : startResult;
+        std::cout << "[LUA START ERROR] " << err.what() << "\n";
+    }
+
 }
 
 void Script::Update() {
-    if (stageRunner.valid() && stageRunner.runnable()) {
-        auto result = stageRunner();
-        if (!result.valid()) {
-            sol::error err = result;
-            std::cout << "\n\n========================================\n";
-            std::cout << "[CRITICAL LUA ERROR] " << err.what() << "\n";
-            std::cout << "========================================\n\n";
-        }
+    sol::protected_function tick = event["tick"];
+    auto result = tick();
+    if (!result.valid()) {
+        sol::error err = result;
+        std::cout << "[CRITICAL LUA ERROR] " << err.what() << "\n";
     }
 }
